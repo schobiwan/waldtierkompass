@@ -95,6 +95,12 @@ def write_meta_files():
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{u}</loc>{lastmod(u)}</url>\n" for u in sitemap_urls()) + "</urlset>\n")
     write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
+    # Doppelte Adressen vermeiden: /seite/index.html leitet dauerhaft auf /seite/ (Force, weil die Datei existiert)
+    rules = ["# Waldtierkompass – statichost.eu: /…/index.html auf die kurze Adresse"]
+    for u in sitemap_urls():
+        path = u[len(DOMAIN):]
+        rules.append(f"{path}index.html  {path}  301!")
+    write("_redirects", "\n".join(rules) + "\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     write("version.txt", _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") + "\n")
 
