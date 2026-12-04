@@ -35,6 +35,12 @@ def search_rows():
        "Spuren vom Marder Marder Spur Trittsiegel Baummarder Steinmarder Pfotenabdruck Auto fünf Zehen Krallen Sprung Dachboden Katze Fuchs", icon="track")
     pg("Wildschweinspuren erkennen", "spuren/wildschweinspuren/", "Wildschweinspuren",
        "Wildschwein Spur Spuren Trittsiegel Fährte Wühlstellen Suhle Malbaum Afterklauen Schalen Rotte Keiler Bache Frischlinge", icon="track")
+    pg("Wolfsspuren erkennen", "spuren/wolfsspuren/", "Wolfsspuren",
+       "Wolf Spur Spuren Trittsiegel Wolfstrittsiegel Fährte Pfotenabdruck Hund Schnüren Schnee Wolfsstelle Rudel", icon="track")
+    pg("Waschbärspuren erkennen", "spuren/waschbaerspuren/", "Waschbärspuren",
+       "Waschbär Spur Spuren Trittsiegel Pfotenabdruck Pfotenabdrücke Hand Finger Schlamm Bach Dach Mülltonne Marder", icon="track")
+    pg("Reh- und Hirschspuren erkennen", "spuren/reh-und-hirschspuren/", "Rehspuren Hirschspuren Reh Hirsch Spuren",
+       "Reh Spur Trittsiegel Rothirsch Damhirsch Schalen Afterklauen Verbiss Fegen Schälen Wildschwein Schaf Ziege Fährte", icon="track")
     pg("Das Waldjahr", "waldjahr/", "Waldjahr Waldkalender Kalender Jahreslauf Monat Monate",
        "Brunft Rauschzeit Ranzzeit Krötenwanderung Winterschlaf Winterruhe Laichzeit Setzzeit", icon="year")
     for m in range(1, 13):

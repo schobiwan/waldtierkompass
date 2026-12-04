@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Vertiefte Spurenseiten unter /spuren/<seite>/: Marderspuren, Wildschweinspuren, Fährten lesen.
+"""Vertiefte Spurenseiten unter /spuren/<seite>/: Marder-, Wildschwein-, Wolfs-, Waschbär-, Reh- und Hirschspuren, Fährten lesen.
 Jede Seite: Trittsiegel-Zeichnungen, Fließtext, häufige Fragen (mit FAQPage-Strukturdaten) und Weiterverweise."""
 import re
 
@@ -46,7 +46,7 @@ PAGES = [
              [["<b>Fuchs:</b> vier Zehen, länglicher Abdruck, die Spur läuft wie an einer Schnur gezogen.",
                "<b>Hauskatze:</b> vier Zehen, rundlicher Abdruck und keine Krallen, weil sie eingezogen sind.",
                "<b>Dachs:</b> größer, fünf Zehen mit langen Krallen, der Abdruck wirkt fast wie eine Hand.",
-               "<b>Waschbär:</b> lange, fingerartige Zehen und ein handähnlicher Abdruck.",
+               "<b>Waschbär:</b> lange, fingerartige Zehen und ein handähnlicher Abdruck (<a href=\"../../spuren/waschbaerspuren/index.html\">Waschbärspuren</a>).",
                "<b>Hermelin:</b> viel kleiner, der Abdruck misst nur etwa zwei Zentimeter."]]),
             ("Wo du Marderspuren findest",
              ["Im Schnee, im feuchten Lehm von Waldwegen und im Schlamm an Wegrändern. Steinmarder hinterlassen im Dorf Abdrücke auf Autodächern und Motorhauben, besonders nach Regen. "
@@ -109,7 +109,7 @@ PAGES = [
             ("Sind Wildschweine gefährlich?",
              "Normalerweise meiden sie Menschen. Gefährlich werden können Bachen mit Frischlingen und verletzte Tiere. Bleib ruhig, geh langsam zurück und lass dem Tier den Rückzug."),
         ],
-        more=[("Wildschwein", "arten/wildschwein/"), ("Reh", "arten/reh/"), ("Rothirsch", "arten/rothirsch/"),
+        more=[("Wildschwein", "arten/wildschwein/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/"),
               ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
         gear=GEAR,
     ),
@@ -163,14 +163,154 @@ PAGES = [
              "Nein. Ein einzelnes gutes Trittsiegel mit Größe und Zehenzahl reicht meist aus. Die Fährte zeigt dir zusätzlich die Gangart."),
         ],
         more=[("Alle Tierspuren", "spuren/"), ("Marderspuren", "spuren/marderspuren/"), ("Wildschweinspuren", "spuren/wildschweinspuren/"),
+              ("Wolfsspuren", "spuren/wolfsspuren/"), ("Waschbärspuren", "spuren/waschbaerspuren/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/"),
               ("Doppelgänger unterscheiden", "unterscheiden/"), ("Ausrüstung", "ausruestung/")],
+        gear=GEAR,
+    ),
+    dict(
+        slug="wolfsspuren",
+        title="Wolfsspuren erkennen: Trittsiegel von Wolf und Hund",
+        desc="Wolfsspuren erkennen: Trittsiegel des Wolfs, Unterschied zu Hund und Fuchs, Schnüren im Schnee und was du bei einem Fund tun kannst.",
+        h1="Wolfsspuren erkennen",
+        crumb="Wolfsspuren",
+        intro=("Wölfe leben wieder in Teilen Deutschlands, zu sehen bekommst du sie aber fast nie. Ihre Trittsiegel auf Sandwegen und im Schnee sind der realistischste Hinweis. "
+               "Hier lernst du, sie von Hunde- und Fuchsspuren zu trennen."),
+        groups=[("So sieht das Trittsiegel aus", ["wolf"]),
+                ("Zum Vergleich", ["rotfuchs", "marderhund", "luchs"])],
+        text=[
+            ("Das Trittsiegel",
+             ["Das Wolfs-Trittsiegel ist oval, etwa neun bis elf Zentimeter lang und damit deutlich größer als das eines Fuchses. Vier Zehen liegen eng beieinander, die Krallen drücken sich meist mit ab. "
+              "Dahinter sitzt der große Ballen. Die Vorderpfote hinterlässt den größeren Abdruck."]),
+            ("Wolf oder Hund?",
+             ["Die Abdrücke eines großen Hundes können dem Wolf täuschend ähnlich sehen. Ein Hinweis ist die Spur: Der Wolf läuft zielstrebig und gleichmäßig, die Abdrücke liegen wie an einer Schnur. "
+              "Hunde laufen oft im Zickzack, bleiben stehen, schnuppern und kehren um. Beim Wolf stehen die Zehen eher dicht zusammen, beim Hund spreizen sie sich häufiger. "
+              "Ein einzelner Abdruck reicht nie für eine sichere Bestimmung. Mehr dazu im Vergleich [[unterscheiden/wolf-oder-hund/|Wolf oder Hund]]."]),
+            ("Die Fährte: geschnürt",
+             ["Wolf und Fuchs schnüren: Sie setzen die Hinterpfote genau in den Abdruck der Vorderpfote, sodass eine fast gerade Linie entsteht. "
+              "Auf langen Strecken laufen Wölfe im Trab und legen dabei in einer Nacht weite Wege zurück. Folgst du der Spur im Schnee, siehst du, dass sie selten abbiegt und Wegen und Forststraßen folgt."]),
+            ("Nicht verwechseln mit …",
+             [["<b>Rotfuchs:</b> nur etwa fünf Zentimeter lang, schlank und ebenfalls geschnürt.",
+               "<b>Marderhund:</b> klein, etwa viereinhalb Zentimeter, rundliche Zehen mit Krallen.",
+               "<b>Luchs:</b> Katzenabdruck ohne Krallen, rundlich und etwa acht Zentimeter groß.",
+               "<b>Hund:</b> sehr unterschiedlich groß, oft gespreizte Zehen und eine unruhige Spur."]]),
+            ("Was tun bei einem Fund?",
+             ["Fotografiere das Trittsiegel von oben mit einem Lineal oder Schlüssel daneben und notiere Ort und Datum. "
+              "Funde und Beobachtungen kannst du der Wolfsstelle deines Bundeslandes melden. Bei einer Begegnung bleibst du stehen, machst dich bemerkbar und gehst langsam zurück. "
+              "Füttere Wölfe nie und nimm Hunde in Wolfsgebieten an die Leine."]),
+        ],
+        faq=[
+            ("Wie groß ist ein Wolfs-Trittsiegel?",
+             "Etwa neun bis elf Zentimeter lang und oval. Das ist deutlich größer als ein Fuchsabdruck mit rund fünf Zentimetern."),
+            ("Wie erkenne ich eine Wolfsspur im Schnee?",
+             "An einer fast geraden, geschnürten Linie großer, ovaler Abdrücke mit sichtbaren Krallen. Die Spur biegt selten ab und folgt oft Wegen."),
+            ("Wie unterscheide ich Wolfs- und Hundespuren?",
+             "Wolfsspuren laufen zielstrebig geradeaus, Hundespuren oft im Zickzack. Beim Wolf sitzen die Zehen enger zusammen. Ein einzelner Abdruck ist nie sicher."),
+            ("Wo kann ich Wolfsspuren melden?",
+             "Bei der Wolfsstelle oder dem Wolfsmonitoring deines Bundeslandes. Ein Foto mit Lineal, Ort und Datum hilft dort bei der Einschätzung."),
+        ],
+        more=[("Wolf", "arten/wolf/"), ("Wolf oder Hund?", "unterscheiden/wolf-oder-hund/"), ("Rotfuchs", "arten/rotfuchs/"),
+              ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
+        gear=GEAR,
+    ),
+    dict(
+        slug="waschbaerspuren",
+        title="Waschbärspuren: Trittsiegel erkennen",
+        desc="Waschbärspuren erkennen: handähnliche Trittsiegel mit fünf langen Fingern, Unterschied zu Marder und Marderhund, Fundorte am Bach und am Haus.",
+        h1="Waschbärspuren erkennen",
+        crumb="Waschbärspuren",
+        intro=("Der Waschbär hinterlässt Abdrücke, die wie kleine Kinderhände aussehen. Du findest sie im Schlamm am Bach, auf Terrassen und manchmal auf dem Dach. "
+               "So erkennst du sie und trennst sie von Marder, Marderhund und Dachs."),
+        groups=[("So sieht das Trittsiegel aus", ["waschbaer"]),
+                ("Zum Vergleich", ["baummarder", "marderhund", "dachs", "wildkatze"])],
+        text=[
+            ("Das Trittsiegel",
+             ["Der Waschbär geht auf der ganzen Sohle. Die Vorderpfote hinterlässt einen handähnlichen Abdruck mit fünf langen, getrennten Fingern, die Hinterpfote einen längeren Abdruck, der an einen kleinen Kinderfuß erinnert. "
+              "Die Länge liegt bei etwa sechs bis sieben Zentimetern, Krallen sind oft zu sehen."]),
+            ("Waschbär oder Marder?",
+             ["Marder haben ebenfalls fünf Zehen, doch ihre Zehen sind kürzer und der Abdruck wirkt kompakter. Beim Waschbären stehen die Finger weit auseinander und sind deutlich länger. "
+              "Der Dachs hinterlässt einen breiten Abdruck mit sehr langen Grabekrallen. Mehr zu den Tieren: [[arten/waschbaer/|Waschbär]] und [[arten/baummarder/|Baummarder]], "
+              "zur Verwechslung mit dem Marderhund [[unterscheiden/waschbaer-oder-marderhund/|Waschbär oder Marderhund]]."]),
+            ("Wo du Waschbärspuren findest",
+             ["Am häufigsten im weichen Schlamm an Bächen, Teichen und Ufern, wo der Waschbär nach Futter tastet. Auch auf Terrassen, Dächern und an Regenrinnen, über die er klettert, bleiben nach Regen Abdrücke zurück. "
+              "In der Dämmerung und nachts ist er unterwegs, tagsüber schläft er in Baumhöhlen, auf Dachböden oder in Schuppen."]),
+            ("Nicht verwechseln mit …",
+             [["<b>Marder:</b> kleiner, Zehen kurz und beisammen, oft Sprungspur in Paaren.",
+               "<b>Marderhund:</b> vier Zehen mit Krallen, länglicher Abdruck, hundeähnlich.",
+               "<b>Dachs:</b> breiter Abdruck, fünf Zehen mit sehr langen Krallen.",
+               "<b>Hauskatze:</b> rundlich, vier Zehen, keine Krallen."]]),
+            ("Spuren am Haus",
+             ["Kratzspuren an Fallrohren und Baumstämmen, aufgerissene Mülltonnen und umgestürzte Blumentöpfe weisen auf einen Waschbären hin. "
+              "Sichere Mülltonnen und lass kein Tierfutter draußen stehen. Kotstellen, sogenannte Latrinen, fasst du nicht an, weil der Kot Krankheitserreger enthalten kann."]),
+        ],
+        faq=[
+            ("Wie sieht eine Waschbärspur aus?",
+             "Wie eine kleine Kinderhand: fünf lange, getrennte Finger vorn, hinten ein längerer Abdruck wie ein kleiner Fuß. Die Länge beträgt etwa sechs bis sieben Zentimeter."),
+            ("Woran erkenne ich Waschbärspuren im Schlamm?",
+             "An den weit gespreizten, langen Fingern, die man einzeln erkennt. Marderspuren sind kompakter und zeigen kürzere Zehen."),
+            ("Wo laufen Waschbären?",
+             "Vor allem an Bächen und Teichen, in Parks, Gärten und auf Dächern. Sie sind in der Dämmerung und nachts unterwegs."),
+            ("Wie unterscheide ich Waschbär und Marder?",
+             "Der Waschbär hat längere, weit auseinanderstehende Finger und hinterlässt einen handähnlichen Abdruck. Beim Marder wirken Zehen und Ballen gedrungener."),
+        ],
+        more=[("Waschbär", "arten/waschbaer/"), ("Waschbär oder Marderhund?", "unterscheiden/waschbaer-oder-marderhund/"), ("Marderspuren", "spuren/marderspuren/"),
+              ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
+        gear=GEAR,
+    ),
+    dict(
+        slug="reh-und-hirschspuren",
+        title="Reh- und Hirschspuren: Trittsiegel erkennen",
+        desc="Rehspuren und Hirschspuren erkennen: Trittsiegel von Reh, Damhirsch und Rothirsch, Unterschied zu Wildschwein und Schaf, dazu Fege- und Verbissspuren.",
+        h1="Reh- und Hirschspuren erkennen",
+        crumb="Reh- und Hirschspuren",
+        intro=("Reh, Damhirsch und Rothirsch laufen auf zwei Zehenspitzen und hinterlassen zweigeteilte Abdrücke, die Schalen. Sie unterscheiden sich vor allem in der Größe. "
+               "Hier lernst du, die drei Tiere an den Trittsiegeln zu trennen."),
+        groups=[("So sehen die Trittsiegel aus", ["reh", "damhirsch", "rothirsch"]),
+                ("Zum Vergleich", ["wildschwein"])],
+        text=[
+            ("Das Trittsiegel",
+             ["Der Abdruck besteht aus zwei Schalen, die vorn spitz zulaufen und sich in der Mitte berühren. Ein Reh-Trittsiegel misst etwa vier bis fünf Zentimeter, "
+              "beim Damhirsch sind es rund sechs, beim Rothirsch acht bis neun Zentimeter. Auf festem Boden siehst du nur die Schalen. Im Schlamm, im Schnee und beim Laufen drücken sich dahinter die Afterklauen ab."]),
+            ("Reh oder Hirsch?",
+             ["Vergleiche vor allem die Größe. Das Reh hinterlässt einen schlanken, spitzen Abdruck, der Rothirsch einen deutlich größeren mit breiteren Schalen. "
+              "Der Damhirsch liegt dazwischen. Sicher entscheidest du nur mit Lineal und dem Fundort: Rothirsche leben in großen Waldgebieten, Rehe findest du fast überall. "
+              "Zu den Tieren: [[arten/reh/|Reh]], [[arten/damhirsch/|Damhirsch]], [[arten/rothirsch/|Rothirsch]], zum Vergleich [[unterscheiden/reh-oder-rothirsch/|Reh oder Rothirsch]] "
+              "und [[unterscheiden/rothirsch-oder-damhirsch/|Rothirsch oder Damhirsch]]."]),
+            ("Hirsch oder Wildschwein?",
+             ["Das Wildschwein hat stumpfere, rundere Schalen, und die Afterklauen drücken sich schon auf weichem Boden deutlich ab. Mehr dazu auf der Seite "
+              "[[spuren/wildschweinspuren/|Wildschweinspuren]]. Schafe und Ziegen sehen ähnlich aus wie Rehe, ihre Schalen sind aber meist kürzer und runder."]),
+            ("Die Fährte",
+             ["Im Schritt liegen die Abdrücke hintereinander in einer fast geraden Linie. Auf der Flucht springen die Tiere, die Abdrücke liegen weit auseinander, die Schalen sind gespreizt und die Afterklauen deutlich zu sehen. "
+              "Trittsiegel in einer Gruppe stammen oft von einem Sprung oder einem Rudel."]),
+            ("Weitere Spuren",
+             [["<b>Verbiss:</b> Triebe und Knospen sind abgerupft, die Enden wirken ausgefranst, weil Rehe keine oberen Schneidezähne haben.",
+               "<b>Fegen:</b> Böcke und Hirsche reiben ihr Geweih an jungen Bäumen und schaben die Rinde ab.",
+               "<b>Schälen:</b> Rothirsche nagen im Winter Rindenstreifen von Stämmen ab.",
+               "<b>Bett:</b> Eine flache, warme Mulde im Gras oder Laub zeigt, wo ein Reh geruht hat."]]),
+            ("Rücksicht und Abstand",
+             ["Beobachte Rehe und Hirsche aus der Ferne und bleibe auf den Wegen, besonders in der Dämmerung und im Winter. Ein allein liegendes Kitz ist nicht verlassen, also nicht anfassen. Hunde gehören an die Leine."]),
+        ],
+        faq=[
+            ("Wie groß ist eine Rehspur?",
+             "Das Trittsiegel ist etwa vier bis fünf Zentimeter lang, schmal und vorn spitz. Es besteht aus zwei Schalen."),
+            ("Wie unterscheide ich Reh- und Hirschspuren?",
+             "Über die Größe: Das Reh misst vier bis fünf, der Damhirsch etwa sechs und der Rothirsch acht bis neun Zentimeter. Mit einem Lineal neben dem Abdruck gelingt der Vergleich am besten."),
+            ("Woran erkenne ich Wildschweinspuren im Vergleich zu Rehspuren?",
+             "Wildschweine haben stumpfere, rundere Schalen und deutlich sichtbare Afterklauen, auch auf mäßig weichem Boden. Rehabdrücke sind schmaler und spitzer."),
+            ("Wie sehen Rehspuren im Schnee aus?",
+             "Als Reihe zweigeteilter, spitzer Abdrücke. Beim schnellen Laufen spreizen sich die Schalen und die Afterklauen sind mit zu sehen."),
+            ("Was ist Verbiss?",
+             "Verbiss nennt man abgefressene Knospen und Triebe an Jungbäumen. Bei Rehen sind die Bissstellen ausgefranst, weil ihnen die oberen Schneidezähne fehlen."),
+        ],
+        more=[("Reh", "arten/reh/"), ("Rothirsch", "arten/rothirsch/"), ("Damhirsch", "arten/damhirsch/"), ("Reh oder Rothirsch?", "unterscheiden/reh-oder-rothirsch/"),
+              ("Wildschweinspuren", "spuren/wildschweinspuren/"), ("Alle Tierspuren", "spuren/")],
         gear=GEAR,
     ),
 ]
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
 # Artseiten, auf denen ein Verweis zur passenden Spurenseite steht
-PAGE_OF_SPECIES = {"baummarder": "marderspuren", "steinmarder": "marderspuren", "wildschwein": "wildschweinspuren"}
+PAGE_OF_SPECIES = {"baummarder": "marderspuren", "steinmarder": "marderspuren", "wildschwein": "wildschweinspuren", "wolf": "wolfsspuren", "waschbaer": "waschbaerspuren",
+                   "reh": "reh-und-hirschspuren", "rothirsch": "reh-und-hirschspuren", "damhirsch": "reh-und-hirschspuren"}
 
 
 def paras(R, items):

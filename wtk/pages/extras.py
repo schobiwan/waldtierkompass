@@ -44,6 +44,9 @@ def llms_txt():
              f"- [Fährten lesen]({DOMAIN}/spuren/faehrten-lesen/): Anleitung für Einsteiger",
              f"- [Marderspuren]({DOMAIN}/spuren/marderspuren/): Trittsiegel von Baum- und Steinmarder",
              f"- [Wildschweinspuren]({DOMAIN}/spuren/wildschweinspuren/): Trittsiegel, Wühlstellen, Suhlen",
+             f"- [Wolfsspuren]({DOMAIN}/spuren/wolfsspuren/): Trittsiegel, Schnüren, Unterschied zum Hund",
+             f"- [Waschbärspuren]({DOMAIN}/spuren/waschbaerspuren/): handähnliche Abdrücke, Fundorte",
+             f"- [Reh- und Hirschspuren]({DOMAIN}/spuren/reh-und-hirschspuren/): Trittsiegel, Verbiss, Fegen",
              f"- [Waldjahr]({DOMAIN}/waldjahr/): welche Tiere in welchem Monat aktiv sind",
              f"- [Ausrüstung]({DOMAIN}/ausruestung/): Fernglas, Wildkamera, Bestimmungsbücher",
              f"- [Über den Waldtierkompass]({DOMAIN}/ueber/): wer die Seite macht, Quellen und Finanzierung", ""]
