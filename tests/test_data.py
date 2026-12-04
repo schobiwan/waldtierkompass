@@ -5,7 +5,7 @@ import unittest
 
 import art
 from data import SPECIES, PAIRS, PAIR_DEEP, EXT, GROUPS, HABS, ACTS, SIZES, MONTH_EVENTS
-from wtk.config import HERE
+from wtk.config import HERE, TAGS
 from wtk.helpers import BY, CREDITS, photo_key
 from wtk.products import PRODUCTS, PHOTO, GEAR_FOR, GEAR_GRP, gear_for_month
 from wtk.pages.tracks import GROUPS as TRACK_GROUPS, TRACK_CM
@@ -130,7 +130,11 @@ class Products(unittest.TestCase):
         for k, p in PRODUCTS.items():
             with self.subTest(k):
                 self.assertTrue(p["url"].startswith("https://www.amazon.de/"))
-                self.assertIn("tag=schobiwan-21", p["url"])
+                self.assertNotIn("tag=", p["url"])
+                self.assertTrue(p["url"].endswith(("?", "&")))
+        self.assertEqual(set(TAGS), {"start", "art", "spuren", "ratgeber"})
+        for t in TAGS.values():
+            self.assertRegex(t, r"^wkompass-[a-z]+-21$")
 
 
 class Tracks(unittest.TestCase):

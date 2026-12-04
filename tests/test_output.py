@@ -89,6 +89,8 @@ class Pages(unittest.TestCase):
                     continue
                 with self.subTest(rel):
                     self.assertIn('rel="sponsored nofollow noopener"', a)
+                    # jeder Werbelink trägt die Tracking-ID seines Werbeplatzes
+                    self.assertRegex(a, r'tag=wkompass-(start|art|spuren|ratgeber)-21"')
 
     def test_json_ld_valid(self):
         for rel, t in self.pages.items():

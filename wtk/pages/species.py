@@ -21,7 +21,7 @@ def build_index():
         n += len(ss)
     body = (f'<section class="block page"> <div class="wrap"> <h1>Alle Waldtiere</h1> {actlegend()} <p class="intro">{len(SPECIES)} Arten, nach Gruppen geordnet. '
             f'Zum Suchen und Filtern geht es zur <a href="../index.html#arten">Startseite</a>.</p> {"".join(sec)} </div> </section>'
-            f'{gearband(R, "Zum Beobachten und Bestimmen", ("fernglas", "buch", "wildkamera", "lampe"))}')
+            f'{gearband(R, "Zum Beobachten und Bestimmen", ("fernglas", "buch-lebensgross", "wildkamera", "waldfuehrer"), "art")}')
     write("arten/index.html", page("arten/index.html", "Waldtiere in Deutschland: alle Arten im Überblick", f"Waldtiere in Deutschland als Liste: {len(SPECIES)} Arten von Huftieren und Raubtieren bis zu Amphibien, Reptilien und Insekten, mit Foto und Steckbrief.",
                                    body, active="index", crumbs=[("Arten", "")]))
 
@@ -126,7 +126,7 @@ def build(s):
     marks = "".join(f"<li>{esc(m)}</li>" for m in s["marks"])
     life = "".join(f'<details class="fold" open data-fold><summary><h3>{esc(a)}</h3></summary><p>{esc(b)}</p></details>' for a, b in s["life"])
     wiki = "https://de.wikipedia.org/w/index.php?search=" + s["lat"].replace(" ", "+")
-    gear = "".join(product(R, g, True) for g in gear_for(s))
+    gear = "".join(product(R, g, True, place="art") for g in gear_for(s))
     top = (f'<div class="sp-top"> <figure class="sp-photo"> {img(R, k, s["n"], eager=True, high=True, sizes="(max-width: 760px) 92vw, 560px")} <figcaption>{credit(k)}</figcaption> </figure> '
            f'<div class="sp-intro"> <h1>{esc(s["n"])}</h1> <p class="latin" lang="la">{esc(s["lat"])}</p> '
            f'<p class="row"><span class="tag status">{esc(s["grp"])}</span><span class="tag">{esc(s["sz"])}</span>{act_tags}</p> '

@@ -85,7 +85,7 @@ def build():
             '<p class="intro small">Die Zeichnungen sind im Verhältnis zueinander skaliert: Ein großes Siegel ist auch in Wirklichkeit größer.</p> </div> </section> '
             f'{detail_section(R)}\n{secs}\n{nut_table(R)}\n'
             f'<section class="block" aria-labelledby="h-tip"><div class="wrap"><h2 id="h-tip">Tipps für die Spurensuche</h2><ul class="explore tips">{tips}</ul></div></section>')
-    body += gearband(R, "Für die Spurensuche", ("buch", "gips", "lupe", "wildkamera"))
+    body += gearband(R, "Für die Spurensuche", ("buch-lebensgross", "buch-basic", "messschieber", "gips"), "spuren")
     write("spuren/index.html", page("spuren/index.html", "Tierspuren bestimmen: Trittsiegel im Wald lesen",
                                     "Tierspuren bestimmen: Trittsiegel und Fußspuren von Reh, Fuchs, Marder, Wildschwein und Co. mit Zeichnungen, dazu Fraßspuren an Haselnüssen.",
                                     body, active="spuren", crumbs=[("Spuren", "")]))

@@ -23,6 +23,13 @@ INDEXNOW_KEY = "5e1f0c9a7b3d4e8f9a2c6b1d0e7f3a48"
 
 # Amazon-Partner-ID
 TAG = "schobiwan-21"
+# Eine Amazon-Tracking-ID je Werbeplatz, damit sich im PartnerNet auswerten lässt, welche Platzierung wirkt (Dez. 2026)
+TAGS = {
+    "start": "wkompass-start-21",        # Startseite
+    "art": "wkompass-art-21",            # Artseiten und Artenübersicht
+    "spuren": "wkompass-spuren-21",      # Spurenübersicht und Spurenseiten
+    "ratgeber": "wkompass-ratgeber-21",  # Ausrüstung, Monate, Vergleiche
+}
 
 # Awin-Bestätigung der Werbefläche (nur Startseite)
 AWIN_META = '<meta name="verification" content="a0ca5410287e16bad10570b80f3630af">'

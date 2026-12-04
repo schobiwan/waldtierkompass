@@ -22,7 +22,7 @@ EXPLORE_SISTERS = [
     ("Meereskompass", "Robbe, Wal und Qualle?", "Seehunde, Schweinswale und Strandfunde an Nord- und Ostsee findest du auf der Schwesterseite Meereskompass."),
     ("Gartentierkompass", "Käfer, Schnecke, Schmetterling?", "Igel, Marienkäfer, Schnecken und andere Gartentiere findest du auf der Schwesterseite Gartentierkompass."),
 ]
-GEAR = ("fernglas", "wildkamera", "waermebild", "lampe", "buch", "gips", "lupe", "igelhaus")
+GEAR = ("fernglas", "wildkamera", "buch-lebensgross", "waermebild", "lampe", "buch-kinder-wald", "gips", "igelhaus")
 
 
 def ranked_now():
@@ -108,7 +108,7 @@ def build():
     ranked = ranked_now()
     spot = ranked[0]
     body = "\n".join([hero(now_name, spot), now_band(now_name, ranked, spot), search_bar(now_name), species_grid(),
-                      gearband("", "Gut ausgerüstet in den Wald", GEAR), explore()])
+                      gearband("", "Gut ausgerüstet in den Wald", GEAR, "start"), explore()])
     write("index.html", page("index.html", "Waldtierkompass – Waldtiere in Deutschland bestimmen",
                              f"Waldtiere bestimmen leicht gemacht: {len(SPECIES)} Tiere aus deutschen Wäldern mit Trittsiegeln, Doppelgängern und Waldkalender.",
                              body, active="index", script="home.js", is_home=True))

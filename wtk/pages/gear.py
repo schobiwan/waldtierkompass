@@ -5,9 +5,12 @@ from ..layout import page
 from ..products import product, ADNOTE
 
 SECTIONS = [
-    ("Beobachten", ("fernglas", "waermebild", "wildkamera", "lampe")),
-    ("Spuren und Fraßspuren", ("buch", "gips", "lupe", "detektor")),
-    ("Für Garten und Waldrand", ("igelhaus", "fledermauskasten", "futterkasten")),
+    ("Beobachten", ("fernglas", "monokular", "waermebild", "nachtsicht", "wildkamera", "lampe", "detektor")),
+    ("Still sitzen und warten", ("tarnzelt", "hocker", "notizbuch")),
+    ("Spuren und Fraßspuren", ("buch-lebensgross", "buch-olsen", "buch-basic", "messschieber", "gips", "lupe", "handschuhe")),
+    ("Bücher für den ganzen Wald", ("waldfuehrer", "buch")),
+    ("Für Kinder", ("buch-kinder-wald", "buch-kinder-spuren", "becherlupe")),
+    ("Für Garten und Waldrand", ("igelhaus", "fledermauskasten", "futterkasten", "bilchkasten")),
 ]
 
 ADVICE = ('<section class="block"><div class="wrap prose"><h2>Worauf es beim Fernglas ankommt</h2><p>Für die Dämmerung ist ein 8x42 oder 10x42 ideal: Die zweite Zahl ist der '

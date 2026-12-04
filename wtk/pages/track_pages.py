@@ -16,8 +16,6 @@ def rich(t, R):
     return LINK.sub(lambda m: f'<a href="{R}{m.group(1)}index.html">{m.group(2)}</a>', esc(t))
 
 
-GEAR = ("Für die Spurensuche", ("buch", "gips", "lupe", "wildkamera"))
-
 PAGES = [
     dict(
         slug="marderspuren",
@@ -66,7 +64,7 @@ PAGES = [
         ],
         more=[("Baummarder", "arten/baummarder/"), ("Steinmarder", "arten/steinmarder/"), ("Baummarder oder Steinmarder?", "unterscheiden/baummarder-oder-steinmarder/"),
               ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
-        gear=GEAR,
+        gear=("Für die Spurensuche", ("buch-lebensgross", "messschieber", "gips", "wildkamera")),
     ),
     dict(
         slug="wildschweinspuren",
@@ -111,7 +109,7 @@ PAGES = [
         ],
         more=[("Wildschwein", "arten/wildschwein/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/"),
               ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
-        gear=GEAR,
+        gear=("Für die Spurensuche", ("buch-olsen", "messschieber", "wildkamera", "waermebild")),
     ),
     dict(
         slug="faehrten-lesen",
@@ -165,7 +163,7 @@ PAGES = [
         more=[("Alle Tierspuren", "spuren/"), ("Marderspuren", "spuren/marderspuren/"), ("Wildschweinspuren", "spuren/wildschweinspuren/"),
               ("Wolfsspuren", "spuren/wolfsspuren/"), ("Waschbärspuren", "spuren/waschbaerspuren/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/"),
               ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Doppelgänger unterscheiden", "unterscheiden/"), ("Ausrüstung", "ausruestung/")],
-        gear=GEAR,
+        gear=("Für die Spurensuche", ("buch-lebensgross", "buch-basic", "messschieber", "notizbuch")),
     ),
     dict(
         slug="wolfsspuren",
@@ -210,7 +208,7 @@ PAGES = [
         ],
         more=[("Wolf", "arten/wolf/"), ("Wolf oder Hund?", "unterscheiden/wolf-oder-hund/"), ("Rotfuchs", "arten/rotfuchs/"),
               ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
-        gear=GEAR,
+        gear=("Für die Spurensuche", ("buch-olsen", "gips", "messschieber", "wildkamera")),
     ),
     dict(
         slug="waschbaerspuren",
@@ -254,7 +252,7 @@ PAGES = [
         ],
         more=[("Waschbär", "arten/waschbaer/"), ("Waschbär oder Marderhund?", "unterscheiden/waschbaer-oder-marderhund/"), ("Marderspuren", "spuren/marderspuren/"),
               ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
-        gear=GEAR,
+        gear=("Für die Spurensuche", ("buch-basic", "gips", "wildkamera", "messschieber")),
     ),
     dict(
         slug="reh-und-hirschspuren",
@@ -303,7 +301,7 @@ PAGES = [
         ],
         more=[("Reh", "arten/reh/"), ("Rothirsch", "arten/rothirsch/"), ("Damhirsch", "arten/damhirsch/"), ("Reh oder Rothirsch?", "unterscheiden/reh-oder-rothirsch/"),
               ("Wildschweinspuren", "spuren/wildschweinspuren/"), ("Alle Tierspuren", "spuren/")],
-        gear=GEAR,
+        gear=("Für die Spurensuche", ("buch-lebensgross", "messschieber", "fernglas", "tarnzelt")),
     ),
     dict(
         slug="losung-bestimmen",
@@ -359,7 +357,7 @@ PAGES = [
         ],
         more=[("Dachs", "arten/dachs/"), ("Rotfuchs", "arten/rotfuchs/"), ("Reh", "arten/reh/"), ("Marderspuren", "spuren/marderspuren/"),
               ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
-        gear=GEAR,
+        gear=("Für die Spurensuche", ("handschuhe", "buch-olsen", "lupe", "notizbuch")),
     ),
 ]
 
@@ -413,7 +411,7 @@ def build_page(p, track_item):
     sections += ('<section class="more" aria-labelledby="h-more"><h2 id="h-more">Weiterlesen</h2><ul class="pills">'
                  + "".join(f'<li><a href="{R}{href}index.html">{esc(lab)}</a></li>' for lab, href in p["more"]) + "</ul></section>")
     body = (f'<article class="wrap pairpage trackpage"> <h1>{esc(p["h1"])}</h1> <p class="intro">{rich(p["intro"], R)}</p> {sections} </article>'
-            f'{gearband(R, *p["gear"])}')
+            f'{gearband(R, *p["gear"], "spuren")}')
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": p["h1"], "description": p["desc"], "inLanguage": "de-DE",
           "url": f'{DOMAIN}/spuren/{p["slug"]}/', "dateModified": CONTENT_ISO, "author": AUTHOR}
     body += ld_script(faq_ld(p), safe=True)   # FAQPage als eigenes Skript (je Skript ein Objekt)
