@@ -59,10 +59,26 @@ def nav_tabs(R, path, active):
     return "".join(out)
 
 
+def mobile_menu(R, path, active):
+    """Menüfenster für den Menüknopf am Handy: alle Bereiche und Unterseiten auf einen Blick."""
+    area = AREA.get(active or "")
+    out = []
+    for m in NAV:
+        cur = ' aria-current="page"' if area == m["key"] and "items" not in m else ""
+        if "items" not in m:
+            out.append(f'<li class="mtop"><a href="{R}{m["href"]}"{cur}>{m["label"]}</a></li>')
+            continue
+        lis = "".join(f'<li><a href="{R}{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a></li>' for h, t, d in m["items"])
+        out.append(f'<li class="mgroup"><p class="mhead">{m["label"]}</p><ul>{lis}</ul></li>')
+    return "".join(out)
+
+
 def appnav(R, path, active):
     return (f'<nav class="appnav" aria-label="Hauptnavigation"> <div class="wrap"> <a class="brand" href="{R}index.html">{LOGO_USE}<span>{SITE}</span><span class="sr-only">, zur Startseite</span></a> '
             f'<ul class="tabs" id="tabs"> {nav_tabs(R, path, active)} </ul> '
-            f'<button class="navsearch" type="button" id="navsearch" aria-haspopup="dialog" aria-controls="sdlg">{ICON["find"]}<span class="sr-only">Tier suchen</span><span class="nsl" aria-hidden="true">Suchen</span></button> </div> '
+            f'<button class="navsearch" type="button" id="navsearch" aria-haspopup="dialog" aria-controls="sdlg">{ICON["find"]}<span class="sr-only">Tier suchen</span><span class="nsl" aria-hidden="true">Suchen</span></button> '
+            f'<button class="navmenu" type="button" id="navmenu" aria-expanded="false" aria-controls="mnav" hidden>{ICON["menu"]}<span class="sr-only">Menü</span></button> </div> '
+            f'<nav class="mnav" id="mnav" aria-label="Alle Bereiche" hidden><ul>{mobile_menu(R, path, active)}</ul></nav> '
             '<div class="mbackdrop" id="mbackdrop" hidden></div> </nav>')
 
 

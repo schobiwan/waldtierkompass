@@ -288,10 +288,33 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
   .tab:hover{background:color-mix(in srgb,var(--nav-active) 55%,#fff)}
   .tab[aria-current=page],.tab[aria-current=true],.tab[aria-expanded=true]{background:var(--nav-active)}
 }
+.navmenu{display:none}
 @media(max-width:960px){
-  .brand{font-size:1.2rem}
+  .appnav{position:relative;z-index:auto}
+  .appnav .wrap{position:relative;z-index:25;gap:4px;background:#fff}
+  .brand{margin-right:auto;font-size:1.2rem}
   .appnav .logo{width:30px;height:30px}
+  .navsearch{margin-left:0}
+  .navmenu{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--heading);cursor:pointer;flex:none}
+  .navmenu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .navmenu:hover,.navmenu[aria-expanded=true]{background:var(--nav-active)}
+  .navmenu .i-shut,.navmenu[aria-expanded=true] .i-open{display:none}
+  .navmenu[aria-expanded=true] .i-shut{display:inline}
+  .mnav{position:absolute;z-index:30;left:8px;right:8px;top:calc(100% + 4px);max-height:calc(100vh - 84px);overflow:auto;padding:8px 12px 12px;border-radius:14px;background:var(--surface);color:var(--fg);box-shadow:0 18px 48px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.08);animation:sheet .22s ease both}
+  .mnav ul{list-style:none;margin:0;padding:0}
+  .mnav .mhead{margin:8px 10px 2px;font-size:.8rem;font-weight:700;color:var(--muted)}
+  .mnav a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;color:var(--heading);font-weight:700;text-decoration:none}
+  .mnav a:hover{background:var(--nav-active)}
+  .mnav a[aria-current=page]{background:var(--nav-active)}
+  .mnav .mgroup li:not(.mgroup) a{font-weight:600}
+  .mnav .mtop{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+  .mnav .mtop+.mtop{border-top:0;margin-top:0;padding-top:0}
 }
+@media(max-width:420px){
+  .brand{font-size:1.1rem}
+  .navsearch{padding:0 10px 0 16px}
+}
+@media(min-width:961px){.mnav{display:none!important}}
 
 /* ---------- Übernommen vom Vogelkompass (11.11.2026) ---------- */
 /* Autorenzeile unter der Überschrift und Projektzeile im Footer */

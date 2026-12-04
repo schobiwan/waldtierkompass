@@ -15,6 +15,27 @@ triggers.forEach((t) => {
   t.setAttribute("aria-controls", `menu-${t.dataset.menu}`);
 });
 
+// Menüknopf am Handy: Fenster mit allen Bereichen unter der Kopfleiste
+const mbtn = $("navmenu"), mnav = $("mnav");
+function closeMenu(focusBtn = false) {
+  if (!mbtn || mnav.hidden) return;
+  mnav.hidden = true; mbtn.setAttribute("aria-expanded", "false");
+  if (backdrop) backdrop.hidden = true;
+  if (focusBtn) mbtn.focus();
+}
+function openMenu() {
+  closeAll();
+  mnav.hidden = false; mbtn.setAttribute("aria-expanded", "true");
+  if (backdrop) backdrop.hidden = false;
+}
+if (mbtn && mnav) {
+  mbtn.hidden = false;
+  mbtn.addEventListener("click", () => (mnav.hidden ? openMenu() : closeMenu()));
+  $("navsearch")?.addEventListener("click", () => closeMenu());
+  mnav.addEventListener("focusout", (e) => { if (!mnav.contains(e.relatedTarget) && e.relatedTarget !== mbtn) closeMenu(); });
+  addEventListener("resize", () => { if (!mobile()) closeMenu(); });
+}
+
 function closeAll(except) {
   triggers.forEach((t) => {
     if (t === except) return;
@@ -25,6 +46,7 @@ function closeAll(except) {
 }
 let openedAt = 0; // Zeitpunkt, zu dem ein Menü per Maus aufging
 function open(t, focusFirst = false) {
+  closeMenu();
   closeAll(t);
   t.setAttribute("aria-expanded", "true");
   panelOf(t).hidden = false;
@@ -61,11 +83,12 @@ triggers.forEach((t) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
+  if (mnav && !mnav.hidden) { closeMenu(true); return; }
   const t = triggers.find(isOpen);
   if (!t) return;
   closeAll(); t.focus();
 });
-document.addEventListener("click", (e) => { if (!e.target.closest(".has-menu")) closeAll(); });
-backdrop?.addEventListener("click", () => closeAll());
+document.addEventListener("click", (e) => { if (!e.target.closest(".has-menu, .navmenu, .mnav")) closeAll(); });
+backdrop?.addEventListener("click", () => { closeAll(); closeMenu(); });
 // Ein Klick auf einen Eintrag mit Sprungmarke auf derselben Seite schließt das Menü
 $$(".mpanel a").forEach((a) => a.addEventListener("click", () => closeAll()));
