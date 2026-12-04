@@ -210,10 +210,9 @@ section.block>.wrap>h2+.grid,section.block>.wrap>h2+.pills,section.block>.wrap>h
 /* Abstände mobil: Abschnitte enger, Footer direkt an farbige Bänder */
 @media(max-width:760px){
 section.block{padding-top:36px}
-footer{margin-top:40px}
 .gearband{margin-top:36px}
 }
-main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+footer{margin-top:0;border-top:0}
+main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+footer{margin-top:0}
 
 /* Barrierefreiheit (Bericht vom 4.11.2026) */
 /* 1.4.10: lange Artnamen auf schmalen Karten trennen statt abschneiden */
@@ -299,7 +298,7 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
 /* Autorenzeile unter der Überschrift und Projektzeile im Footer */
 .byline{margin:4px 0 14px;font-size:.88rem;color:var(--muted)}
 .byline a,footer .fby a{color:inherit;text-underline-offset:3px}
-.byline a:hover,footer .fby a:hover{color:var(--rust)}
+.byline a:hover{color:var(--rust)}
 footer .fby{margin:14px 0 4px;font-weight:600}
 /* Hover für alle Knöpfe: Hauptknopf etwas kräftiger, umrandete Knöpfe mit Rand und leichter Fläche */
 .btn{transition:background-color .15s,border-color .15s,color .15s}
@@ -397,7 +396,6 @@ section.block.page{padding-top:28px}
 .azlist{gap:14px}
 .azlist a{padding:10px}
 .prose p,.prose li{line-height:1.7}
-footer{margin-top:88px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.bird .txt{padding:12px 13px 14px}section.block{padding-block:48px 8px}:root{--sep:36px}}
 /* <source> in <picture> (display:contents) darf keine Rasterzelle belegen – sonst rutscht z. B. „Nicht verwechseln“ auseinander */
 source{display:none}

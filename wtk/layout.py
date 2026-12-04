@@ -76,22 +76,34 @@ def search_dialog(R):
 
 
 # ------------------------------------------------------------------ Fußzeile
-FOOT_DISCOVER = [("arten/index.html", "Alle Waldtiere"), ("spuren/index.html", "Spuren lesen"), ("unterscheiden/index.html", "Doppelgänger unterscheiden"),
-                 ("waldjahr/index.html", "Waldjahr und Kalender"), ("ausruestung/index.html", "Ausrüstung")]
+FOOT_SPECIES = [("arten/index.html", "Alle Waldtiere von A bis Z"), ("spuren/index.html", "Spuren lesen"), ("unterscheiden/index.html", "Doppelgänger unterscheiden")]
+FOOT_WOOD = [("waldjahr/index.html", "Waldjahr und Kalender"), ("ausruestung/index.html", "Ausrüstung")]
 FOOT_LEGAL = [("ueber/index.html", "Über den Waldtierkompass"), ("impressum/index.html", "Impressum"), ("datenschutz/index.html", "Datenschutz"),
               ("bildnachweis/index.html", "Bildnachweis und Lizenzen")]
 FOOT_SISTERS = [("Vogelkompass", "Vögel bestimmen"), ("Meereskompass", "Tiere an der Küste"), ("Gartentierkompass", "Tiere im Garten")]
+FOOT_FEEDBACK = "mailto:info@nicoschober.com?subject=Waldtierkompass%3A%20Feedback"
+
+# Fußbereich „Lichtung“: zwei sanfte Hügel und eine kleine Fichtengruppe (reine Zierde), darunter der dunkle Block mit den Links
+FIR = "M20 0C22 8 27 14 30 18L25 17C28 26 32 32 35 37L28 35C31 46 35 53 38 60L30 57C33 68 36 76 40 84L23 80V100H17V80L0 84C4 76 7 68 10 57L2 60C5 53 9 46 12 35L5 37C8 32 12 26 15 17L10 18C13 14 18 8 20 0Z"
+FOOT_SCENE = ('<div class="fscene" aria-hidden="true"> <svg class="fs-land" viewBox="0 0 1200 100" preserveAspectRatio="none" focusable="false">'
+              '<path class="fs-far" d="M0 62C200 30 380 44 560 54S860 22 1040 40 1160 50 1200 46V100H0Z"/>'
+              '<path class="fs-near" d="M0 84C240 60 420 78 620 72S900 58 1080 70 1200 76 1200 76V100H0Z"/></svg>'
+              f'<svg class="fs-firs" viewBox="0 0 96 100" focusable="false"><path transform="translate(0 34) scale(.66)" d="{FIR}"/><path transform="translate(24 0)" d="{FIR}"/>'
+              f'<path transform="translate(58 22) scale(.78)" d="{FIR}"/></svg> </div>')
 
 
 def footer(R):
     li = lambda xs: "".join(f'<li><a href="{R}{h}">{t}</a></li>' for h, t in xs)
     sis = "".join(f'<li><a href="{SISTER_URL[n]}" rel="noopener">{n}: {t}</a></li>' for n, t in FOOT_SISTERS)
-    return (f'<footer> <div class="wrap"> <a class="flogo" href="{R}index.html">{LOGO_USE}<span>{SITE}</span></a> <div class="fcols"> '
-            f'<nav aria-label="Entdecken"><p class="fhead">Entdecken</p><ul>{li(FOOT_DISCOVER)}</ul></nav> '
-            f'<nav aria-label="Rechtliches"><p class="fhead">Rechtliches</p><ul>{li(FOOT_LEGAL)}</ul></nav> '
-            f'<nav aria-label="Schwesterseiten"><p class="fhead">Schwesterseiten</p><ul>{sis}</ul></nav> </div> '
+    legal = "".join(f'<a href="{R}{h}">{t}</a>' for h, t in FOOT_LEGAL)
+    return (f'<footer> {FOOT_SCENE} <div class="fground"> <div class="wrap"> <div class="frow"> '
+            f'<div class="flead"> <a class="flogo" href="{R}index.html">{LOGO_USE}<span>{SITE}</span></a> <p>Waldtiere in Deutschland bestimmen, Spuren lesen und beobachten.</p> </div> '
+            f'<div class="fcols"> <nav aria-label="Bestimmen"><p class="fhead">Bestimmen</p><ul>{li(FOOT_SPECIES)}</ul></nav> '
+            f'<nav aria-label="Im Wald"><p class="fhead">Im Wald</p><ul>{li(FOOT_WOOD)}</ul></nav> '
+            f'<nav aria-label="Mitmachen und mehr"><p class="fhead">Mitmachen und mehr</p><ul><li><a href="{FOOT_FEEDBACK}">Feedback und Ideen</a></li>{sis}</ul></nav> </div> </div> '
+            f'<nav class="flegal" aria-label="Rechtliches">{legal}</nav> '
             f'<p class="fby">Ein privates Projekt von <a href="{R}ueber/index.html">Nico Schober</a></p> '
-            '<p class="footnote">Fotos: Wikimedia Commons, unter freien Lizenzen. Trittsiegel sind eigene Zeichnungen. Mit * markierte Links sind Werbelinks. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p> </div> </footer>')
+            '<p class="footnote">Fotos: Wikimedia Commons, unter freien Lizenzen. Trittsiegel sind eigene Zeichnungen. Mit * markierte Links sind Werbelinks. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p> </div> </div> </footer>')
 
 
 # ------------------------------------------------------------------ Autorenzeile und Brotkrumen
