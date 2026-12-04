@@ -41,6 +41,8 @@ def search_rows():
        "Waschbär Spur Spuren Trittsiegel Pfotenabdruck Pfotenabdrücke Hand Finger Schlamm Bach Dach Mülltonne Marder", icon="track")
     pg("Reh- und Hirschspuren erkennen", "spuren/reh-und-hirschspuren/", "Rehspuren Hirschspuren Reh Hirsch Spuren",
        "Reh Spur Trittsiegel Rothirsch Damhirsch Schalen Afterklauen Verbiss Fegen Schälen Wildschwein Schaf Ziege Fährte", icon="track")
+    pg("Losung bestimmen", "spuren/losung-bestimmen/", "Losung Kot Dachslosung Fuchslosung",
+       "Rehlosung Hasenköttel", icon="track")
     pg("Das Waldjahr", "waldjahr/", "Waldjahr Waldkalender Kalender Jahreslauf Monat Monate",
        "Brunft Rauschzeit Ranzzeit Krötenwanderung Winterschlaf Winterruhe Laichzeit Setzzeit", icon="year")
     for m in range(1, 13):

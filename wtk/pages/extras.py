@@ -47,6 +47,7 @@ def llms_txt():
              f"- [Wolfsspuren]({DOMAIN}/spuren/wolfsspuren/): Trittsiegel, Schnüren, Unterschied zum Hund",
              f"- [Waschbärspuren]({DOMAIN}/spuren/waschbaerspuren/): handähnliche Abdrücke, Fundorte",
              f"- [Reh- und Hirschspuren]({DOMAIN}/spuren/reh-und-hirschspuren/): Trittsiegel, Verbiss, Fegen",
+             f"- [Losung bestimmen]({DOMAIN}/spuren/losung-bestimmen/): Kot von Reh, Fuchs, Dachs, Marder und Hase erkennen",
              f"- [Waldjahr]({DOMAIN}/waldjahr/): welche Tiere in welchem Monat aktiv sind",
              f"- [Ausrüstung]({DOMAIN}/ausruestung/): Fernglas, Wildkamera, Bestimmungsbücher",
              f"- [Über den Waldtierkompass]({DOMAIN}/ueber/): wer die Seite macht, Quellen und Finanzierung", ""]

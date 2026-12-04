@@ -64,7 +64,8 @@ def detail_section(R):
              ("wildschweinspuren", "Wildschweinspuren", "Trittsiegel mit Afterklauen, Wühlstellen, Suhlen und Malbäume."),
              ("wolfsspuren", "Wolfsspuren", "Großes ovales Trittsiegel, geschnürte Fährte und der Unterschied zum Hund."),
              ("waschbaerspuren", "Waschbärspuren", "Handähnliche Abdrücke mit fünf langen Fingern am Bach und am Haus."),
-             ("reh-und-hirschspuren", "Reh- und Hirschspuren", "Trittsiegel von Reh, Damhirsch und Rothirsch sowie Verbiss und Fegen.")]
+             ("reh-und-hirschspuren", "Reh- und Hirschspuren", "Trittsiegel von Reh, Damhirsch und Rothirsch sowie Verbiss und Fegen."),
+             ("losung-bestimmen", "Losung bestimmen", "Kot von Reh, Fuchs, Dachs, Marder und Hase an Form, Größe und Fundort erkennen.")]
     lis = "".join(f'<li><a href="{R}spuren/{k}/index.html"><b>{t}</b><span>{d}</span></a></li>' for k, t, d in items)
     return (f'<section class="block" aria-labelledby="h-detail"><div class="wrap"><h2 id="h-detail">Spuren im Detail</h2>'
             f'<ul class="explore">{lis}</ul></div></section>')

@@ -65,7 +65,7 @@ PAGES = [
              "Streue abends feinen Sand oder etwas Mehl aus und sieh am Morgen nach den Abdrücken. Einschlupflöcher verschließt du erst, wenn sicher kein Tier mehr im Haus ist, und nicht in der Jungenzeit im Frühjahr."),
         ],
         more=[("Baummarder", "arten/baummarder/"), ("Steinmarder", "arten/steinmarder/"), ("Baummarder oder Steinmarder?", "unterscheiden/baummarder-oder-steinmarder/"),
-              ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
+              ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
         gear=GEAR,
     ),
     dict(
@@ -110,7 +110,7 @@ PAGES = [
              "Normalerweise meiden sie Menschen. Gefährlich werden können Bachen mit Frischlingen und verletzte Tiere. Bleib ruhig, geh langsam zurück und lass dem Tier den Rückzug."),
         ],
         more=[("Wildschwein", "arten/wildschwein/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/"),
-              ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
+              ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
         gear=GEAR,
     ),
     dict(
@@ -164,7 +164,7 @@ PAGES = [
         ],
         more=[("Alle Tierspuren", "spuren/"), ("Marderspuren", "spuren/marderspuren/"), ("Wildschweinspuren", "spuren/wildschweinspuren/"),
               ("Wolfsspuren", "spuren/wolfsspuren/"), ("Waschbärspuren", "spuren/waschbaerspuren/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/"),
-              ("Doppelgänger unterscheiden", "unterscheiden/"), ("Ausrüstung", "ausruestung/")],
+              ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Doppelgänger unterscheiden", "unterscheiden/"), ("Ausrüstung", "ausruestung/")],
         gear=GEAR,
     ),
     dict(
@@ -209,7 +209,7 @@ PAGES = [
              "Bei der Wolfsstelle oder dem Wolfsmonitoring deines Bundeslandes. Ein Foto mit Lineal, Ort und Datum hilft dort bei der Einschätzung."),
         ],
         more=[("Wolf", "arten/wolf/"), ("Wolf oder Hund?", "unterscheiden/wolf-oder-hund/"), ("Rotfuchs", "arten/rotfuchs/"),
-              ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
+              ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
         gear=GEAR,
     ),
     dict(
@@ -253,7 +253,7 @@ PAGES = [
              "Der Waschbär hat längere, weit auseinanderstehende Finger und hinterlässt einen handähnlichen Abdruck. Beim Marder wirken Zehen und Ballen gedrungener."),
         ],
         more=[("Waschbär", "arten/waschbaer/"), ("Waschbär oder Marderhund?", "unterscheiden/waschbaer-oder-marderhund/"), ("Marderspuren", "spuren/marderspuren/"),
-              ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
+              ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
         gear=GEAR,
     ),
     dict(
@@ -305,12 +305,69 @@ PAGES = [
               ("Wildschweinspuren", "spuren/wildschweinspuren/"), ("Alle Tierspuren", "spuren/")],
         gear=GEAR,
     ),
+    dict(
+        slug="losung-bestimmen",
+        title="Losung bestimmen: Tierkot im Wald erkennen",
+        desc="Losung bestimmen: Kot von Reh, Fuchs, Dachs, Marder, Hase und Wildschwein an Form, Größe und Fundort erkennen. Mit Hinweisen zum Schutz vor dem Fuchsbandwurm.",
+        h1="Losung bestimmen: Tierkot im Wald erkennen",
+        crumb="Losung bestimmen",
+        intro=("Losung nennen Jäger den Kot von Wildtieren. Du findest sie auf Wegen, an Wegkreuzungen, auf Steinen und Baumstümpfen. "
+               "Sie verrät, wer unterwegs war, auch wenn du das Tier nie siehst. Hier lernst du, die häufigsten Arten an Form, Größe und Fundort zu unterscheiden."),
+        groups=[],
+        text=[
+            ("So gehst du vor",
+             ["Sieh dir vier Dinge an. Die Angaben sind Richtwerte, denn Form und Farbe hängen auch davon ab, was das Tier gerade gefressen hat.",
+              ["<b>Form:</b> Kügelchen, Wurst, Fladen oder Haufen?",
+               "<b>Größe:</b> Lege einen Stift oder eine Münze daneben und fotografiere die Losung.",
+               "<b>Inhalt:</b> Haare, Federn, Kerne, Käferpanzer oder pflanzliche Fasern zeigen, was das Tier gefressen hat.",
+               "<b>Fundort:</b> Mitten auf dem Weg, auf einem Stein, in einer kleinen Grube oder unter einem Baum?"]]),
+            ("Pillen und Köttel: Reh, Hirsch und Hase",
+             ["Pflanzenfresser hinterlassen meist runde oder ovale Kügelchen. Die Losung des [[arten/reh/|Rehs]] besteht aus dunklen Kügelchen von etwa einem Zentimeter, oft zu kleinen Häufchen abgesetzt. "
+              "Beim [[arten/rothirsch/|Rothirsch]] sind die Kügelchen deutlich größer. Wenn die Tiere im Sommer viel saftiges Gras fressen, kleben sie zu weichen Haufen zusammen.",
+              "Köttel vom [[arten/feldhase/|Feldhasen]] sind rund und abgeflacht, hellbraun und faserig, mit etwa eineinhalb bis zwei Zentimetern. "
+              "Das [[arten/wildkaninchen/|Wildkaninchen]] setzt kleinere, rundere Köttel ab, oft als Haufen an festen Plätzen."]),
+            ("Wurstförmig: Fuchs, Marder und Dachs",
+             ["Raubtiere hinterlassen strangförmige Losung mit Resten der Beute. Die Losung des [[arten/rotfuchs/|Fuchses]] ist wurstförmig, an einem Ende oft spitz ausgezogen und enthält häufig Haare, Federn oder Kerne. "
+              "Der Fuchs setzt sie gern gut sichtbar ab, zum Beispiel auf Steinen, Grasbüscheln oder in der Wegmitte. So markiert er sein Revier.",
+              "Marderlosung ist dünner und oft gedreht, meist dunkel und mit Haaren, Beerenkernen oder Insektenresten. Fundorte sind Wege, Baumstümpfe und im Dorf Dachböden oder Garagen. "
+              "Welcher Marder es war, lässt sich an der Losung kaum sagen, mehr dazu bei [[spuren/marderspuren/|Marderspuren]].",
+              "Der [[arten/dachs/|Dachs]] hat eigene Toiletten: kleine, flache Gruben, die er selbst gräbt. Sie liegen in der Nähe des Baus und am Rand des Reviers. "
+              "Die Losung darin ist weich bis breiig und enthält oft Käferpanzer, Fruchtkerne oder Getreidereste."]),
+            ("Weitere Hinweise",
+             [["<b>Wildschwein:</b> Je nach Nahrung wurstförmig bis fladenartig und groß, mit Pflanzenresten und Eichelschalen. Dazu passen Wühlstellen und Suhlen ([[spuren/wildschweinspuren/|Wildschweinspuren]]).",
+               "<b>Igel:</b> kleine, dunkle, oft glänzende Würstchen mit glitzernden Resten von Käferpanzern.",
+               "<b>Waschbär:</b> Er nutzt feste Plätze, etwa umgestürzte Stämme, Baumstümpfe oder Dächer. Die Losung ähnelt der vom Hund und enthält oft Kerne und Fruchtreste.",
+               "<b>Wolf:</b> dick, oft voller Haare und Knochensplitter, an Wegen und Kreuzungen abgesetzt. Von Hundekot lässt sie sich nach dem Aussehen allein nicht sicher trennen."]]),
+            ("Nicht anfassen und Hände waschen",
+             ["Fass Losung nicht mit bloßen Händen an. Im Kot von Fuchs, Hund und Katze können Eier des Fuchsbandwurms stecken. Er ist selten, wird aber gefährlich, wenn die Eier in den Mund gelangen. "
+              "Schau dir die Losung an und nimm bei Bedarf einen Stock. Wasch dir nach dem Ausflug die Hände und wasche Beeren aus Bodennähe vor dem Essen gründlich. "
+              "Lass die Losung liegen: Für die Tiere ist sie eine Markierung."]),
+        ],
+        faq=[
+            ("Was bedeutet Losung?",
+             "Losung ist das Jägerwort für den Kot von Wildtieren. Bei Hase und Kaninchen spricht man auch von Kötteln, bei Rehen und Hirschen von Pillen."),
+            ("Wie sieht Fuchslosung aus?",
+             "Wurstförmig, oft acht bis zehn Zentimeter lang, an einem Ende spitz ausgezogen und gedreht. Sie enthält häufig Haare, Federn, Kerne und Insektenreste. Frisch ist sie dunkel, später wird sie hell und bröckelig."),
+            ("Wie erkenne ich Dachslosung?",
+             "Typisch sind die Dachslatrinen: kleine Gruben, die er selbst gräbt und mit Losung füllt. Du findest sie in der Nähe des Baus. Die Losung ist weich, oft breiig und enthält Käferpanzer und Fruchtkerne."),
+            ("Wie unterscheide ich Hasen- und Kaninchenköttel?",
+             "Hasenköttel sind größer, abgeflacht und faserig. Kaninchenköttel sind kleiner und runder. Kaninchen setzen sie außerdem häufig als Haufen an immer demselben Platz ab."),
+            ("Wie erkenne ich Rehlosung?",
+             "An kleinen, dunklen, ovalen Kügelchen von etwa einem Zentimeter, die meist als Häufchen liegen. Sie ist bei Rehen deutlich kleiner als bei Rothirschen."),
+            ("Ist Wildtierkot gefährlich?",
+             "Er kann Krankheitserreger enthalten, zum Beispiel die Eier des Fuchsbandwurms. Fass Losung deshalb nicht mit bloßen Händen an und wasch dir nach dem Aufenthalt im Wald die Hände."),
+        ],
+        more=[("Dachs", "arten/dachs/"), ("Rotfuchs", "arten/rotfuchs/"), ("Reh", "arten/reh/"), ("Marderspuren", "spuren/marderspuren/"),
+              ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
+        gear=GEAR,
+    ),
 ]
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
 # Artseiten, auf denen ein Verweis zur passenden Spurenseite steht
 PAGE_OF_SPECIES = {"baummarder": "marderspuren", "steinmarder": "marderspuren", "wildschwein": "wildschweinspuren", "wolf": "wolfsspuren", "waschbaer": "waschbaerspuren",
-                   "reh": "reh-und-hirschspuren", "rothirsch": "reh-und-hirschspuren", "damhirsch": "reh-und-hirschspuren"}
+                   "reh": "reh-und-hirschspuren", "rothirsch": "reh-und-hirschspuren", "damhirsch": "reh-und-hirschspuren",
+                   "dachs": "losung-bestimmen", "rotfuchs": "losung-bestimmen"}
 
 
 def paras(R, items):
