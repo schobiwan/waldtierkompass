@@ -1,0 +1,64 @@
+/* Linkkonzept (wie Vogelkompass): fünf Linkarten, jede Aufgabe hat genau einen Stil. Keine fetten Links.
+   1. Textlink im Absatz: rostrot, feine Unterstreichung mit Abstand (Regel bewusst schwach, damit Bereiche mit eigenem Stil sie überschreiben).
+   2. Weiter-Link („Alle …“, „Zur Art“): wie 1, dazu Pfeil → (intern) oder ↗ (externe Seite, Werbung). Beim Überfahren wird die Linie kräftiger.
+   3. Kapsel (Inhaltsverzeichnis, Themen, Paare, „Weitere Seiten“): 40 px, dunkle Linie, beim Überfahren Linie und Schrift rostrot.
+   4. Stiller Link (Fuß, Brotkrumen, Autorzeile, Listen): Textfarbe, graue Linie, beim Überfahren rostrot.
+   5. Karte (ganze Fläche klickbar): Karten mit Foto oder Trittsiegel heben sich, Karten nur mit Text unterstreichen den Titel in Rostrot.
+   Prüfung: npm run test:links (Basis tests/links-baseline.json). */
+
+/* 1. Textlink */
+:where(main :is(p, li, dd, td, th, figcaption, small)) a {
+  color: var(--rust); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+:where(main :is(p, li, dd, td, th, figcaption, small)) a:hover { text-decoration-thickness: 2px; }
+.cmp th a { font-weight: 400; }
+
+/* 2. Weiter-Link */
+.moreln, .gearall a, .gearmore, .now-nav a, .pair .to, .alike-main, .smore a, .snone a, .linkbtn {
+  color: var(--rust); font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+:is(.moreln, .gearall a, .gearmore, .now-nav a, .pair .to, .alike-main, .smore a, .snone a, .linkbtn):hover, .alike:hover .alike-main { text-decoration-thickness: 2px; }
+/* Pfeil nach dem Text; der Pfeil selbst bleibt ohne Unterstreichung und ohne Vorlesetext */
+:is(.moreln, .gearall a, .gearmore, .now-nav a, .pair .to, .alike-main, .smore a)::after {
+  content: "→" / ""; display: inline-block; margin-left: .3em; text-decoration: none;
+}
+/* Externe Seite und Werbelink: Pfeil ↗ statt → (Karten-Links .plink und Knöpfe haben ihren eigenen Pfeil) */
+a[rel~="sponsored"]:not(.btn):not(.plink)::after { content: "↗" / ""; display: inline-block; margin-left: .3em; text-decoration: none; }
+/* Auf dem dunklen Kopfbereich behält der Link die helle Schrift des Kopfes */
+.now-nav a { color: color-mix(in srgb, var(--forest-ink) 80%, var(--forest)); }
+.now-nav a:hover { color: var(--forest-ink); }
+/* Auf dem getönten Empfehlungsband reicht der Kontrast von Rostrot nicht sicher: dort dunkle Schrift */
+.gearband .gearmore { color: var(--fg); }
+/* Werbekarte: Linkzeile wie ein Weiter-Link, eigener SVG-Pfeil (bei externen Seiten diagonal) */
+.plink { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; font: .92rem var(--body); color: var(--rust); text-decoration: none; }
+.plink > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.plink svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+.plink[target] svg { transform: rotate(-45deg); }
+.plink::after { content: ""; position: absolute; inset: 0; } /* ganze Karte klickbar */
+.plink:focus-visible { outline: none; }
+.product:hover .plink > span:first-child { text-decoration-thickness: 2px; }
+.product:hover .plink[target] svg { transform: rotate(-45deg) translateX(3px); }
+
+/* 3. Kapsel */
+:is(.pills a, .morelinks a) {
+  display: inline-flex; align-items: center; gap: .375rem; min-height: 40px; padding: 0 .875rem; border-radius: 999px; border: 1px solid var(--control);
+  background: var(--surface); color: var(--fg); font: 600 .9rem var(--body); text-decoration: none; transition: border-color .15s, color .15s;
+}
+:is(.pills a, .morelinks a):hover { border-color: var(--rust); color: var(--rust); }
+.morelinks a[target]::after { content: "↗" / ""; font-size: .8em; color: var(--muted); }
+.morelinks a:not([target])::after { content: "→" / ""; font-size: .8em; color: var(--muted); }
+
+/* 4. Stiller Link */
+.weblist a, .spots dt a, .crumbs a, .byline a, .fcols li a, .flegal a, footer .fby a {
+  color: var(--fg); font-weight: 400; text-decoration: underline; text-decoration-color: var(--control); text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+:is(.weblist a, .spots dt a, .crumbs a, .byline a, .fcols li a, .flegal a, footer .fby a):hover { color: var(--rust); text-decoration-color: var(--rust); }
+.crumbs a, .byline a { color: var(--muted); }
+
+/* 5. Karte nur mit Text: Titel beim Überfahren rostrot und unterstrichen (Karten mit Bild heben sich stattdessen) */
+/* Karten behalten die Textfarbe; nur der Titel reagiert */
+:is(.azlist a, .explore a, .trk a, .monthlinks a) { color: var(--fg); }
+.alike h2 a { color: inherit; font-weight: inherit; text-decoration: none; }
+:is(.azlist a, .explore a, .monthlinks a):hover b, .pair:hover .pair-link, .alike h2 a:hover, .srow a.n:hover, .cal .n a:hover, .cal thead a:hover {
+  color: var(--rust); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}

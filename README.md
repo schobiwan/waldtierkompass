@@ -19,7 +19,7 @@ Statische Website zum Bestimmen von Waldtieren in Deutschland. Schwesterseite zu
 | `wtk/pages/` | Je Seitentyp ein Modul (Startseite, Arten, Doppelgänger, Waldjahr, Spuren, Ausrüstung, Rechtliches) |
 | `wtk/finalize.py` | CSS und JavaScript bündeln, kurze Links, Sitemap, robots.txt |
 | `art.py` | Zeichnet die Trittsiegel als SVG |
-| `src/css/` | Stylesheet (`base.css` = Grundgerüst, `extra.css` = Ergänzungen) |
+| `src/css/` | Stylesheet (`base.css` = Grundgerüst, `extra.css` = Ergänzungen, `links.css` = Linkkonzept mit fünf Linkarten) |
 | `src/js/` | Skripte für Suche, Filter, Navigation und Monatsangaben (`text.js` und `search.js` ohne Seitenzugriff, in Node testbar) |
 | `tests/` | Tests (siehe unten) |
 | `photos/` | Tierfotos als WebP und AVIF (720 px und 400 px breit); AVIF nach neuen Fotos mit `node tools/make_avif.mjs` erzeugen |

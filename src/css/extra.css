@@ -114,8 +114,7 @@ figcaption small a,.sp-photo figcaption a{position:relative;z-index:3;color:inhe
 .now-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;padding-top:4px}
 .now-head h2{font:600 1.02rem var(--body);color:var(--forest-ink)}
 .now-nav{display:flex;align-items:center;gap:6px}
-.now-nav a{margin-right:8px;font-size:.88rem;font-weight:600;color:color-mix(in srgb,var(--forest-ink) 80%,var(--forest));text-underline-offset:3px}
-.now-nav a:hover{color:var(--forest-ink)}
+.now-nav a{margin-right:8px;font-size:.88rem}
 
 .cbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .cbtn:hover:not(:disabled){background:color-mix(in srgb,var(--forest-ink) 12%,var(--forest))}
@@ -168,13 +167,12 @@ section.block.page>.wrap.prose>h2{font:700 1.08rem/1.3 var(--body);color:var(--h
 .grid-sep{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:8px 0 -4px;font:600 .9rem var(--body);color:var(--muted)}
 .grid-sep:before,.grid-sep:after{content:"";height:1px;flex:1;background:var(--line)}
 .empty-groups{display:flex;flex-wrap:wrap;gap:8px}
-.linkbtn{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--rust);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn{border:0;background:none;padding:0;font:inherit;cursor:pointer}
 #empty-suggest{color:var(--fg)}
 section.block>.wrap>h2+.grid,section.block>.wrap>h2+.pills,section.block>.wrap>h2+.products,section.block>.wrap>h2+.trkgrid,section.block>.wrap>h2+.tips,section.block>.wrap>h2+.pairs,section.block>.wrap>h2+.monthlinks,section.block>.wrap>h2+.azlist{margin-top:18px}
 
 .sp .legend{margin-top:8px;gap:6px 16px}
-.gearall{margin:10px 0 0;font-weight:700}
-.gearall a{color:var(--rust)}
+.gearall{margin:10px 0 0}
 .jump{margin-top:22px}
 .jump .pills{list-style:none;margin:0;padding:0}
 
@@ -256,9 +254,7 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
 .sresults img{width:48px;height:38px;object-fit:cover;border-radius:6px;grid-row:span 2}
 .sresults a span{grid-column:2;font-weight:400;font-size:.84rem;color:var(--muted)}
 .snone{color:var(--muted);padding:8px 6px}
-.snone a{color:var(--rust);font-weight:700}
-.smore{margin:10px 6px 0;font-weight:700}
-.smore a{color:var(--rust)}
+.smore{margin:10px 6px 0}
 @media(max-width:960px){.appnav .navsearch{margin-left:auto}.navsearch .nsl{display:none}.navsearch{padding:0 11px}}
 
 /* ---------- Aufklappmenü der Hauptnavigation (wie Vogelkompass) ---------- */
@@ -297,8 +293,6 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
 /* ---------- Übernommen vom Vogelkompass (11.11.2026) ---------- */
 /* Autorenzeile unter der Überschrift und Projektzeile im Footer */
 .byline{margin:4px 0 14px;font-size:.88rem;color:var(--muted)}
-.byline a,footer .fby a{color:inherit;text-underline-offset:3px}
-.byline a:hover{color:var(--rust)}
 footer .fby{margin:14px 0 4px;font-weight:600}
 /* Hover für alle Knöpfe: Hauptknopf etwas kräftiger, umrandete Knöpfe mit Rand und leichter Fläche */
 .btn{transition:background-color .15s,border-color .15s,color .15s}
@@ -408,27 +402,20 @@ source{display:none}
 
 /* „Nicht verwechseln“-Kasten: Bild und Name sind klickbar */
 .alike .alike-img{display:block;border-radius:6px;overflow:hidden}
-.alike h2 a{font-weight:inherit}
 
 /* Ganzer Block „Nicht verwechseln“ führt zum Vergleich: der Vergleichslink füllt den Block, Name und Textlinks liegen darüber */
 .alike{position:relative}
-.alike .alike-main::after{content:"";position:absolute;inset:0}
+.alike .alike-main::before{content:"";position:absolute;inset:0}
 .alike a:not(.alike-main):not(.alike-img){position:relative;z-index:1}
-.alike:hover .alike-main{text-decoration-thickness:2px}
 
 /* Vergleichskarten komplett klickbar: Klicks auf die Bildunterschrift gehen durch zum Kartenlink, die Credit-Links darin bleiben eigene Links */
 .pair figcaption{pointer-events:none}
 .pair figcaption a{pointer-events:auto;position:relative;z-index:2}
 
-/* Vertiefte Spurenseiten und Weiter-Links (Textlink = Rost mit feiner Linie, Weiter-Link zusätzlich mit Pfeil) */
-.pairpage .deep p a,.pairpage .qa p a,.pairpage .tiplist a,.pairpage .intro a{color:var(--rust);font-weight:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.pairpage .deep p a:hover,.pairpage .qa p a:hover,.pairpage .intro a:hover{text-decoration-thickness:2px}
+/* Vertiefte Spurenseiten (Linkstile: src/css/links.css) */
 .trackpage .deep>.trkgrid{margin-top:4px}
 .trackpage .deep .tiplist{max-width:42em}
 .trackpage .more .pills{list-style:none;margin:0;padding:0}
-.moreln{color:var(--rust);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.moreln:hover{text-decoration-thickness:2px}
-.moreln::after{content:" →";content:" →" / ""}
 .trklink{margin:6px 0 0}
 .trklink .moreln{display:inline-block;padding-block:8px}
 .trackpage .steps3{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}

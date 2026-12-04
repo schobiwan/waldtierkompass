@@ -11,7 +11,7 @@ from .config import HERE, OUT, TOOLS, PREVIEW, DOMAIN, CONTENT_ISO, INDEXNOW_KEY
 from .helpers import read, write
 
 ASSETS = os.path.join(OUT, "assets")
-CSS_PARTS = ("base.css", "extra.css")
+CSS_PARTS = ("base.css", "extra.css", "links.css")
 JS_ENTRIES = ("app.js", "home.js")  # app.js läuft auf allen Seiten, home.js (enthält app.js) auf der Startseite
 
 

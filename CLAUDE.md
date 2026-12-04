@@ -25,6 +25,7 @@ Gilt gleich für Vogel-, Waldtier-, Meeres- und Gartentierkompass. Dieser Abschn
 ## Ablauf je Änderung
 1. `npm ci` (einmalig), dann `npm run build`
 2. `npm test` (baut, prüft Daten, Bausteine, Links, Bedienung im Browser und den gemeinsamen Seitentest; Chrome-Pfad bei Bedarf über `CHROME=…`)
+   Einheitlichkeit der Links einzeln: `npm run test:links` (Linkkonzept in `src/css/links.css`, Basis `tests/links-baseline.json`; ein neuer Linkstil lässt den Test scheitern, gewollt: `node tests/links.mjs --update`)
 3. `npm run perf` (Leistungsbudget, Seiten und Grenzen in `tests/kompass/kompass.config.mjs`). Zum Vergleich auch den Stand vor der Änderung messen, die Punkte schwanken um etwa ±3.
 4. Commit als Nico, dann `git push origin main`; `dist/` wird mit eingecheckt
 5. Prüfen, dass die Änderung live ist (`https://waldtierkompass.de/version.txt`)
