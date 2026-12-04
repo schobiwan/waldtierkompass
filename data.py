@@ -516,6 +516,7 @@ EXT = {
  "teichmolch": dict(n="Teichmolch", lat="Lissotriton vulgaris", art="newt", g="m"),
  "waldmaus": dict(n="Waldmaus", lat="Apodemus sylvaticus", art="rodent", g="f"),
  "wuehlmaus": dict(n="Schermaus (Wühlmaus)", lat="Arvicola amphibius", art="rodent", g="f"),
+ "wanderratte": dict(n="Wanderratte", lat="Rattus norvegicus", art="rodent", g="f"),
 }
 
 PAIRS = [
@@ -641,6 +642,15 @@ PAIRS = [
          ("Nahrung", "Würmer und Insekten", "Wurzeln, Knollen, Blumenzwiebeln"),
          ("Schutz", "besonders geschützt", "nicht geschützt")],
    tip="Ist der Gang hochoval, war es die Wühlmaus. Querovale Gänge stammen vom Maulwurf."),
+ dict(k="schermaus-oder-ratte", a="wuehlmaus", b="wanderratte",
+   short="Die Schermaus ist kompakt, mit rundlichem Kopf und kurzem Schwanz. Die Wanderratte ist größer und hat einen langen, nackten Schwanz.",
+   rows=[("Größe", "Kopf-Rumpf-Länge 12–19 cm, kompakt gebaut", "Kopf-Rumpf-Länge 19–30 cm, bis etwa 500 g schwer"),
+         ("Schwanz", "relativ kurz, 7–12 cm", "dick, fast nackt, beschuppt, nur wenig kürzer als der Körper"),
+         ("Kopf und Ohren", "rundlicher Kopf, kleine Ohren", "stumpfe Schnauze, kleine, deutlich sichtbare Ohren"),
+         ("Fell", "braun bis dunkelbraun, unten heller", "graubraun, Bauch schmutzigweiß bis grau"),
+         ("Gänge", "maulwurfsartige Gänge im Boden", "gräbt Baue, legt aber keine maulwurfsartigen Gänge an"),
+         ("Lebensweise", "wenig sozial, frisst Wurzeln und Pflanzen", "sozial, lebt im Rudel, Allesfresser")],
+   tip="Langer, nackter Schwanz und kräftiger Körper: Ratte. Kurzer Schwanz und rundlicher Kopf: Schermaus."),
 ]
 
 # Vertiefte Vergleichsseiten: eigener Titel, Beschreibung, Fließtext, häufige Fragen und Quellen.
@@ -743,6 +753,39 @@ PAIR_DEEP = {
      ("DGHT: Merkblatt Echsen in Deutschland", "https://www.dght.de/wp-content/uploads/2025/12/Echsenfaltblatt_ok-4.pdf"),
      ("HLNUG: Broschüre Zauneidechse", "https://www.hlnug.de/fileadmin/shop/publikationen/naturschutz/artenschutz/00794_1570_Broschuere_Zauneidechse_final.pdf"),
      ("Bayerisches Landesamt für Umwelt: Reptilien", "https://www.lfu.bayern.de/natur/bayaz/artenschutz_tiere/reptilien/index.htm"),
+   ]),
+ "schermaus-oder-ratte": dict(
+   title="Schermaus oder Ratte? Die Unterschiede",
+   desc="Schermaus oder Ratte? Größe, Schwanz, Ohren und Gänge im Vergleich: So erkennst du die Wühlmaus am Gartenteich und die Wanderratte sicher.",
+   updated="2026-12-04",
+   text=[
+     ("Größe und Gestalt",
+      "Die Wanderratte ist deutlich größer. Sie erreicht eine Kopf-Rumpf-Länge von 19 bis 30 Zentimetern und wiegt bis zu 500 Gramm. Die Schermaus wirkt kompakter und misst 12 bis 19 Zentimeter in der Kopf-Rumpf-Länge."),
+     ("Schwanz, Kopf und Ohren",
+      "Der Schwanz ist das einfachste Merkmal. Bei der Schermaus ist er mit 7 bis 12 Zentimetern kurz im Verhältnis zum Körper. Die Wanderratte hat einen dicken, fast nackten und beschuppten Schwanz, der nur wenig kürzer ist als ihr Körper. "
+      "Der Kopf der Schermaus ist rundlich, die Ohren sind klein. Die Wanderratte hat eine stumpfe Schnauze und kleine, aber gut sichtbare Ohren."),
+     ("Lebensraum und Gänge",
+      "Beide Tiere leben gern am Wasser und schwimmen gut, deshalb werden beide Wasserratte genannt. Die Schermaus gehört zu den Wühlmäusen und legt maulwurfsartige Gänge an. "
+      "Sie frisst Wurzeln, Knollen und andere Pflanzenteile. Die Wanderratte gehört zu den Echten Mäusen, lebt im Rudel und frisst fast alles. Als Kulturfolger bleibt sie in der Nähe des Menschen, etwa in Siedlungen, an Abwasserkanälen und an Gewässern."),
+   ],
+   faq=[
+     ("Ist die Schermaus eine Ratte?",
+      "Nein. Die Schermaus ist eine Wühlmaus und gehört damit zu einer anderen Familie als die Ratten. Äußerlich unterscheidet sie sich durch den kürzeren Schwanz und den rundlicheren Kopf."),
+     ("Was ist eine Wasserratte?",
+      "Wasserratte ist ein Volksname. Gemeint sein können die Schermaus und die Wanderratte, denn beide leben am Wasser und schwimmen gut. Am Gartenteich ist es meist die Schermaus, am Bach in der Stadt auch die Wanderratte."),
+     ("Wie groß sind Schermaus und Wanderratte?",
+      "Die Schermaus misst 12 bis 19 Zentimeter in der Kopf-Rumpf-Länge. Die Wanderratte wird 19 bis 30 Zentimeter lang und wiegt bis zu 500 Gramm."),
+     ("Woran erkenne ich eine Ratte im Garten?",
+      "An der Größe, dem langen, nackten Schwanz und der stumpfen Schnauze. Ratten halten sich in der Nähe von Futterquellen auf, zum Beispiel an Komposthaufen, Futterplätzen und Mülltonnen."),
+     ("Was tun, wenn Ratten am Haus sind?",
+      "Futterquellen beseitigen, zum Beispiel Essensreste auf dem Kompost und offen stehendes Tierfutter. Bei Befall meldest du dich bei der Gemeinde oder einer Schädlingsbekämpfung. Das Umweltbundesamt beschreibt vorbeugende Maßnahmen."),
+     ("Sind Schermaus und Ratte gefährlich?",
+      "Wanderratten können Krankheitserreger übertragen. Fass beide Tiere nicht an und meide ihren Kot, denn in die Enge getriebene Tiere beißen. Beobachte sie aus der Distanz."),
+   ],
+   sources=[
+     ("Umweltbundesamt: Wanderratte", "https://www.umweltbundesamt.de/wanderratte"),
+     ("wissen.de: Ratten (Wanderratte und Wühlmaus im Vergleich)", "https://www.wissen.de/lexikon/ratten"),
+     ("Spektrum Lexikon der Biologie: Wanderratte", "https://www.spektrum.de/lexikon/biologie/wanderratte/70137"),
    ]),
 }
 
