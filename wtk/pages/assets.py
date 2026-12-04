@@ -29,6 +29,12 @@ def search_rows():
 
     pg("Tierspuren lesen und bestimmen", "spuren/", "Spuren Tierspuren Spurensuche Trittsiegel Fährte Fährten Fußabdruck Pfotenabdruck Abdruck Spur",
        "Fraßspuren Nuss Haselnuss Zapfen angenagt|Schnee Matsch Pfote Krallen Zehen", icon="track")
+    pg("Fährten lesen: Anleitung für Einsteiger", "spuren/faehrten-lesen/", "Fährten lesen Anleitung Einsteiger",
+       "Spuren lesen Spurensuche Trittsiegel Gangart Alter Schnüren Sprung Schritt Flucht Gips Wildwechsel", icon="track")
+    pg("Marderspuren erkennen", "spuren/marderspuren/", "Marderspuren",
+       "Spuren vom Marder Marder Spur Trittsiegel Baummarder Steinmarder Pfotenabdruck Auto fünf Zehen Krallen Sprung Dachboden Katze Fuchs", icon="track")
+    pg("Wildschweinspuren erkennen", "spuren/wildschweinspuren/", "Wildschweinspuren",
+       "Wildschwein Spur Spuren Trittsiegel Fährte Wühlstellen Suhle Malbaum Afterklauen Schalen Rotte Keiler Bache Frischlinge", icon="track")
     pg("Das Waldjahr", "waldjahr/", "Waldjahr Waldkalender Kalender Jahreslauf Monat Monate",
        "Brunft Rauschzeit Ranzzeit Krötenwanderung Winterschlaf Winterruhe Laichzeit Setzzeit", icon="year")
     for m in range(1, 13):

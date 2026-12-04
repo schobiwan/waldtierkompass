@@ -4,6 +4,7 @@ import art
 from ..helpers import BY, esc, write, slug, fact, ucfirst
 from ..layout import page
 from ..products import gearband
+from . import track_pages
 
 # ungefähre Länge eines Trittsiegels in cm, für die maßstäbliche Darstellung
 TRACK_CM = {"reh": 4.5, "damhirsch": 6, "rothirsch": 8.5, "wildschwein": 6.5, "rotfuchs": 5, "wolf": 10, "marderhund": 4.5,
@@ -20,7 +21,7 @@ GROUPS = [
 ]
 
 INTRO = ('<p class="intro">Die meisten Waldtiere sind scheu und nachts unterwegs. Ihre Spuren verraten sie trotzdem: im Schnee, im Matsch am Wegrand oder als angenagte Nuss. '
-         'Einen einzelnen Fußabdruck nennt man Trittsiegel, eine Reihe davon Fährte oder Spur.</p> '
+         'Einen einzelnen Fußabdruck nennt man Trittsiegel, eine Reihe davon Fährte oder Spur. Eine ausführliche Anleitung findest du unter <a href="faehrten-lesen/index.html">Fährten lesen</a>.</p> '
          '<ol class="steps"><li><b>Zehen zählen</b> Zwei Schalen, vier oder fünf Zehen? Damit ist die Tiergruppe meist schon klar.</li>'
          '<li><b>Krallen suchen</b> Hunde und Marder zeigen Krallen, Katzen nicht.</li>'
          '<li><b>Größe messen</b> Ein Lineal oder ein Stift daneben hilft, Fuchs und Hund oder Reh und Hirsch zu trennen.</li>'
@@ -56,6 +57,16 @@ def nut_table(R):
             '</tbody></table></div></div></section>')
 
 
+def detail_section(R):
+    """Karten zu den vertieften Spurenseiten."""
+    items = [("faehrten-lesen", "Fährten lesen", "Anleitung für Einsteiger: Spuren finden, Gangarten lesen, Alter schätzen."),
+             ("marderspuren", "Marderspuren", "Trittsiegel von Baum- und Steinmarder und wie du sie von Katze und Fuchs trennst."),
+             ("wildschweinspuren", "Wildschweinspuren", "Trittsiegel mit Afterklauen, Wühlstellen, Suhlen und Malbäume.")]
+    lis = "".join(f'<li><a href="{R}spuren/{k}/index.html"><b>{t}</b><span>{d}</span></a></li>' for k, t, d in items)
+    return (f'<section class="block" aria-labelledby="h-detail"><div class="wrap"><h2 id="h-detail">Spuren im Detail</h2>'
+            f'<ul class="explore">{lis}</ul></div></section>')
+
+
 def build():
     R = "../"
     secs = ""
@@ -68,9 +79,11 @@ def build():
     body = (f'<section class="block page"> <div class="wrap"> <h1>Tierspuren lesen und bestimmen</h1> {INTRO} '
             f'<nav class="jump" aria-label="Zu den Gruppen springen"><ul class="pills">{jump}<li><a href="#h-nut">Fraßspuren</a></li></ul></nav> '
             '<p class="intro small">Die Zeichnungen sind im Verhältnis zueinander skaliert: Ein großes Siegel ist auch in Wirklichkeit größer.</p> </div> </section> '
-            f'{secs}\n{nut_table(R)}\n'
+            f'{detail_section(R)}\n{secs}\n{nut_table(R)}\n'
             f'<section class="block" aria-labelledby="h-tip"><div class="wrap"><h2 id="h-tip">Tipps für die Spurensuche</h2><ul class="explore tips">{tips}</ul></div></section>')
     body += gearband(R, "Für die Spurensuche", ("buch", "gips", "lupe", "wildkamera"))
     write("spuren/index.html", page("spuren/index.html", "Tierspuren bestimmen: Trittsiegel im Wald lesen",
                                     "Tierspuren bestimmen: Trittsiegel und Fußspuren von Reh, Fuchs, Marder, Wildschwein und Co. mit Zeichnungen, dazu Fraßspuren an Haselnüssen.",
                                     body, active="spuren", crumbs=[("Spuren", "")]))
+    for p in track_pages.PAGES:
+        track_pages.build_page(p, track_item)

@@ -41,6 +41,9 @@ def llms_txt():
              f"- [Alle Arten]({DOMAIN}/arten/): Steckbriefe nach Gruppen",
              f"- [Doppelgänger unterscheiden]({DOMAIN}/unterscheiden/): ähnliche Arten im direkten Vergleich",
              f"- [Spuren lesen]({DOMAIN}/spuren/): Trittsiegel und andere Hinweise",
+             f"- [Fährten lesen]({DOMAIN}/spuren/faehrten-lesen/): Anleitung für Einsteiger",
+             f"- [Marderspuren]({DOMAIN}/spuren/marderspuren/): Trittsiegel von Baum- und Steinmarder",
+             f"- [Wildschweinspuren]({DOMAIN}/spuren/wildschweinspuren/): Trittsiegel, Wühlstellen, Suhlen",
              f"- [Waldjahr]({DOMAIN}/waldjahr/): welche Tiere in welchem Monat aktiv sind",
              f"- [Ausrüstung]({DOMAIN}/ausruestung/): Fernglas, Wildkamera, Bestimmungsbücher",
              f"- [Über den Waldtierkompass]({DOMAIN}/ueber/): wer die Seite macht, Quellen und Finanzierung", ""]

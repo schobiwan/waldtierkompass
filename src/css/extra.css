@@ -419,3 +419,16 @@ source{display:none}
 /* Vergleichskarten komplett klickbar: Klicks auf die Bildunterschrift gehen durch zum Kartenlink, die Credit-Links darin bleiben eigene Links */
 .pair figcaption{pointer-events:none}
 .pair figcaption a{pointer-events:auto;position:relative;z-index:2}
+
+/* Vertiefte Spurenseiten und Weiter-Links (Textlink = Rost mit feiner Linie, Weiter-Link zusätzlich mit Pfeil) */
+.pairpage .deep p a,.pairpage .qa p a,.pairpage .tiplist a,.pairpage .intro a{color:var(--rust);font-weight:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.pairpage .deep p a:hover,.pairpage .qa p a:hover,.pairpage .intro a:hover{text-decoration-thickness:2px}
+.trackpage .deep>.trkgrid{margin-top:4px}
+.trackpage .deep .tiplist{max-width:42em}
+.trackpage .more .pills{list-style:none;margin:0;padding:0}
+.moreln{color:var(--rust);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.moreln:hover{text-decoration-thickness:2px}
+.moreln::after{content:" →";content:" →" / ""}
+.trklink{margin:6px 0 0}
+.trklink .moreln{display:inline-block;padding-block:8px}
+.trackpage .steps3{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}

@@ -9,6 +9,7 @@ from ..icons import act_svg
 from ..layout import page
 from ..media import img, credit, lic_url, new_tab
 from ..products import product, gear_for, gearband, ADNOTE
+from .track_pages import PAGE_OF_SPECIES, BY_SLUG
 
 
 def build_index():
@@ -21,7 +22,7 @@ def build_index():
     body = (f'<section class="block page"> <div class="wrap"> <h1>Alle Waldtiere</h1> {actlegend()} <p class="intro">{len(SPECIES)} Arten, nach Gruppen geordnet. '
             f'Zum Suchen und Filtern geht es zur <a href="../index.html#arten">Startseite</a>.</p> {"".join(sec)} </div> </section>'
             f'{gearband(R, "Zum Beobachten und Bestimmen", ("fernglas", "buch", "wildkamera", "lampe"))}')
-    write("arten/index.html", page("arten/index.html", "Alle Waldtiere", "Alle Waldtiere im Überblick: Huftiere, Raubtiere, Kleinsäuger, Amphibien, Reptilien und Insekten.",
+    write("arten/index.html", page("arten/index.html", "Waldtiere in Deutschland: alle Arten im Überblick", f"Waldtiere in Deutschland als Liste: {len(SPECIES)} Arten von Huftieren und Raubtieren bis zu Amphibien, Reptilien und Insekten, mit Foto und Steckbrief.",
                                    body, active="index", crumbs=[("Arten", "")]))
 
 
@@ -107,6 +108,14 @@ def alike_box(s, R):
             f'<p>{esc(p["short"])}</p> <p><a class="alike-main" href="{R}unterscheiden/{p["k"]}/index.html">{esc(pair_title(p))}? Alle Unterschiede</a></p> </div> </section>')
 
 
+def track_more(s, R):
+    """Weiter-Link von der Artseite zur vertieften Spurenseite (nur bei Arten, für die es eine gibt)."""
+    ps = PAGE_OF_SPECIES.get(s["k"])
+    if not ps:
+        return ""
+    return f'<p class="trklink"><a class="moreln" href="{R}spuren/{ps}/index.html">{esc(BY_SLUG[ps]["h1"])}</a></p>'
+
+
 def build(s):
     R = "../../"
     k = s["k"]
@@ -121,7 +130,7 @@ def build(s):
     top = (f'<div class="sp-top"> <figure class="sp-photo"> {img(R, k, s["n"], eager=True, high=True, sizes="(max-width: 760px) 92vw, 560px")} <figcaption>{credit(k)}</figcaption> </figure> '
            f'<div class="sp-intro"> <h1>{esc(s["n"])}</h1> <p class="latin" lang="la">{esc(s["lat"])}</p> '
            f'<p class="row"><span class="tag status">{esc(s["grp"])}</span><span class="tag">{esc(s["sz"])}</span>{act_tags}</p> '
-           f'<p class="habs">{habs}</p> <p class="text">{esc(s["short"])} {esc(s["hl"])}</p> {trackbox(s)} </div> </div>')
+           f'<p class="habs">{habs}</p> <p class="text">{esc(s["short"])} {esc(s["hl"])}</p> {trackbox(s)}{track_more(s, R)} </div> </div>')
     main = (f'<div class="sp-main"> {tldr(s)} '
             f'<section aria-labelledby="h-marks"> <h2 id="h-marks">So erkennst du {esc(mit_art(s, "akk"))}</h2> <ul class="marks">{marks}</ul> <dl class="facts">{facts}</dl> </section> '
             f'<section aria-labelledby="h-year"> <h2 id="h-year">Wann ist {esc(mit_art(s))} zu sehen?</h2> {months_bar(s)} '

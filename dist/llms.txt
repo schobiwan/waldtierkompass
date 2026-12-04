@@ -9,6 +9,9 @@ Sprache: Deutsch. Angaben zu Aktivität und Jahreszeiten sind grobe Richtwerte f
 - [Alle Arten](https://waldtierkompass.de/arten/): Steckbriefe nach Gruppen
 - [Doppelgänger unterscheiden](https://waldtierkompass.de/unterscheiden/): ähnliche Arten im direkten Vergleich
 - [Spuren lesen](https://waldtierkompass.de/spuren/): Trittsiegel und andere Hinweise
+- [Fährten lesen](https://waldtierkompass.de/spuren/faehrten-lesen/): Anleitung für Einsteiger
+- [Marderspuren](https://waldtierkompass.de/spuren/marderspuren/): Trittsiegel von Baum- und Steinmarder
+- [Wildschweinspuren](https://waldtierkompass.de/spuren/wildschweinspuren/): Trittsiegel, Wühlstellen, Suhlen
 - [Waldjahr](https://waldtierkompass.de/waldjahr/): welche Tiere in welchem Monat aktiv sind
 - [Ausrüstung](https://waldtierkompass.de/ausruestung/): Fernglas, Wildkamera, Bestimmungsbücher
 - [Über den Waldtierkompass](https://waldtierkompass.de/ueber/): wer die Seite macht, Quellen und Finanzierung
