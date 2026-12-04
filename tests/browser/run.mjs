@@ -110,16 +110,16 @@ console.log("\nStartseite: Suche und Filter");
     expect(await page.$eval("#nowcards", (l) => l.scrollLeft) > 0, "Karussell hat nicht geblättert");
     expect(!(await page.isDisabled("#now-prev")), "Zurück-Knopf bleibt gesperrt");
   });
-  await test("alle 33 Arten ohne Suche", async () => {
-    expect((await visibleCards(page)).length === 33, "nicht alle Arten sichtbar");
-    expect((await page.textContent("#rcount")) === "33 Arten", await page.textContent("#rcount"));
+  await test("alle 34 Arten ohne Suche", async () => {
+    expect((await visibleCards(page)).length === 34, "nicht alle Arten sichtbar");
+    expect((await page.textContent("#rcount")) === "34 Arten", await page.textContent("#rcount"));
   });
   await test("Suche nach Name", async () => {
     await page.fill("#q", "Luchs"); await pause(page);
     // die unscharfe Suche findet auch ähnliche Wörter (Luchs ~ Fuchs), der genaue Treffer steht vorn
     const found = await visibleCards(page);
     expect(found[0] === "luchs", String(found));
-    expect((await page.textContent("#rcount")) === `${found.length} von 33 Arten`, await page.textContent("#rcount"));
+    expect((await page.textContent("#rcount")) === `${found.length} von 34 Arten`, await page.textContent("#rcount"));
     expect((await page.inputValue("#hq")) === "Luchs", "Suchfeld im Kopfbereich nicht mitgezogen");
   });
   await test("Suche nach Merkmal und Synonym", async () => {
@@ -146,7 +146,7 @@ console.log("\nStartseite: Suche und Filter");
   });
   await test("Escape leert die Suche, auch direkt nach dem Tippen", async () => {
     await page.fill("#q", "Igel"); await page.keyboard.press("Escape"); await pause(page);
-    expect((await page.inputValue("#q")) === "" && (await visibleCards(page)).length === 33, "Suche nicht geleert");
+    expect((await page.inputValue("#q")) === "" && (await visibleCards(page)).length === 34, "Suche nicht geleert");
   });
   await test("Filter: Panel, Fokus, Gruppe, Zähler, Zurücksetzen", async () => {
     await page.click("#f-toggle");
@@ -161,7 +161,7 @@ console.log("\nStartseite: Suche und Filter");
     expect(await page.isHidden("#fpanel") && await page.evaluate(() => document.activeElement.id === "f-toggle"), "Panel zu / Fokus zurück");
     expect((await page.$$("#active [data-rm]")).length === 3, "aktive Filter samt „Alles zurücksetzen“ fehlen");
     await page.click('#active [data-rm="all"]'); await pause(page);
-    expect((await visibleCards(page)).length === 33 && await page.isHidden("#active"), "Zurücksetzen hat nicht gewirkt");
+    expect((await visibleCards(page)).length === 34 && await page.isHidden("#active"), "Zurücksetzen hat nicht gewirkt");
   });
   await test("„Jetzt aktiv“-Filter", async () => {
     await page.click("#f-toggle");
@@ -182,9 +182,9 @@ console.log("\nStartseite: Suche und Filter");
   await test("Gruppe im Kopfbereich filtert, zweiter Klick hebt auf", async () => {
     await page.click('.hchip[data-hgrp="Amphibien"]'); await pause(page, 500);
     const n = (await visibleCards(page)).length;
-    expect(n > 0 && n < 33 && (await page.getAttribute('.hchip[data-hgrp="Amphibien"]', "aria-pressed")) === "true", `Amphibien: ${n}`);
+    expect(n > 0 && n < 34 && (await page.getAttribute('.hchip[data-hgrp="Amphibien"]', "aria-pressed")) === "true", `Amphibien: ${n}`);
     await page.click('.hchip[data-hgrp="Amphibien"]'); await pause(page);
-    expect((await visibleCards(page)).length === 33, "zweiter Klick hebt nicht auf");
+    expect((await visibleCards(page)).length === 34, "zweiter Klick hebt nicht auf");
   });
   await test("Suche im Kopfbereich", async () => {
     await page.fill("#hq", "Igel"); await page.click(".hsearch-btn"); await pause(page, 400);
@@ -278,7 +278,7 @@ await test("Kalender markiert den aktuellen Monat", async () => {
 });
 await test("ohne JavaScript: alle Arten sichtbar, Links funktionieren", async () => {
   const { page, close } = await open("/", { js: false });
-  expect((await visibleCards(page)).length === 33, "Arten fehlen ohne JavaScript");
+  expect((await visibleCards(page)).length === 34, "Arten fehlen ohne JavaScript");
   expect((await page.getAttribute('a.tab[data-menu="bestimmen"]', "href")) === "./", "„Bestimmen“ ist ohne JS kein Link");
   await close();
 });

@@ -15,7 +15,7 @@ SYN = {"rotfuchs": "Fuchs", "wolf": "Isegrim Rudel", "wildschwein": "Sau Schwein
        "siebenschlaefer": "Bilch Schläfer", "haselmaus": "Bilch Maus", "roetelmaus": "Maus Wühlmaus", "igel": "Stacheln", "maulwurf": "Erdhügel Maulwurfshügel",
        "feldhase": "Hase Meister Lampe", "wildkaninchen": "Kaninchen Karnickel", "wildkatze": "Katze", "luchs": "Katze Pinselohren", "hermelin": "Wiesel",
        "waschbaer": "Bär", "marderhund": "Hund Enok", "kreuzotter": "Schlange Otter Viper giftig", "ringelnatter": "Schlange Natter", "blindschleiche": "Schlange",
-       "waldeidechse": "Bergeidechse", "erdkroete": "Kröte", "grasfrosch": "Frosch", "feuersalamander": "Salamander Molch", "bergmolch": "Molch",
+       "waldeidechse": "Bergeidechse", "zauneidechse": "Eidechse Echse Reptil grün", "erdkroete": "Kröte", "grasfrosch": "Frosch", "feuersalamander": "Salamander Molch", "bergmolch": "Molch",
        "hirschkaefer": "Käfer", "rote-waldameise": "Ameise Ameisenhaufen", "dachs": "Grimbart", "baummarder": "Marder Edelmarder", "steinmarder": "Marder Hausmarder Automarder"}
 
 

@@ -1,6 +1,6 @@
 # Waldtierkompass
 
-> Waldtiere in Deutschland erkennen: 33 Arten mit Foto, Merkmalen, Spuren und Aktivität im Jahresverlauf, dazu 17 Vergleiche ähnlicher Arten. Privates, unabhängiges Angebot von Nico Schober aus Bremen. Fotos von Wikimedia Commons.
+> Waldtiere in Deutschland erkennen: 34 Arten mit Foto, Merkmalen, Spuren und Aktivität im Jahresverlauf, dazu 17 Vergleiche ähnlicher Arten. Privates, unabhängiges Angebot von Nico Schober aus Bremen. Fotos von Wikimedia Commons.
 
 Sprache: Deutsch. Angaben zu Aktivität und Jahreszeiten sind grobe Richtwerte für Deutschland.
 
@@ -59,6 +59,7 @@ Sprache: Deutsch. Angaben zu Aktivität und Jahreszeiten sind grobe Richtwerte f
 - [Kreuzotter](https://waldtierkompass.de/arten/kreuzotter/): Unsere einzige verbreitete Giftschlange, mit Zickzackband auf dem Rücken.
 - [Ringelnatter](https://waldtierkompass.de/arten/ringelnatter/): Harmlose Wasserschlange mit gelben Halbmonden am Hinterkopf.
 - [Waldeidechse](https://waldtierkompass.de/arten/waldeidechse/): Kleine, braune Eidechse, die lebende Junge zur Welt bringt.
+- [Zauneidechse](https://waldtierkompass.de/arten/zauneidechse/): Kräftige Eidechse sonniger Böschungen und Waldränder, im Frühjahr mit grünen Flanken beim Männchen.
 
 ## Insekten
 - [Hirschkäfer](https://waldtierkompass.de/arten/hirschkaefer/): Größter Käfer Europas, das Männchen mit geweihartigen Kiefern.

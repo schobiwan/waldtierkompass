@@ -2,7 +2,7 @@
 
 Statische Website zum Bestimmen von Waldtieren in Deutschland. Schwesterseite zum [Vogelkompass](https://vogelkompass.de/).
 
-33 Arten mit Fotos, Trittsiegeln, Doppelgängern und Waldjahr.
+34 Arten mit Fotos, Trittsiegeln, Doppelgängern und Waldjahr.
 
 ## Ordner
 

@@ -436,6 +436,20 @@ dict(k="waldeidechse", n="Waldeidechse", g="f", lat="Zootoca vivipara", grp="Rep
   tip="An sonnigen Frühjahrsvormittagen langsam an Baumstümpfen und Holzstapeln entlanggehen.",
   alike="waldeidechse-oder-zauneidechse", art="lizard"),
 
+dict(k="zauneidechse", n="Zauneidechse", g="f", lat="Lacerta agilis", grp="Reptilien",
+  act=["tag"], hab=["Waldrand & Lichtung", "Siedlungsnähe"],
+  size="m", sz="18–24 cm", mid=21, p=[3, 4, 5, 6, 7, 8, 9], h=[4, 5, 6],
+  hl="Von April bis Juni tragen die Männchen ihre leuchtend grünen Flanken.",
+  short="Kräftige Eidechse sonniger Böschungen und Waldränder, im Frühjahr mit grünen Flanken beim Männchen.",
+  marks=["Kräftig gebaut, großer, hoher Kopf", "Männchen im Frühjahr mit leuchtend grünen Flanken und Kopfseiten", "Weibchen und Junge braun, mit hellen Augenflecken an den Seiten"],
+  facts=[("Fortpflanzung", "legt im Frühsommer Eier in selbst gegrabene Löcher im sandigen Boden"), ("Wo zu finden", "sonnige Böschungen, Bahndämme, Heiden, Waldränder mit lockerem Boden"), ("Größe", "18 bis 24 cm mit Schwanz")],
+  life=[("Was frisst die Zauneidechse?", "Insekten, Spinnen, Heuschrecken und Käfer. Sie jagt tagsüber, meist in Deckung der Gräser."),
+        ("Eier und Winterruhe", "Die Weibchen legen im Mai und Juni mehrere Eier in sonnigen, lockeren Boden. Die Jungen schlüpfen im Spätsommer. Von Oktober bis März ruhen die Tiere in frostfreien Verstecken im Boden."),
+        ("Gut zu wissen", "Sie ist streng geschützt. Bei Gefahr kann sie den Schwanz abwerfen, er wächst nur unvollständig nach.")],
+  help="Sonnige Böschungen mit offenen Sandstellen, Steinhaufen und Altgras erhalten. Nicht fangen und nicht anfassen: Die Art ist streng geschützt. Beim Mähen von Rändern vorsichtig sein und Hunde und Katzen von bekannten Sonnplätzen fernhalten.",
+  tip="An sonnigen Vormittagen im Frühjahr langsam an besonnten Böschungen und Gleisrändern entlanggehen und ein paar Meter Abstand halten.",
+  alike="waldeidechse-oder-zauneidechse", art="lizard"),
+
 dict(k="ringelnatter", n="Ringelnatter", g="f", lat="Natrix natrix", grp="Reptilien",
   act=["tag"], hab=["Bach & Tümpel", "Waldrand & Lichtung"],
   size="xl", sz="70–120 cm", mid=95, p=[4, 5, 6, 7, 8, 9, 10], h=[5, 6],
@@ -500,7 +514,6 @@ EXT = {
  "hund": dict(n="Haushund", lat="Canis lupus familiaris", art="canid_large", g="m"),
  "mauswiesel": dict(n="Mauswiesel", lat="Mustela nivalis", art="mustelid_small", g="n"),
  "teichmolch": dict(n="Teichmolch", lat="Lissotriton vulgaris", art="newt", g="m"),
- "zauneidechse": dict(n="Zauneidechse", lat="Lacerta agilis", art="lizard", g="f"),
  "waldmaus": dict(n="Waldmaus", lat="Apodemus sylvaticus", art="rodent", g="f"),
  "wuehlmaus": dict(n="Schermaus (Wühlmaus)", lat="Arvicola amphibius", art="rodent", g="f"),
 }
