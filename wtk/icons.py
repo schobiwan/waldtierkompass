@@ -16,16 +16,6 @@ ICON = {
 # Aktivität → Symbol (einmal pro Seite als <symbol>, dann per <use>)
 ACT_ICON = {"tag": "sun", "daemmerung": "dusk", "nacht": "moon"}
 
-# Symbole der Produktempfehlungen ohne Foto
-PICON = {
- "binoc": '<circle cx="8" cy="15" r="4.5"/><circle cx="16" cy="15" r="4.5"/><path d="M8 10.5V6h3v6M16 10.5V6h-3v6"/>',
- "cam": '<rect x="4" y="5" width="16" height="15" rx="3"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="1"/><path d="M8 17h8"/>',
- "lamp": '<path d="M4 12c0-2 2-3 8-3s8 1 8 3"/><rect x="9" y="9" width="6" height="5" rx="1.5"/><path d="M12 14v2M7 19l2-3M17 19l-2-3"/>',
- "book": '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
- "wave": '<path d="M3 12h2l2-5 3 10 3-12 3 10 2-3h3"/>',
- "lens": '<circle cx="10" cy="10" r="5.5"/><path d="m14 14 6 6"/>',
-}
-
 
 def icon_symbols():
     out = []

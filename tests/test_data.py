@@ -7,7 +7,7 @@ import art
 from data import SPECIES, PAIRS, PAIR_DEEP, EXT, GROUPS, HABS, ACTS, SIZES, MONTH_EVENTS
 from wtk.config import HERE, TAGS
 from wtk.helpers import BY, CREDITS, photo_key
-from wtk.products import PRODUCTS, PHOTO, GEAR_FOR, GEAR_GRP, gear_for_month
+from wtk.products import PRODUCTS, GEAR_FOR, GEAR_GRP, gear_for_month
 from wtk.pages.tracks import GROUPS as TRACK_GROUPS, TRACK_CM
 
 REQUIRED = {"k", "n", "g", "lat", "grp", "act", "hab", "size", "sz", "mid", "p", "h", "hl", "short", "marks", "facts", "life", "help", "tip", "alike", "art"}
@@ -108,10 +108,6 @@ class PhotosAndCredits(unittest.TestCase):
             for suffix in (".webp", "-400.webp", ".avif", "-400.avif"):
                 with self.subTest(k + suffix):
                     self.assertTrue(os.path.exists(os.path.join(HERE, "photos", k + suffix)))
-        for k in PHOTO:
-            for suffix in (".webp", "-400.webp", ".avif", "-400.avif"):
-                with self.subTest("p-" + k + suffix):
-                    self.assertTrue(os.path.exists(os.path.join(HERE, "photos", f"p-{k}{suffix}")))
 
     def test_no_unused_credits(self):
         self.assertEqual(set(CREDITS) - self.needed_photos(), set())
@@ -122,7 +118,6 @@ class Products(unittest.TestCase):
         picks = [k for ks in GEAR_FOR.values() for k in ks] + [k for ks in GEAR_GRP.values() for k in ks]
         picks += [k for m in range(1, 13) for k in gear_for_month(m)]
         self.assertTrue(set(picks) <= set(PRODUCTS), set(picks) - set(PRODUCTS))
-        self.assertTrue(set(PHOTO) <= set(PRODUCTS))
         self.assertTrue(set(GEAR_FOR) <= set(BY))
         self.assertEqual(set(GEAR_GRP), set(GROUPS))
 

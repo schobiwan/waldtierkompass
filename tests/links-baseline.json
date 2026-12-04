@@ -33,8 +33,6 @@
  "alike-main | section.alike | rgb(194, 65, 12) | underline | 400 | - | \"→\" / \"\" | intern",
  "btn ghost | p.actions | rgb(27, 31, 26) | none | 700 | kapsel-44px | - | intern",
  "btn | p.actions | rgb(244, 242, 235) | none | 700 | kapsel-44px | - | intern",
- "cred pcred | li.product | rgb(84, 90, 80) | underline | 400 | - | - | intern",
- "cred pcred2 | div.pbody | rgb(84, 90, 80) | underline | 400 | - | - | intern",
  "cred spot-cred | figure.spot | color(srgb 0.227373 0.321647 0.257804) | underline | 400 | - | - | intern",
  "cred | li.bird | rgb(84, 90, 80) | underline | 400 | - | - | intern",
  "cred | ul.nowcards | rgb(84, 90, 80) | underline | 400 | - | - | intern",

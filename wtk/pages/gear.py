@@ -21,7 +21,7 @@ ADVICE = ('<section class="block"><div class="wrap prose"><h2>Worauf es beim Fer
 
 def build():
     R = "../"
-    secs = "".join(f'<h2 class="h3 gear-h">{t}</h2><ul class="products">{"".join(product(R, k, sizes="(max-width: 600px) 92vw, 360px") for k in ks)}</ul>'
+    secs = "".join(f'<h2 class="h3 gear-h">{t}</h2><ul class="products">{"".join(product(R, k) for k in ks)}</ul>'
                    for t, ks in SECTIONS)
     body = (f'<section class="block page"> <div class="wrap"> <h1>Ausrüstung für Waldbeobachter</h1> <p class="intro">Für die meisten Begegnungen brauchst du nur Geduld, '
             f'gute Ohren und Wind von vorn. Diese Dinge machen es leichter, vor allem in der Dämmerung.</p> {secs}{ADNOTE} </div> </section>\n{ADVICE}')
