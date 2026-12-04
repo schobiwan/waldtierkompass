@@ -72,5 +72,5 @@ def build():
             f'<section class="block" aria-labelledby="h-tip"><div class="wrap"><h2 id="h-tip">Tipps für die Spurensuche</h2><ul class="explore tips">{tips}</ul></div></section>')
     body += gearband(R, "Für die Spurensuche", ("buch", "gips", "lupe", "wildkamera"))
     write("spuren/index.html", page("spuren/index.html", "Tierspuren bestimmen: Trittsiegel im Wald lesen",
-                                    "Tierspuren bestimmen: Trittsiegel von Reh, Fuchs, Marder, Wildschwein und Co. mit Zeichnungen, dazu Fraßspuren an Haselnüssen.",
+                                    "Tierspuren bestimmen: Trittsiegel und Fußspuren von Reh, Fuchs, Marder, Wildschwein und Co. mit Zeichnungen, dazu Fraßspuren an Haselnüssen.",
                                     body, active="spuren", crumbs=[("Spuren", "")]))

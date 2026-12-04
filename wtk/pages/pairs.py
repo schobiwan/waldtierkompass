@@ -68,7 +68,13 @@ def build(p):
             f'<ul class="pairs three">{"".join(pair_card(R, q, "h3") for q in related(p))}</ul> </section> </article>'
             f'{gearband(R, "Zum Unterscheiden draußen", gear_for_pair(art_of(a)[1]))}')
     title = f"{pair_title(p)}?"
-    write(f"unterscheiden/{p['k']}/index.html", page(f"unterscheiden/{p['k']}/index.html", d["title"] if d else title, d["desc"] if d else p["short"], body,
+    long_title = f"{pair_title(p)}? Die Unterschiede"
+    if len(long_title) + len(" · Waldtierkompass") <= 66:   # Suchwort „Unterschiede“ im Titel, wenn es passt
+        title = long_title
+    desc = p["short"]
+    if len(desc) + len(" Aussehen, Spuren und Merkhilfe im Vergleich.") <= 160:
+        desc += " Aussehen, Spuren und Merkhilfe im Vergleich."
+    write(f"unterscheiden/{p['k']}/index.html", page(f"unterscheiden/{p['k']}/index.html", d["title"] if d else title, d["desc"] if d else desc, body,
                                                      active="unterscheiden", ld=ld, crumbs=[("Doppelgänger", "unterscheiden/index.html"), (pair_title(p), "")]))
 
 

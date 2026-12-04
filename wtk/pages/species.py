@@ -25,8 +25,23 @@ def build_index():
                                    body, active="index", crumbs=[("Arten", "")]))
 
 
+# Gezielte Titel und Beschreibungen für Arten, nach denen bei Google schon gesucht wird (Search Console, Dez. 2026)
+SEO = {
+    "roetelmaus": ("Rötelmaus: Aussehen, Spuren und Lebensweise",
+                   "Rötelmaus (Clethrionomys glareolus): die rote Maus im Wald mit rotbraunem Rücken und kurzem Schwanz. So erkennst du sie, ihre Spuren und Nester."),
+    "damhirsch": ("Damhirsch: Aussehen, Geweih und Lebensweise",
+                  "Damhirsch (Dama dama): weiß gepunktetes Sommerfell und schaufelförmiges Geweih. Aussehen, Spuren und wann du ihn im Wald siehst."),
+    "hermelin": ("Hermelin: Aussehen, Spuren und Winterfell",
+                 "Hermelin (Mustela erminea): kleiner, flinker Jäger mit schwarzer Schwanzspitze, im Winter weiß. Aussehen, Spuren, Unterschied zum Mauswiesel."),
+    "baummarder": ("Baummarder: Aussehen, Spuren und Lebensweise",
+                   "Baummarder (Martes martes): So sieht der Waldmarder aus: dottergelber Kehlfleck, Kletterer. Merkmale, Spuren und Unterschied zum Steinmarder."),
+}
+
+
 def species_desc(s):
     """Meta-Beschreibung, höchstens 160 Zeichen."""
+    if s["k"] in SEO:
+        return SEO[s["k"]][1]
     for d in (f"{s['n']} ({s['lat']}): {s['short']} Merkmale, Spuren und wann du {pronoun(s['g'])} siehst.",
               f"{s['n']} ({s['lat']}): {s['short']} Merkmale und Spuren.",
               f"{s['n']}: {s['short']} Merkmale und Spuren."):
@@ -38,6 +53,8 @@ def species_desc(s):
 def species_title(s):
     """Seitentitel nach dem, was Leute suchen (wie beim Vogelkompass); mit Zusatz höchstens 65 Zeichen."""
     n = s["n"]
+    if s["k"] in SEO:
+        return SEO[s["k"]][0]
     opts = ([f"{n}: Spuren, Merkmale und Lebensweise", f"{n}: Spuren und Merkmale"] if track_text(s) else []) + \
            [f"{n} erkennen: Merkmale und Lebensweise", f"{n}: Merkmale und Lebensweise", f"{n} erkennen"]
     return next(t for t in opts if len(t) + len(f" · {SITE}") <= 65)
