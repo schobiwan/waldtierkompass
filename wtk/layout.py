@@ -88,8 +88,8 @@ FIR = "M20 0C22 8 27 14 30 18L25 17C28 26 32 32 35 37L28 35C31 46 35 53 38 60L30
 FOOT_SCENE = ('<div class="fscene" aria-hidden="true"> <svg class="fs-land" viewBox="0 0 1200 100" preserveAspectRatio="none" focusable="false">'
               '<path class="fs-far" d="M0 62C200 30 380 44 560 54S860 22 1040 40 1160 50 1200 46V100H0Z"/>'
               '<path class="fs-near" d="M0 84C240 60 420 78 620 72S900 58 1080 70 1200 76 1200 76V100H0Z"/></svg>'
-              f'<svg class="fs-firs" viewBox="0 0 96 100" focusable="false"><path transform="translate(0 34) scale(.66)" d="{FIR}"/><path transform="translate(24 0)" d="{FIR}"/>'
-              f'<path transform="translate(58 22) scale(.78)" d="{FIR}"/></svg> </div>')
+              f'<svg class="fs-firs" viewBox="0 0 96 140" focusable="false"><path transform="translate(0 34) scale(.66)" d="{FIR}"/><path transform="translate(24 0)" d="{FIR}"/>'
+              f'<path transform="translate(58 22) scale(.78)" d="{FIR}"/><path d="M11 98h4.4v42H11zM42 98h4v42h-4zM71.5 98h4.2v42h-4.2z"/></svg> </div>')
 
 
 def footer(R):
