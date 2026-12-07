@@ -23,10 +23,10 @@ def hoof(w=1.0, l=1.0, round_=0.0, dew=False):
         s += E(50 - hw - 10, bot + 16, 4.5, 7, -15) + E(50 + hw + 10, bot + 16, 4.5, 7, 15)
     return s
 
-def canid(scale=1.0, narrow=1.0):
+def canid(narrow=1.0):
     s = ""
     s += '<path d="M50 60 C62 60 70 70 70 79 C70 88 62 92 50 88 C38 92 30 88 30 79 C30 70 38 60 50 60 Z"/>'
-    for (x, y, rx, ry, r) in [(41*1, 38, 7.5, 10, -8), (59, 38, 7.5, 10, 8), (27 + (1-narrow)*6, 56, 7, 9, -25), (73 - (1-narrow)*6, 56, 7, 9, 25)]:
+    for (x, y, rx, ry, r) in [(41, 38, 7.5, 10, -8), (59, 38, 7.5, 10, 8), (27 + (1-narrow)*6, 56, 7, 9, -25), (73 - (1-narrow)*6, 56, 7, 9, 25)]:
         s += E(x, y, rx, ry, r)
     for (x, y, r) in [(42, 23, -8), (58, 23, 8), (24, 43, -25), (76, 43, 25)]:
         s += E(x, y, 2, 3.4, r)
@@ -105,10 +105,10 @@ TRACKS = {
  "hoof_mid": lambda: hoof(0.9, 0.95, 0.3),
  "hoof_large": lambda: hoof(1.1, 1.0, 0.6),
  "hoof_boar": lambda: hoof(1.0, 0.72, 0.7, dew=True),
- "canid": lambda: canid(),
+ "canid": canid,
  "canid_large": lambda: canid(narrow=1.2),
  "felid": felid, "felid_large": felid,
- "mustelid": lambda: mustelid(), "mustelid_small": lambda: mustelid(),
+ "mustelid": mustelid, "mustelid_small": mustelid,
  "badger": lambda: mustelid(True, True),
  "raccoon": raccoon, "hedgehog": hedgehog,
  "hare": lambda: leaping(True), "hare_small": lambda: leaping(False),
@@ -122,5 +122,5 @@ def glyph(art):
     return TRACKS[art]()
 
 def small_track(art, ink="currentColor"):
-    """Nur das Motiv, für Spuren-Seite und Quiz (viewBox 0 0 100 100)."""
+    """Nur das Motiv, für die Spuren-Seiten (viewBox 0 0 100 100)."""
     return f'<svg viewBox="0 0 100 100" aria-hidden="true" fill="{ink}" stroke="{ink}">{glyph(art)}</svg>'

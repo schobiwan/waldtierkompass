@@ -6,6 +6,9 @@ from ..layout import page, ld_script
 from ..products import gearband
 from ..article import rich, paras, section, faq_section, faq_ld, more_section, webpage_ld
 
+# Am Ende jeder Spurenseite: die Übersichtsseiten zum Weiterlesen
+HUB_LINKS = [("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")]
+
 
 PAGES = [
     dict(
@@ -53,8 +56,7 @@ PAGES = [
             ("Wie finde ich heraus, ob ein Marder auf dem Dachboden ist?",
              "Streue abends feinen Sand oder etwas Mehl aus und sieh am Morgen nach den Abdrücken. Einschlupflöcher verschließt du erst, wenn sicher kein Tier mehr im Haus ist, und nicht in der Jungenzeit im Frühjahr."),
         ],
-        more=[("Baummarder", "arten/baummarder/"), ("Steinmarder", "arten/steinmarder/"), ("Baummarder oder Steinmarder?", "unterscheiden/baummarder-oder-steinmarder/"),
-              ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
+        more=[("Baummarder", "arten/baummarder/"), ("Steinmarder", "arten/steinmarder/"), ("Baummarder oder Steinmarder?", "unterscheiden/baummarder-oder-steinmarder/")] + HUB_LINKS,
         gear=("Für die Spurensuche", ("buch-lebensgross", "messschieber", "gips", "wildkamera")),
     ),
     dict(
@@ -98,8 +100,7 @@ PAGES = [
             ("Sind Wildschweine gefährlich?",
              "Normalerweise meiden sie Menschen. Gefährlich werden können Bachen mit Frischlingen und verletzte Tiere. Bleib ruhig, geh langsam zurück und lass dem Tier den Rückzug."),
         ],
-        more=[("Wildschwein", "arten/wildschwein/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/"),
-              ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
+        more=[("Wildschwein", "arten/wildschwein/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/")] + HUB_LINKS,
         gear=("Für die Spurensuche", ("buch-olsen", "messschieber", "wildkamera", "waermebild")),
     ),
     dict(
@@ -197,8 +198,7 @@ PAGES = [
             ("Wo kann ich Wolfsspuren melden?",
              "Bei der Wolfsstelle oder dem Wolfsmonitoring deines Bundeslandes. Ein Foto mit Lineal, Ort und Datum hilft dort bei der Einschätzung."),
         ],
-        more=[("Wolf", "arten/wolf/"), ("Wolf oder Hund?", "unterscheiden/wolf-oder-hund/"), ("Rotfuchs", "arten/rotfuchs/"),
-              ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
+        more=[("Wolf", "arten/wolf/"), ("Wolf oder Hund?", "unterscheiden/wolf-oder-hund/"), ("Rotfuchs", "arten/rotfuchs/")] + HUB_LINKS,
         gear=("Für die Spurensuche", ("buch-olsen", "gips", "messschieber", "wildkamera")),
     ),
     dict(
@@ -241,8 +241,7 @@ PAGES = [
             ("Wie unterscheide ich Waschbär und Marder?",
              "Der Waschbär hat längere, weit auseinanderstehende Finger und hinterlässt einen handähnlichen Abdruck. Beim Marder wirken Zehen und Ballen gedrungener."),
         ],
-        more=[("Waschbär", "arten/waschbaer/"), ("Waschbär oder Marderhund?", "unterscheiden/waschbaer-oder-marderhund/"), ("Marderspuren", "spuren/marderspuren/"),
-              ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
+        more=[("Waschbär", "arten/waschbaer/"), ("Waschbär oder Marderhund?", "unterscheiden/waschbaer-oder-marderhund/"), ("Marderspuren", "spuren/marderspuren/")] + HUB_LINKS,
         gear=("Für die Spurensuche", ("buch-basic", "gips", "wildkamera", "messschieber")),
     ),
     dict(
@@ -346,8 +345,7 @@ PAGES = [
             ("Ist Wildtierkot gefährlich?",
              "Er kann Krankheitserreger enthalten, zum Beispiel die Eier des Fuchsbandwurms. Fass Losung deshalb nicht mit bloßen Händen an und wasch dir nach dem Aufenthalt im Wald die Hände."),
         ],
-        more=[("Dachs", "arten/dachs/"), ("Rotfuchs", "arten/rotfuchs/"), ("Reh", "arten/reh/"), ("Marderspuren", "spuren/marderspuren/"),
-              ("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")],
+        more=[("Dachs", "arten/dachs/"), ("Rotfuchs", "arten/rotfuchs/"), ("Reh", "arten/reh/"), ("Marderspuren", "spuren/marderspuren/")] + HUB_LINKS,
         gear=("Für die Spurensuche", ("handschuhe", "buch-olsen", "lupe", "notizbuch")),
     ),
 ]

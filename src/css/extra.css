@@ -6,11 +6,9 @@ picture{display:contents}
 .acts{position:absolute;left:10px;top:10px;z-index:2;display:flex;gap:4px;pointer-events:none}
 .act{display:grid;place-items:center;width:30px;height:30px;border-radius:999px;background:#2a1f18b8;color:#f6efe4;backdrop-filter:blur(2px)}
 .act svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.act svg path[d^="M10.5"]{fill:currentColor;stroke:none}
 .act-tag{display:inline-flex;align-items:center;gap:5px}
 .act-tag svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-.act-tag svg path[d^="M10.5"]{fill:currentColor;stroke:none}
-.grp-h{margin:34px 0 14px;color:var(--heading);font-size:1.5rem}
+.grp-h{margin:34px 0 14px;color:var(--heading);font-size:1.5rem;scroll-margin-top:calc(var(--nav-h) + 16px)}
 .grp-h:first-of-type{margin-top:8px}
 
 .pair figure img,.ph.big img,.alike img{background:color-mix(in srgb,var(--moss) 12%,var(--surface))}
@@ -56,7 +54,7 @@ picture{display:contents}
 .cred{position:relative;z-index:3;display:block;width:fit-content;max-width:100%;min-height:24px;padding-top:5px;font-size:.72rem;line-height:1.35;color:var(--muted);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
 .cred:hover{color:var(--fg)}
 .bird .cred{margin:0 16px;padding:6px 0 0}
-.nowcards li{position:relative;min-width:0}
+.nowcards li{position:relative;min-width:0;flex:0 0 calc((100% - (var(--per) - 1) * 14px) / var(--per));scroll-snap-align:start}
 .nowcards .cred{margin-top:5px;padding-top:6px;font-size:.66rem}
 .spot-cred{margin-top:8px;padding-top:0;color:color-mix(in srgb,var(--forest-ink) 82%,var(--forest))}
 
@@ -76,7 +74,7 @@ figcaption small a,.sp-photo figcaption a{position:relative;z-index:3;color:inhe
 .trackbox b{display:block;font-family:var(--display);font-size:1.05rem;color:var(--heading)}
 
 /* Startseite: Kopfbereich mit Tier des Monats */
-.hero5{color:var(--forest-ink);background:radial-gradient(55% 90% at 82% 30%,color-mix(in srgb,#f3f0c8 70%,transparent),transparent 70%),var(--chrome)}
+.hero5{color:var(--forest-ink)}
 .hero5-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4.5vw,64px);align-items:center;padding-block:clamp(28px,4vw,48px) clamp(28px,3.5vw,40px)}
 .hero5 h1{font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:.95;letter-spacing:-.025em;color:var(--forest-ink)}
 .hero5 .lede{margin:14px 0 0;max-width:30em;font-size:1.04rem;line-height:1.55;color:color-mix(in srgb,var(--forest-ink) 80%,var(--forest))}
@@ -117,7 +115,6 @@ figcaption small a,.sp-photo figcaption a{position:relative;z-index:3;color:inhe
 .cbtn:disabled{opacity:.35;cursor:default}
 .nowcards{--per:5;list-style:none;margin:0;padding:0 0 8px;display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .nowcards::-webkit-scrollbar{display:none}
-.nowcards li{flex:0 0 calc((100% - (var(--per) - 1) * 14px) / var(--per));scroll-snap-align:start}
 .nowcards li[hidden]{display:none}
 .nowcards li>a:not(.cred){position:relative;display:block;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);color:#fff;text-decoration:none}
 .nowcards img{width:100%;aspect-ratio:4 / 3;object-fit:cover;display:block;transition:transform .5s var(--ease)}
@@ -137,8 +134,6 @@ figcaption small a,.sp-photo figcaption a{position:relative;z-index:3;color:inhe
 .nowcards{gap:10px;margin-right:-16px;padding-right:16px}.nowcards li{flex-basis:44%}}
 @media(prefers-reduced-motion:reduce){.nowcards{scroll-behavior:auto}}
 
-@media(max-width:960px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
-
 .cmp-wrap,.cal-wrap{position:relative}
 /* Rechtliche Seiten: ruhigere Überschriften */
 section.block.page>.wrap.prose>h1{font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:10px}
@@ -152,13 +147,12 @@ section.block.page>.wrap.prose>h2{font:700 1.08rem/1.3 var(--body);color:var(--h
 .actlegend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;font-size:.84rem;color:var(--muted)}
 .actlegend span{display:inline-flex;align-items:center;gap:6px}
 .actlegend svg{width:22px;height:22px;padding:4px;border-radius:50%;background:#2a1f18b8;color:#f6efe4;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.actlegend svg path[d^="M10.5"]{fill:currentColor;stroke:none}
 .grid-sep{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:8px 0 -4px;font:600 .9rem var(--body);color:var(--muted)}
 .grid-sep:before,.grid-sep:after{content:"";height:1px;flex:1;background:var(--line)}
 .empty-groups{display:flex;flex-wrap:wrap;gap:8px}
 .linkbtn{border:0;background:none;padding:0;font:inherit;cursor:pointer}
 #empty-suggest{color:var(--fg)}
-section.block>.wrap>h2+.grid,section.block>.wrap>h2+.pills,section.block>.wrap>h2+.products,section.block>.wrap>h2+.trkgrid,section.block>.wrap>h2+.tips,section.block>.wrap>h2+.pairs,section.block>.wrap>h2+.monthlinks,section.block>.wrap>h2+.azlist{margin-top:18px}
+section.block>.wrap>h2+.grid,section.block>.wrap>h2+.pills,section.block>.wrap>h2+.products,section.block>.wrap>h2+.trkgrid,section.block>.wrap>h2+.tips,section.block>.wrap>h2+.pairs,section.block>.wrap>h2+.monthlinks{margin-top:18px}
 
 .sp .legend{margin-top:8px;gap:6px 16px}
 .gearall{margin:10px 0 0}
@@ -175,8 +169,8 @@ section.block>.wrap>h2+.grid,section.block>.wrap>h2+.pills,section.block>.wrap>h
  table.cmp-pair th{padding:0 0 6px;border:0;font:700 .95rem var(--body);color:var(--heading)}
  table.cmp-pair td{padding:4px 0;border:0}
  table.cmp-pair td:before{content:attr(data-label);display:block;font:700 .76rem var(--body);color:var(--muted)}
- .cal .n{max-width:118px;white-space:normal;font-size:.84rem;box-shadow:6px 0 8px -6px #0000002e}
- .cal .n a{display:flex;align-items:center;min-height:40px;line-height:1.2;hyphens:auto;overflow-wrap:anywhere}
+ .cal .n{max-width:118px;white-space:normal;font-size:.84rem;box-shadow:6px 0 8px -6px #0000002e;width:112px;min-width:112px}
+ .cal .n a{display:flex;align-items:center;min-height:40px;line-height:1.2;hyphens:auto;overflow-wrap:anywhere;width:104px}
 }
 @media(max-width:560px){
  .trkgrid{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -189,7 +183,6 @@ section.block>.wrap>h2+.grid,section.block>.wrap>h2+.pills,section.block>.wrap>h
 
 .cal thead th:first-child{position:sticky;left:0;z-index:3;background:var(--surface)}
 .cal .grow th span{position:sticky;left:0;display:inline-block;font:700 .82rem var(--body);color:var(--muted)}
-@media(max-width:600px){.cal .n{width:112px;min-width:112px}.cal .n a{width:104px}}
 
 .hchip[aria-pressed="true"]{background:var(--hero-accent);border-color:var(--hero-accent);color:var(--hero-accent-ink)}
 .hchip[aria-pressed="true"] span{color:inherit;opacity:.85}
@@ -244,7 +237,7 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
 .sresults a span{grid-column:2;font-weight:400;font-size:.84rem;color:var(--muted)}
 .snone{color:var(--muted);padding:8px 6px}
 .smore{margin:10px 6px 0}
-@media(max-width:960px){.navsearch .nsl{display:none}.navsearch{padding:0 14px 0 20px}}
+@media(max-width:960px){.navsearch .nsl{display:none}.navsearch{padding:0 14px 0 20px;margin-left:0}}
 
 /* ---------- Aufklappmenü der Hauptnavigation (wie Vogelkompass) ---------- */
 .tabs>li{display:flex}
@@ -264,7 +257,6 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
 .mpanel a[aria-current=page]{background:color-mix(in srgb,var(--moss) 20%,var(--surface))}
 .mpanel :focus-visible{outline-color:var(--rust)}
 .mbackdrop{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.35)}
-.grp-h{scroll-margin-top:calc(var(--nav-h) + 16px)}
 @keyframes sheet{from{transform:translateY(16px);opacity:0}}
 @media(max-width:960px){
   .tab .chev{display:none}
@@ -280,8 +272,6 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
 /* ---------- Kopfbereich „Variante G“ (4.12.2026) ----------
    Weiße Leiste mit feiner Linie, Logo und Menü dunkel auf Weiß (Logo ohne Block, auf Wunsch),
    aktiver Punkt zartgrün, Suche ganz rechts hinter einer feinen Trennlinie. Handy: Logo und Suche, Reiter unten. */
-.appnav{--forest:#fff;--forest-ink:var(--heading)}
-.appnav .logo{--logo-accent:var(--rust)}
 @media(min-width:961px){
   .tab{border-radius:8px}
   .tab>svg:not(.chev){display:none}
@@ -294,7 +284,6 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
   .appnav .wrap{position:relative;z-index:25;gap:4px;background:#fff}
   .brand{margin-right:auto;font-size:1.2rem}
   .appnav .logo{width:30px;height:30px}
-  .navsearch{margin-left:0}
   .navmenu{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--heading);cursor:pointer;flex:none}
   .navmenu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
   .navmenu:hover,.navmenu[aria-expanded=true]{background:var(--nav-active)}
@@ -326,15 +315,12 @@ footer .fby{margin:14px 0 4px;font-weight:600}
 .btn.ghost:hover{background:color-mix(in srgb,var(--fg) 6%,transparent);border-color:var(--fg)}
 .btn.light:hover{background:color-mix(in srgb,var(--forest-ink) 88%,var(--forest));border-color:color-mix(in srgb,var(--forest-ink) 88%,var(--forest))}
 /* Feine Trennlinie zwischen aufeinanderfolgenden Abschnitten, einheitlich 32 px darüber und darunter */
-:root{--sep:32px}
 section.block+section.block{padding-top:calc(var(--sep) - 8px)}
 section.block+section.block>.wrap:before{content:"";display:block;height:1px;background:var(--line);margin-bottom:var(--sep)} /* Linie bündig mit dem Inhalt, nicht mit dem Innenabstand */
 section.block>.wrap>:last-child,section.block>.wrap>:last-child>:last-child{margin-bottom:0}
 /* Listen mit Kurzbeschreibung: Karten einer Zeile gleich hoch */
-.azlist li{display:flex}.azlist a{flex:1}
 /* Theme „Tannengrün“: tiefgrüner Kopf, helles Papier, Orange als Signal */
 :root{--bg:#f4f2eb;--surface:#fff;--fg:#1b1f1a;--muted:#545a50;--line:#dcd8cb;--heading:#14301f;--rust:#c2410c;--rust-fg:#fff;--moss:#2f6b3f;--forest:#14301f;--forest-ink:#f4f2eb;--control:#6f7568;--chrome:#14301f;--chrome-ink:#f3efe2;--chrome-line:#2c4a39;--nav-line:#E3E8E3;--nav-active:#EAF2EC;--hero-accent:#f2a93b;--hero-accent-ink:#1b1f1a;--logo-on-dark:#f2a93b;--shadow:0 1px 2px rgba(20,48,31,.12),0 12px 30px rgba(20,48,31,.12)}
-.hero5{background:radial-gradient(60% 90% at 85% 20%,#2a5a3d 0,transparent 70%),var(--chrome)}
 h1,h2{letter-spacing:-.01em}
 .bird{border-radius:12px}
 .bird h3{color:var(--heading)}
@@ -367,7 +353,6 @@ h1,h2{letter-spacing:-.01em}
 /* ---------- Waldjahr „Wann siehst du wen?“: dieselbe Bildsprache wie das Jahresband der Artseiten (wie beim Meereskompass) ----------
    Je Zelle ein schlanker Balken, der aktuelle Monat als leicht getönte Spalte mit orangem Monatskürzel und Punkt. */
 .callegend{margin:0 0 14px}
-table.cal{border-spacing:2px 0}
 table.cal td.m{position:relative;height:34px;background:none;box-shadow:none;border-radius:0}
 table.cal td.m.p,table.cal td.m.h{background:none;box-shadow:none}
 table.cal td.m::before{content:"";position:absolute;left:0;right:0;top:50%;height:10px;margin-top:-5px;border-radius:2px;background:color-mix(in srgb,var(--line) 70%,transparent)}
@@ -400,22 +385,16 @@ table.cal .n a{min-height:34px}
 
 /* ---------- Luftiger (26.11.2026): Seite immer hell, mehr Weißraum ----------
    Automatischer Dunkelmodus entfernt; Kopf bleibt tiefgrün. Größere Abstände, ruhigerer Zeilenfall, weniger Karten je Zeile. */
-body{line-height:1.65}
 :root{--sep:48px}
-section.block{padding-block:72px 8px}
 section.block.page{padding-top:28px}
 .intro{margin:14px 0 32px}
 .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px}
 .bird .txt{padding:20px 22px 24px;gap:6px}
 .bird .short{margin-top:10px;line-height:1.6}
-.pairs,.linkgroups{gap:32px}
+.pairs{gap:32px}
 .pair .pb{padding:20px 24px 24px}
-.fgrid-cards,.explore{gap:24px}
-.fcard .fbody{padding:16px 18px 20px}
-.explore a,.lg{padding:22px 24px}
-.azlist{gap:14px}
-.azlist a{padding:10px}
-.prose p,.prose li{line-height:1.7}
+.explore{gap:24px}
+.explore a{padding:22px 24px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.bird .txt{padding:12px 13px 14px}section.block{padding-block:48px 8px}:root{--sep:36px}}
 /* <source> in <picture> (display:contents) darf keine Rasterzelle belegen – sonst rutscht z. B. „Nicht verwechseln“ auseinander */
 source{display:none}
@@ -434,7 +413,6 @@ source{display:none}
 .alike a:not(.alike-main):not(.alike-img){position:relative;z-index:1}
 
 /* Vergleichskarten komplett klickbar: Klicks auf die Bildunterschrift gehen durch zum Kartenlink, die Credit-Links darin bleiben eigene Links */
-.pair figcaption{pointer-events:none}
 .pair figcaption a{pointer-events:auto;position:relative;z-index:2}
 
 /* Vertiefte Spurenseiten (Linkstile: src/css/links.css) */

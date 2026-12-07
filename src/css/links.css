@@ -17,7 +17,7 @@
 .moreln, .gearall a, .gearmore, .now-nav a, .pair .to, .alike-main, .smore a, .snone a, .linkbtn {
   color: var(--rust); font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
-:is(.moreln, .gearall a, .gearmore, .now-nav a, .pair .to, .alike-main, .smore a, .snone a, .linkbtn):hover, .alike:hover .alike-main { text-decoration-thickness: 2px; }
+.moreln:hover, .gearall a:hover, .gearmore:hover, .now-nav a:hover, .pair .to:hover, .alike-main:hover, .smore a:hover, .snone a:hover, .linkbtn:hover, .alike:hover .alike-main { text-decoration-thickness: 2px; }
 /* Pfeil nach dem Text; der Pfeil selbst bleibt ohne Unterstreichung und ohne Vorlesetext */
 :is(.moreln, .gearall a, .gearmore, .now-nav a, .pair .to, .alike-main, .smore a)::after {
   content: "→" / ""; display: inline-block; margin-left: .3em; text-decoration: none;
@@ -44,21 +44,21 @@ a[rel~="sponsored"]:not(.btn):not(.plink)::after { content: "↗" / ""; display:
   display: inline-flex; align-items: center; gap: .375rem; min-height: 40px; padding: 0 .875rem; border-radius: 999px; border: 1px solid var(--control);
   background: var(--surface); color: var(--fg); font: 600 .9rem var(--body); text-decoration: none; transition: border-color .15s, color .15s;
 }
-:is(.pills a, .morelinks a):hover { border-color: var(--rust); color: var(--rust); }
 .morelinks a[target]::after { content: "↗" / ""; font-size: .8em; color: var(--muted); }
 .morelinks a:not([target])::after { content: "→" / ""; font-size: .8em; color: var(--muted); }
+.pills a:hover, .morelinks a:hover { border-color: var(--rust); color: var(--rust); }
 
 /* 4. Stiller Link */
-.weblist a, .spots dt a, .crumbs a, .byline a, .fcols li a, .flegal a, footer .fby a {
+.crumbs a, .byline a, .fcols li a, .flegal a, footer .fby a {
   color: var(--fg); font-weight: 400; text-decoration: underline; text-decoration-color: var(--control); text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
-:is(.weblist a, .spots dt a, .crumbs a, .byline a, .fcols li a, .flegal a, footer .fby a):hover { color: var(--rust); text-decoration-color: var(--rust); }
 .crumbs a, .byline a { color: var(--muted); }
+.crumbs a:hover, .byline a:hover, .fcols li a:hover, .flegal a:hover, footer .fby a:hover { color: var(--rust); text-decoration-color: var(--rust); }
 
 /* 5. Karte nur mit Text: Titel beim Überfahren rostrot und unterstrichen (Karten mit Bild heben sich stattdessen) */
 /* Karten behalten die Textfarbe; nur der Titel reagiert */
-:is(.azlist a, .explore a, .trk a, .monthlinks a) { color: var(--fg); }
+:is(.explore a, .trk a, .monthlinks a) { color: var(--fg); }
 .alike h2 a { color: inherit; font-weight: inherit; text-decoration: none; }
-:is(.azlist a, .explore a, .monthlinks a):hover b, .pair:hover .pair-link, .alike h2 a:hover, .srow a.n:hover, .cal .n a:hover, .cal thead a:hover {
+.explore a:hover b, .monthlinks a:hover b, .pair:hover .pair-link, .alike h2 a:hover, .cal .n a:hover, .cal thead a:hover {
   color: var(--rust); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
 }

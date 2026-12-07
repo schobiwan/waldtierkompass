@@ -20,7 +20,7 @@ def tool(name):
 
 
 def bundle_css():
-    """base.css + extra.css zusammenfügen, ungenutzte Regeln entfernen (purgecss), minifizieren (lightningcss)."""
+    """CSS-Teile (CSS_PARTS) zusammenfügen, ungenutzte Regeln entfernen (purgecss), minifizieren (lightningcss)."""
     os.makedirs(ASSETS, exist_ok=True)
     full, purged = os.path.join(ASSETS, "_full.css"), os.path.join(ASSETS, "_purged.css")
     with open(full, "w", encoding="utf-8") as f:
