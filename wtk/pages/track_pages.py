@@ -1,19 +1,10 @@
 # -*- coding: utf-8 -*-
 """Vertiefte Spurenseiten unter /spuren/<seite>/: Marder-, Wildschwein-, Wolfs-, Waschbär-, Reh- und Hirschspuren, Fährten lesen.
 Jede Seite: Trittsiegel-Zeichnungen, Fließtext, häufige Fragen (mit FAQPage-Strukturdaten) und Weiterverweise."""
-import re
-
-from ..config import DOMAIN, CONTENT_ISO, AUTHOR
-from ..helpers import esc, write, slug
+from ..helpers import esc, write
 from ..layout import page, ld_script
 from ..products import gearband
-
-LINK = re.compile(r"\[\[(.+?)\|(.+?)\]\]")
-
-
-def rich(t, R):
-    """Text mit Verweisen: [[arten/dachs/|Dachs]] wird zum Link (Adresse relativ zur Wurzel)."""
-    return LINK.sub(lambda m: f'<a href="{R}{m.group(1)}index.html">{m.group(2)}</a>', esc(t))
+from ..article import rich, paras, section, faq_section, faq_ld, more_section, webpage_ld
 
 
 PAGES = [
@@ -372,56 +363,21 @@ PAGE_OF_SPECIES = {"baummarder": "marderspuren", "steinmarder": "marderspuren", 
 WILDKAMERA_PAGES = {"marderspuren", "wildschweinspuren", "waschbaerspuren", "losung-bestimmen"}
 
 
-def paras(R, items):
-    out = ""
-    for it in items:
-        if isinstance(it, list):
-            out += '<ul class="tiplist">' + "".join(f"<li>{x}</li>" for x in it) + "</ul>"
-        else:
-            out += f"<p>{rich(it, R)}</p>"
-    return out
-
-
-def faq_ld(p):
-    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
-
-
 def build_page(p, track_item):
     R = "../../"
-
-    def secid(h):
-        return "h-" + slug(h)
-
-    sections = ""
-    for h, ks in p["groups"]:
-        sections += (f'<section class="deep" aria-labelledby="{secid(h)}"><h2 id="{secid(h)}">{esc(h)}</h2>'
-                     f'<ul class="trkgrid">{"".join(track_item(R, k) for k in ks)}</ul></section> ')
-
-    def text_block(items):
-        out = ""
-        for h, content in items:
-            out += f'<section class="deep" aria-labelledby="{secid(h)}"><h2 id="{secid(h)}">{esc(h)}</h2>{paras(R, content)}</section> '
-        return out
-
-    sections += text_block(p["text"])
+    sections = "".join(section(h, f'<ul class="trkgrid">{"".join(track_item(R, k) for k in ks)}</ul>') for h, ks in p["groups"])
+    sections += "".join(section(h, paras(R, content)) for h, content in p["text"])
     if p.get("steps"):
         h, steps = p["steps"]
-        sections += (f'<section class="deep" aria-labelledby="{secid(h)}"><h2 id="{secid(h)}">{esc(h)}</h2><ol class="steps3">'
-                     + "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in steps) + "</ol></section> ")
-    sections += text_block(p.get("text2", []))
-    sections += ('<section class="faq" aria-labelledby="h-faq"><h2 id="h-faq">Häufige Fragen</h2>'
-                 + "".join(f'<div class="qa"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in p["faq"]) + "</section> ")
+        sections += section(h, '<ol class="steps3">' + "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in steps) + "</ol>")
+    sections += "".join(section(h, paras(R, content)) for h, content in p.get("text2", []))
     more = p["more"] + [("Welches Spurenbuch?", "ausruestung/tierspuren-buch/")]
     if p["slug"] in WILDKAMERA_PAGES:
         more.append(("Wildkamera", "ausruestung/wildkamera/"))
-    sections += ('<section class="more" aria-labelledby="h-more"><h2 id="h-more">Weiterlesen</h2><ul class="pills">'
-                 + "".join(f'<li><a href="{R}{href}index.html">{esc(lab)}</a></li>' for lab, href in more) + "</ul></section>")
+    sections += faq_section(p["faq"]) + more_section(R, more)
     body = (f'<article class="wrap pairpage trackpage"> <h1>{esc(p["h1"])}</h1> <p class="intro">{rich(p["intro"], R)}</p> {sections} </article>'
             f'{gearband(R, *p["gear"], "spuren")}')
-    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": p["h1"], "description": p["desc"], "inLanguage": "de-DE",
-          "url": f'{DOMAIN}/spuren/{p["slug"]}/', "dateModified": CONTENT_ISO, "author": AUTHOR}
-    body += ld_script(faq_ld(p), safe=True)   # FAQPage als eigenes Skript (je Skript ein Objekt)
+    body += ld_script(faq_ld(p["faq"]), safe=True)   # FAQPage als eigenes Skript (je Skript ein Objekt)
     path = f'spuren/{p["slug"]}/index.html'
-    write(path, page(path, p["title"], p["desc"], body, active="spuren", ld=ld,
+    write(path, page(path, p["title"], p["desc"], body, active="spuren", ld=webpage_ld(p, f'spuren/{p["slug"]}/'),
                      crumbs=[("Spuren", "spuren/index.html"), (p["crumb"], "")]))

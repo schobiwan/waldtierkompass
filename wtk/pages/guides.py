@@ -2,11 +2,10 @@
 """Kaufberatung unter /ausruestung/<seite>/: Wildkamera, Fernglas, Spurenbuch, Geschenke.
 Seiten mit Kaufabsicht: Erklärung zuerst, Empfehlungen (Werbeplatz „ratgeber“) dort, wo sie zur Frage passen.
 Jede Seite: Fließtext, Empfehlungen, häufige Fragen (FAQPage-Strukturdaten) und Weiterverweise."""
-from ..config import DOMAIN, CONTENT_ISO, AUTHOR
-from ..helpers import esc, write, slug
+from ..helpers import esc, write
 from ..layout import page, ld_script
 from ..products import product, ADNOTE
-from .track_pages import rich, paras, faq_ld
+from ..article import rich, paras, section, faq_section, faq_ld, more_section, webpage_ld
 
 # Inhalt je Abschnitt: ("text", Überschrift, [Absätze oder Liste]), ("products", Überschrift, Einleitung, [Produkte]),
 # ("table", Überschrift, [Spaltenköpfe], [[Zeilen]]). In Texten wird [[pfad/|Text]] zum Link (Pfad relativ zur Wurzel).
@@ -204,39 +203,30 @@ PAGES = [
 ]
 
 
-def block_html(R, b, sid):
+def block_html(R, b):
     kind, h = b[0], b[1]
-    head = f'<h2 id="{sid}">{esc(h)}</h2>'
     if kind == "text":
-        return f'<section class="deep" aria-labelledby="{sid}">{head}{paras(R, b[2])}</section> '
+        return section(h, paras(R, b[2]))
     if kind == "products":
         intro = f"<p>{rich(b[2], R)}</p>" if b[2] else ""
-        return (f'<section class="deep" aria-labelledby="{sid}">{head}{intro}'
-                f'<ul class="products">{"".join(product(R, k, place="ratgeber") for k in b[3])}</ul></section> ')
+        return section(h, f'{intro}<ul class="products wide">{"".join(product(R, k, place="ratgeber") for k in b[3])}</ul>')
     if kind == "table":
         cols, rows = b[2], b[3]
+        thead = "".join(f'<th scope="col">{esc(c)}</th>' for c in cols)
         trs = "".join(f'<tr><th scope="row">{esc(r[0])}</th>' + "".join(f'<td data-label="{esc(c)}">{esc(v)}</td>' for c, v in zip(cols[1:], r[1:])) + "</tr>"
                       for r in rows)
-        thead = "".join(f'<th scope="col">{esc(c)}</th>' for c in cols)
-        return (f'<section class="deep" aria-labelledby="{sid}">{head}<div class="cmp-wrap"><table class="cmp cmp-pair">'
-                f'<thead><tr>{thead}</tr></thead><tbody>{trs}</tbody></table></div></section> ')
+        return section(h, f'<div class="cmp-wrap"><table class="cmp cmp-pair"><thead><tr>{thead}</tr></thead><tbody>{trs}</tbody></table></div>')
     raise ValueError(kind)
 
 
 def build_page(p):
     R = "../../"
-    sections = "".join(block_html(R, b, "h-" + slug(b[1])) for b in p["blocks"])
-    sections += ('<section class="faq" aria-labelledby="h-faq"><h2 id="h-faq">Häufige Fragen</h2>'
-                 + "".join(f'<div class="qa"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in p["faq"]) + "</section> ")
-    sections += ('<section class="more" aria-labelledby="h-more"><h2 id="h-more">Weiterlesen</h2><ul class="pills">'
-                 + "".join(f'<li><a href="{R}{href}index.html">{esc(lab)}</a></li>' for lab, href in p["more"]) + "</ul></section>")
+    sections = "".join(block_html(R, b) for b in p["blocks"]) + faq_section(p["faq"]) + more_section(R, p["more"])
     body = (f'<article class="wrap pairpage trackpage"> <h1>{esc(p["h1"])}</h1> <p class="intro">{rich(p["intro"], R)}</p> '
             f'{sections} {ADNOTE} </article>')
-    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": p["h1"], "description": p["desc"], "inLanguage": "de-DE",
-          "url": f'{DOMAIN}/ausruestung/{p["slug"]}/', "dateModified": CONTENT_ISO, "author": AUTHOR}
-    body += ld_script(faq_ld(p), safe=True)
+    body += ld_script(faq_ld(p["faq"]), safe=True)
     path = f'ausruestung/{p["slug"]}/index.html'
-    write(path, page(path, p["title"], p["desc"], body, active="ausruestung", ld=ld,
+    write(path, page(path, p["title"], p["desc"], body, active="ausruestung", ld=webpage_ld(p, f'ausruestung/{p["slug"]}/'),
                      crumbs=[("Ausrüstung", "ausruestung/index.html"), (p["crumb"], "")]))
 
 

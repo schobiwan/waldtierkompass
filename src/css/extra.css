@@ -18,8 +18,8 @@ picture{display:contents}
 .merksatz b{color:var(--rust)}
 
 .pairpage .ph.big{margin-top:6px}
-.pairpage .deep p,.pairpage .qa p{max-width:42em;margin:0}
-.pairpage .faq .qa{padding:14px 0;border-top:1px solid var(--line);max-width:46em}
+.pairpage .deep p,.pairpage .qa p{max-width:var(--measure);margin:0}.pairpage .deep p+p{margin-top:12px}.pairpage .deep>.cmp-wrap{max-width:var(--measure)}.pairpage .deep>.cmp-wrap tbody th{white-space:normal}
+.pairpage .faq .qa{padding:14px 0;border-top:1px solid var(--line);max-width:var(--measure)}
 .pairpage .faq .qa:last-child{border-bottom:1px solid var(--line)}
 .pairpage .qa h3{font-family:var(--body);font-size:1.05rem;font-weight:700;color:var(--heading);margin:0 0 6px}
 .pairpage .stand{margin:14px 0 0;color:var(--muted);font-size:.9rem}
@@ -439,8 +439,12 @@ source{display:none}
 
 /* Vertiefte Spurenseiten (Linkstile: src/css/links.css) */
 .trackpage .deep>.trkgrid{margin-top:4px}
-.trackpage .deep .tiplist{max-width:42em}
+.pairpage .tiplist{max-width:var(--measure)}
 .trackpage .more .pills{list-style:none;margin:0;padding:0}
 .trklink{margin:6px 0 0}
 .trklink .moreln{display:inline-block;padding-block:8px}
 .trackpage .steps3{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+
+/* Kaufberatung (/ausruestung/<seite>/): Empfehlungen so breit wie die Textspalte (--measure), mit Abstand zur Einleitung */
+.products.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:var(--measure);margin-top:24px}
+.products.wide .pmeta{max-width:none}

@@ -9,6 +9,7 @@ from ..components import pair_card
 from ..layout import page
 from ..media import img, credit, new_tab
 from ..products import gearband, gear_for_pair
+from ..article import faq_ld
 
 
 def build_index():
@@ -44,9 +45,7 @@ def deep_sections(d):
     out += ('<section class="more" aria-labelledby="h-src"> <h2 id="h-src">Quellen</h2> <ul class="morelinks"> '
             + "".join(f'<li>{new_tab(esc(u), esc(n))}</li> ' for n, u in d["sources"])
             + f'</ul> <p class="stand">Stand: <time datetime="{d["updated"]}">{MONTHS[int(mo)-1]} {y}</time></p> </section> ')
-    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-          {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}
-    return out, ld
+    return out, faq_ld(d["faq"])
 
 
 def build(p):

@@ -14,9 +14,10 @@ Statische Website zum Bestimmen von Waldtieren in Deutschland. Schwesterseite zu
 | `wtk/config.py` | Einstellungen: Domain, Stand der Inhalte (`CONTENT_UPDATED`), IndexNow-Schlüssel, Partner-ID |
 | `wtk/layout.py` | Seitengerüst: Kopf, Navigation, Schnellsuche, Brotkrumen, Fußzeile |
 | `wtk/components.py` | Bausteine: Artkarte, Jahresband, Vergleichskarte, Filterknöpfe, Suchwörter |
-| `wtk/products.py` | Ausrüstungsempfehlungen mit Werbelinks und Beispielfotos |
+| `wtk/products.py` | Ausrüstungsempfehlungen als Textempfehlungen mit Werbelinks (eine Tracking-ID je Werbeplatz) |
+| `wtk/article.py` | Bausteine für Textseiten: Verweise im Text, Abschnitte, häufige Fragen, Weiterlesen, Strukturdaten |
 | `wtk/media.py`, `wtk/icons.py`, `wtk/helpers.py` | Fotos und Lizenzen, Symbole, Grammatik und Monatsangaben |
-| `wtk/pages/` | Je Seitentyp ein Modul (Startseite, Arten, Doppelgänger, Waldjahr, Spuren, Ausrüstung, Rechtliches) |
+| `wtk/pages/` | Je Seitentyp ein Modul (Startseite, Arten, Doppelgänger, Waldjahr, Spuren, Ausrüstung, Kaufberatung, Rechtliches) |
 | `wtk/finalize.py` | CSS und JavaScript bündeln, kurze Links, Sitemap, robots.txt |
 | `art.py` | Zeichnet die Trittsiegel als SVG |
 | `src/css/` | Stylesheet (`base.css` = Grundgerüst, `extra.css` = Ergänzungen, `links.css` = Linkkonzept mit fünf Linkarten) |

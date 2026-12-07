@@ -5,7 +5,7 @@ Aufruf:  python3 build.py            → dist/ (Live-Seite, kurze Adressen wie /
          python3 build.py --preview  → preview/ (Links auf index.html, für die Vorschau im Chat)
 
 Die Bausteine liegen in wtk/: config (Einstellungen), helpers, layout (Seitengerüst), components,
-products (Werbelinks), media (Fotos und Lizenzen), pages/ (je Seitentyp ein Modul), finalize (CSS, JS, Sitemap).
+products (Werbelinks), article (Bausteine für Textseiten), media (Fotos und Lizenzen), pages/ (je Seitentyp ein Modul), finalize (CSS, JS, Sitemap).
 """
 import os
 import shutil
