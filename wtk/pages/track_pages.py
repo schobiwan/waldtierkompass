@@ -368,6 +368,10 @@ PAGE_OF_SPECIES = {"baummarder": "marderspuren", "steinmarder": "marderspuren", 
                    "dachs": "losung-bestimmen", "rotfuchs": "losung-bestimmen"}
 
 
+# Spurenseiten nachtaktiver Tiere: zusätzlich Link zur Wildkamera-Beratung
+WILDKAMERA_PAGES = {"marderspuren", "wildschweinspuren", "waschbaerspuren", "losung-bestimmen"}
+
+
 def paras(R, items):
     out = ""
     for it in items:
@@ -408,8 +412,11 @@ def build_page(p, track_item):
     sections += text_block(p.get("text2", []))
     sections += ('<section class="faq" aria-labelledby="h-faq"><h2 id="h-faq">Häufige Fragen</h2>'
                  + "".join(f'<div class="qa"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in p["faq"]) + "</section> ")
+    more = p["more"] + [("Welches Spurenbuch?", "ausruestung/tierspuren-buch/")]
+    if p["slug"] in WILDKAMERA_PAGES:
+        more.append(("Wildkamera", "ausruestung/wildkamera/"))
     sections += ('<section class="more" aria-labelledby="h-more"><h2 id="h-more">Weiterlesen</h2><ul class="pills">'
-                 + "".join(f'<li><a href="{R}{href}index.html">{esc(lab)}</a></li>' for lab, href in p["more"]) + "</ul></section>")
+                 + "".join(f'<li><a href="{R}{href}index.html">{esc(lab)}</a></li>' for lab, href in more) + "</ul></section>")
     body = (f'<article class="wrap pairpage trackpage"> <h1>{esc(p["h1"])}</h1> <p class="intro">{rich(p["intro"], R)}</p> {sections} </article>'
             f'{gearband(R, *p["gear"], "spuren")}')
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": p["h1"], "description": p["desc"], "inLanguage": "de-DE",

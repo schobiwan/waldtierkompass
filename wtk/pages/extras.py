@@ -50,6 +50,10 @@ def llms_txt():
              f"- [Losung bestimmen]({DOMAIN}/spuren/losung-bestimmen/): Kot von Reh, Fuchs, Dachs, Marder und Hase erkennen",
              f"- [Waldjahr]({DOMAIN}/waldjahr/): welche Tiere in welchem Monat aktiv sind",
              f"- [Ausrüstung]({DOMAIN}/ausruestung/): Fernglas, Wildkamera, Bestimmungsbücher",
+             f"- [Wildkamera]({DOMAIN}/ausruestung/wildkamera/): Kaufberatung, Standort und was rechtlich gilt",
+             f"- [Fernglas]({DOMAIN}/ausruestung/fernglas/): 8x42 oder 10x42 für die Dämmerung",
+             f"- [Tierspuren-Buch]({DOMAIN}/ausruestung/tierspuren-buch/): Spurenführer im Vergleich",
+             f"- [Geschenkideen]({DOMAIN}/ausruestung/geschenke/): Geschenke für Naturfreunde und Kinder",
              f"- [Über den Waldtierkompass]({DOMAIN}/ueber/): wer die Seite macht, Quellen und Finanzierung", ""]
     for g in GROUPS:
         xs = in_group(g)

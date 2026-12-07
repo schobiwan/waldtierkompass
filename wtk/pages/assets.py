@@ -54,6 +54,14 @@ def search_rows():
            p["short"], kind="Vergleich", icon="", key=photo_key(p["a"]))
     pg("Ausrüstung für Waldbeobachter", "ausruestung/", "Ausrüstung Ausruestung Zubehör Fernglas Wildkamera Wärmebildkamera Stirnlampe Rotlicht Lupe Gips",
        "Igelhaus Fledermauskasten Futterkasten Fledermaus-Detektor Bestimmungsbuch Buch", icon="pack")
+    pg("Wildkamera für die Tierbeobachtung", "ausruestung/wildkamera/", "Wildkamera Fotofalle Kamera Infrarot No-Glow Nachtkamera",
+       "Igel Dachs Fuchs Garten Standort Batterien", kind="Ratgeber", icon="pack")
+    pg("Fernglas für die Tierbeobachtung", "ausruestung/fernglas/", "Fernglas 8x42 10x42 Dämmerung Monokular Brillenträger",
+       "Reh Hirsch Ansitz Wärmebild Nachtsicht", kind="Ratgeber", icon="pack")
+    pg("Welches Tierspuren-Buch passt?", "ausruestung/tierspuren-buch/", "Spurenbuch Tierspuren Buch Bestimmungsbuch Spurenführer",
+       "Trittsiegel Losung Kinder Kosmos", kind="Ratgeber", icon="pack")
+    pg("Geschenke für Naturfreunde", "ausruestung/geschenke/", "Geschenk Geschenke Geschenkideen Weihnachten Geburtstag",
+       "Kinder Lupe Igelhaus Fledermauskasten Fernglas Buch", kind="Ratgeber", icon="pack")
     pg("Alle Waldtiere", "arten/", "Alle Waldtiere Arten Tiere Liste Übersicht Steckbriefe", "Huftiere Raubtiere Kleinsäuger Amphibien Reptilien Insekten")
     return rows
 

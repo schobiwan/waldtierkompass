@@ -116,6 +116,19 @@ def track_more(s, R):
     return f'<p class="trklink"><a class="moreln" href="{R}spuren/{ps}/index.html">{esc(BY_SLUG[ps]["h1"])}</a></p>'
 
 
+GUIDE_GRP = {"Huftiere": [("Fernglas für die Dämmerung", "fernglas"), ("Welches Spurenbuch?", "tierspuren-buch")],
+             "Raubtiere": [("Wildkamera", "wildkamera"), ("Welches Spurenbuch?", "tierspuren-buch")],
+             "Kleinsäuger": [("Wildkamera", "wildkamera")],
+             "Amphibien": [("Geschenkideen", "geschenke")],
+             "Reptilien": [("Fernglas für die Dämmerung", "fernglas")],
+             "Insekten": [("Geschenkideen", "geschenke")]}
+
+
+def guide_links(s, R):
+    """Interne Links zur passenden Kaufberatung (Ratgeber unter /ausruestung/)."""
+    return "".join(f'<li><a href="{R}ausruestung/{k}/index.html">{esc(t)}</a></li>' for t, k in GUIDE_GRP.get(s["grp"], []))
+
+
 def build(s):
     R = "../../"
     k = s["k"]
@@ -139,7 +152,7 @@ def build(s):
             f'<section class="helpbox" aria-label="Hilfe und Beobachtung"> '
             f'<details class="fold" open><summary><h2>So hilfst du {esc(mit_art(s, "dat"))}</h2></summary><p>{esc(s["help"])}</p></details> '
             f'<details class="fold" open><summary><h2>Wo und wie du {pronoun(s["g"])} beobachtest</h2></summary><p>{esc(s["tip"])}</p></details> </section> '
-            f'{alike_box(s, R)} <section class="more" aria-labelledby="h-more"> <h2 id="h-more">Mehr erfahren</h2> <ul class="morelinks"> <li>{new_tab(wiki, "Wikipedia")}</li> </ul> </section> </div>')
+            f'{alike_box(s, R)} <section class="more" aria-labelledby="h-more"> <h2 id="h-more">Mehr erfahren</h2> <ul class="morelinks"> {guide_links(s, R)}<li>{new_tab(wiki, "Wikipedia")}</li> </ul> </section> </div>')
     side = (f'<aside class="sp-side" aria-label="Empfehlungen"> <section class="gearbox" aria-labelledby="h-gear"><h2 id="h-gear">Passend dazu</h2>'
             f'<ul class="products compact"> {gear} </ul>{ADNOTE}<p class="gearall"><a href="{R}ausruestung/index.html">Alle Ausrüstungstipps ansehen</a></p></section> </aside>')
     body = f'<article class="sp wrap"> {top}\n<div class="sp-cols"> {main}\n{side} </div> </article>'

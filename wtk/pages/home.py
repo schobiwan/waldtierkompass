@@ -16,6 +16,7 @@ EXPLORE = [
     ("unterscheiden/index.html", "Doppelgänger unterscheiden", f"Reh oder Rothirsch, Baum- oder Steinmarder: {len(PAIRS)} Vergleiche mit den entscheidenden Merkmalen."),
     ("waldjahr/index.html", "Das Waldjahr", "Brunft, Krötenwanderung, Winterschlaf: was im Wald wann passiert, Monat für Monat."),
     ("ausruestung/index.html", "Ausrüstung", "Fernglas, Wildkamera, Rotlicht-Lampe und Spurenbuch für Beobachtungen in der Dämmerung."),
+    ("ausruestung/geschenke/index.html", "Geschenkideen", "Bücher, Lupen und Fernglas für Naturfreunde, dazu Igelhaus und Nistkästen für den Garten."),
 ]
 EXPLORE_SISTERS = [
     ("Vogelkompass", "Vögel im Wald?", "Specht, Eichelhäher und Co. findest du auf der Schwesterseite Vogelkompass."),

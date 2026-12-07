@@ -12,7 +12,7 @@ import shutil
 
 from wtk.config import OUT
 from wtk import finalize
-from wtk.pages import assets, home, species, pairs, year, tracks, gear, legal, extras
+from wtk.pages import assets, home, species, pairs, year, tracks, gear, guides, legal, extras
 
 
 def main():
@@ -25,6 +25,7 @@ def main():
     year.build_all()
     tracks.build()
     gear.build()
+    guides.build_all()
     legal.build()
     extras.build()
     finalize.run()
