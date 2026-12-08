@@ -74,7 +74,7 @@ figcaption small a,.sp-photo figcaption a{position:relative;z-index:3;color:inhe
 .trackbox b{display:block;font-family:var(--display);font-size:1.05rem;color:var(--heading)}
 
 /* Startseite: Kopfbereich mit Tier des Monats */
-.hero5{color:var(--forest-ink)}
+.hero5{color:var(--forest-ink);background:radial-gradient(60% 90% at 85% 20%,#f4f7ef 0,transparent 70%),var(--chrome)}
 .hero5-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4.5vw,64px);align-items:center;padding-block:clamp(28px,4vw,48px) clamp(28px,3.5vw,40px)}
 .hero5 h1{font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:.95;letter-spacing:-.025em;color:var(--forest-ink)}
 .hero5 .lede{margin:14px 0 0;max-width:30em;font-size:1.04rem;line-height:1.55;color:color-mix(in srgb,var(--forest-ink) 80%,var(--forest))}
@@ -140,7 +140,7 @@ section.block.page>.wrap.prose>h1{font-size:clamp(1.7rem,3vw,2.2rem);margin-bott
 section.block.page>.wrap.prose>h2{font:700 1.08rem/1.3 var(--body);color:var(--heading);margin:26px 0 6px}
 /* Kopfbereich hellgrün wie junges Laub (im Dunkelmodus bleibt er dunkel) */
 
-.hero5,.nowband{--forest:var(--chrome);--forest-ink:var(--chrome-ink)}
+.hero5,.nowband{--forest:var(--chrome);--forest-ink:var(--chrome-ink);--chrome:#e7ede0;--chrome-ink:#14301f;--chrome-line:#c9d4bf;--hero-accent:#b8430e;--hero-accent-ink:#fff;--logo-on-dark:#b8430e}
 
 
 /* UX-Feinschliff nach Test */
@@ -198,7 +198,6 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
 /* 1.4.10: lange Artnamen auf schmalen Karten trennen statt abschneiden */
 .bird h3,.nc-ov b,.pair h3{hyphens:auto;overflow-wrap:anywhere}
 /* 1.4.12: Beschriftung der unteren Navigation umbrechen statt kürzen */
-@media(max-width:960px){.tab span{white-space:normal;overflow:visible;text-overflow:clip;text-align:center;line-height:1.1;hyphens:manual;overflow-wrap:anywhere}}
 /* 2.5.8: Brotkrumen und Textlinks mit mindestens 24 px Tippfläche */
 
 .gearall a{display:inline-flex;align-items:center;min-height:24px}
@@ -260,7 +259,6 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
 @keyframes sheet{from{transform:translateY(16px);opacity:0}}
 @media(max-width:960px){
   .tab .chev{display:none}
-  .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
   .tabs>li{min-width:0}
   .tabs>li>.tab{flex:1;width:100%}
   .tab[aria-current=true]{color:var(--heading);background:color-mix(in srgb,var(--moss) 18%,var(--surface))}
@@ -281,7 +279,6 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
 .navmenu{display:none}
 @media(max-width:960px){
   .appnav{position:relative;z-index:auto}
-  .appnav .wrap{position:relative;z-index:25;gap:4px;background:#fff}
   .brand{margin-right:auto;font-size:1.2rem}
   .appnav .logo{width:30px;height:30px}
   .navmenu{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--heading);cursor:pointer;flex:none}
@@ -310,7 +307,6 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
 .byline{margin:4px 0 14px;font-size:.88rem;color:var(--muted)}
 footer .fby{margin:14px 0 4px;font-weight:600}
 /* Hover für alle Knöpfe: Hauptknopf etwas kräftiger, umrandete Knöpfe mit Rand und leichter Fläche */
-.btn{transition:background-color .15s,border-color .15s,color .15s}
 .btn:hover{background:color-mix(in srgb,var(--forest) 82%,#000);border-color:color-mix(in srgb,var(--forest) 82%,#000)}
 .btn.ghost:hover{background:color-mix(in srgb,var(--fg) 6%,transparent);border-color:var(--fg)}
 .btn.light:hover{background:color-mix(in srgb,var(--forest-ink) 88%,var(--forest));border-color:color-mix(in srgb,var(--forest-ink) 88%,var(--forest))}
@@ -320,15 +316,11 @@ section.block+section.block>.wrap:before{content:"";display:block;height:1px;bac
 section.block>.wrap>:last-child,section.block>.wrap>:last-child>:last-child{margin-bottom:0}
 /* Listen mit Kurzbeschreibung: Karten einer Zeile gleich hoch */
 /* Theme „Tannengrün“: tiefgrüner Kopf, helles Papier, Orange als Signal */
-:root{--bg:#f4f2eb;--surface:#fff;--fg:#1b1f1a;--muted:#545a50;--line:#dcd8cb;--heading:#14301f;--rust:#c2410c;--rust-fg:#fff;--moss:#2f6b3f;--forest:#14301f;--forest-ink:#f4f2eb;--control:#6f7568;--chrome:#14301f;--chrome-ink:#f3efe2;--chrome-line:#2c4a39;--nav-line:#E3E8E3;--nav-active:#EAF2EC;--hero-accent:#f2a93b;--hero-accent-ink:#1b1f1a;--logo-on-dark:#f2a93b;--shadow:0 1px 2px rgba(20,48,31,.12),0 12px 30px rgba(20,48,31,.12)}
 h1,h2{letter-spacing:-.01em}
-.bird{border-radius:12px}
-.bird h3{color:var(--heading)}
 .tag.status{background:var(--moss);border-color:var(--moss);color:#fff}
 
 /* ---------- Jahresband auf Artseiten (wie bei Vogel-, Meeres- und Gartentierkompass) ----------
    Schlanke Balken: Hauptzeit Waldgrün, aktiv hell, sonst Spur; Monatsnamen darunter, aktueller Monat orange mit Punkt */
-.months{gap:3px;margin-top:10px}
 .months>span{height:auto;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.72rem;line-height:1;color:var(--muted);font-weight:400;background:none;box-shadow:none;outline:0;border-radius:0}
 .months>span::before{content:"";align-self:stretch;height:10px;border-radius:2px;background:color-mix(in srgb,var(--line) 70%,transparent)}
 .months>span:first-child::before{border-radius:999px 2px 2px 999px}
@@ -385,30 +377,21 @@ table.cal .n a{min-height:34px}
 
 /* ---------- Luftiger (26.11.2026): Seite immer hell, mehr Weißraum ----------
    Automatischer Dunkelmodus entfernt; Kopf bleibt tiefgrün. Größere Abstände, ruhigerer Zeilenfall, weniger Karten je Zeile. */
-:root{--sep:48px}
 section.block.page{padding-top:28px}
-.intro{margin:14px 0 32px}
-.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px}
-.bird .txt{padding:20px 22px 24px;gap:6px}
-.bird .short{margin-top:10px;line-height:1.6}
-.pairs{gap:32px}
+.bird .txt{display:flex;flex-direction:column;flex:1;padding:20px 22px 24px;gap:6px}
 .pair .pb{padding:20px 24px 24px}
-.explore{gap:24px}
-.explore a{padding:22px 24px}
+.explore{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:24px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.bird .txt{padding:12px 13px 14px}section.block{padding-block:48px 8px}:root{--sep:36px}}
 /* <source> in <picture> (display:contents) darf keine Rasterzelle belegen – sonst rutscht z. B. „Nicht verwechseln“ auseinander */
 source{display:none}
 
 /* ---------- Heller Kopf (26.11.2026): nur die Navigationsleiste bleibt tiefgrün ----------
    Startbereich und Monatsband in hellem Salbei mit dunkelgrüner Schrift; Orange dunkler, damit Kontraste AA halten. */
-.hero5,.nowband{--chrome:#e7ede0;--chrome-ink:#14301f;--chrome-line:#c9d4bf;--hero-accent:#b8430e;--hero-accent-ink:#fff;--logo-on-dark:#b8430e}
-.hero5{background:radial-gradient(60% 90% at 85% 20%,#f4f7ef 0,transparent 70%),var(--chrome)}
 
 /* „Nicht verwechseln“-Kasten: Bild und Name sind klickbar */
 .alike .alike-img{display:block;border-radius:6px;overflow:hidden}
 
 /* Ganzer Block „Nicht verwechseln“ führt zum Vergleich: der Vergleichslink füllt den Block, Name und Textlinks liegen darüber */
-.alike{position:relative}
 .alike .alike-main::before{content:"";position:absolute;inset:0}
 .alike a:not(.alike-main):not(.alike-img){position:relative;z-index:1}
 
