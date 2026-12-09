@@ -3,8 +3,9 @@
 häufige Fragen mit FAQPage-Strukturdaten, Weiterlesen-Kapseln und WebPage-Strukturdaten."""
 import re
 
-from .config import DOMAIN, CONTENT_ISO, AUTHOR
+from .config import DOMAIN, CONTENT_ISO, AUTHOR, MONTHS
 from .helpers import esc, slug
+from .media import new_tab
 
 LINK = re.compile(r"\[\[(.+?)\|(.+?)\]\]")
 
@@ -51,3 +52,11 @@ def webpage_ld(p, path):
     """WebPage-Strukturdaten; path = Adresse ohne Domain, z. B. spuren/marderspuren/."""
     return {"@context": "https://schema.org", "@type": "WebPage", "name": p["h1"], "description": p["desc"], "inLanguage": "de-DE",
             "url": f"{DOMAIN}/{path}", "dateModified": CONTENT_ISO, "author": AUTHOR}
+
+
+def sources_section(sources, updated):
+    """Quellenliste mit Stand; sources = [(Name, Adresse)], updated = ISO-Datum."""
+    y, mo, _ = updated.split("-")
+    return ('<section class="more" aria-labelledby="h-src"><h2 id="h-src">Quellen</h2><ul class="morelinks">'
+            + "".join(f'<li>{new_tab(esc(u), esc(n))}</li>' for n, u in sources)
+            + f'</ul><p class="stand">Stand: <time datetime="{updated}">{MONTHS[int(mo)-1]} {y}</time></p></section> ')

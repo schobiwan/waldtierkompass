@@ -10,6 +10,7 @@ from ..layout import page
 from ..media import img, credit, lic_url, new_tab
 from ..products import product, gear_for, gearband, ADNOTE
 from .track_pages import PAGE_OF_SPECIES, BY_SLUG
+from .tracks import GROUPS as TRACK_GROUPS
 
 
 def build_index():
@@ -108,12 +109,33 @@ def alike_box(s, R):
             f'<p>{esc(p["short"])}</p> <p><a class="alike-main" href="{R}unterscheiden/{p["k"]}/index.html">{esc(pair_title(p))}? Alle Unterschiede</a></p> </div> </section>')
 
 
+# Weitere Seiten zu einer Art (Winter, Verhalten), die zusätzlich zur Spurenseite verlinkt werden: Art → [(Pfad, Linktext)]
+EXTRA_LINKS = {"rotfuchs": [("waldjahr/fuchsranz/", "Fuchsranz: Warum Füchse im Winter bellen"), ("spuren/tierspuren-im-schnee/", "Tierspuren im Schnee erkennen"),
+                            ("unterscheiden/rotfuchs-oder-steinmarder/", "Fuchs oder Marder? Die Unterschiede")],
+               "wildschwein": [("waldjahr/wildschweine-im-winter/", "Wildschweine im Winter")],
+               "steinmarder": [("unterscheiden/rotfuchs-oder-steinmarder/", "Fuchs oder Marder? Die Unterschiede")],
+               "reh": [("spuren/tierspuren-im-schnee/", "Tierspuren im Schnee erkennen")],
+               "siebenschlaefer": [("unterscheiden/siebenschlaefer-oder-haselmaus/", "Siebenschläfer oder Haselmaus? Die Unterschiede")],
+               "haselmaus": [("unterscheiden/siebenschlaefer-oder-haselmaus/", "Siebenschläfer oder Haselmaus? Die Unterschiede")],
+               "blindschleiche": [("unterscheiden/blindschleiche-oder-ringelnatter/", "Blindschleiche oder Ringelnatter? Echse oder Schlange")],
+               "ringelnatter": [("unterscheiden/blindschleiche-oder-ringelnatter/", "Blindschleiche oder Ringelnatter? Echse oder Schlange")]}
+TRACK_GROUP = {k: (slug(t), t) for t, _, ks in TRACK_GROUPS for k in ks}
+
+
 def track_more(s, R):
-    """Weiter-Link von der Artseite zur vertieften Spurenseite (nur bei Arten, für die es eine gibt)."""
+    """Weiter-Links von der Artseite: vertiefte Spurenseite, sonst die Gruppe auf /spuren/ (Arten mit Trittsiegel), dazu Winter- und Vergleichsseiten."""
     ps = PAGE_OF_SPECIES.get(s["k"])
-    if not ps:
-        return ""
-    return f'<p class="trklink"><a class="moreln" href="{R}spuren/{ps}/index.html">{esc(BY_SLUG[ps]["h1"])}</a></p>'
+    links = []
+    if ps:
+        links.append((f"spuren/{ps}/", BY_SLUG[ps]["h1"]))
+    elif s["k"] in TRACK_GROUP and trackbox(s):
+        links.append((f"spuren/#g-{TRACK_GROUP[s['k']][0]}", f"Weitere Spuren: {TRACK_GROUP[s['k']][1]}"))
+    links += EXTRA_LINKS.get(s["k"], [])
+    out = ""
+    for href, label in links:
+        path, _, frag = href.partition("#")
+        out += f'<p class="trklink"><a class="moreln" href="{R}{path}index.html{"#" + frag if frag else ""}">{esc(label)}</a></p>'
+    return out
 
 
 GUIDE_GRP = {"Huftiere": [("Fernglas für die Dämmerung", "fernglas"), ("Welches Spurenbuch?", "tierspuren-buch")],

@@ -4,7 +4,7 @@ import os
 import unittest
 
 import art
-from data import SPECIES, PAIRS, PAIR_DEEP, EXT, GROUPS, HABS, ACTS, SIZES, MONTH_EVENTS
+from data import SPECIES, PAIRS, PAIR_DEEP, PAIR_TITLES, PAIR_DESC, EXT, GROUPS, HABS, ACTS, SIZES, MONTH_EVENTS
 from wtk.config import HERE, TAGS
 from wtk.helpers import BY, CREDITS, photo_key
 from wtk.products import PRODUCTS, GEAR_FOR, GEAR_GRP, gear_for_month
@@ -83,6 +83,18 @@ class PairData(unittest.TestCase):
                 self.assertRegex(d["updated"], r"^\d{4}-\d\d-\d\d$")
                 for _, url in d["sources"]:
                     self.assertTrue(url.startswith("https://"), url)
+
+    def test_pair_titles(self):
+        """Jede Vergleichsseite hat einen eigenen Titel mit „oder“ und Frage; mit Zusatz höchstens 70 Zeichen; Beschreibung 50–160 Zeichen."""
+        self.assertEqual(set(PAIR_TITLES), {p["k"] for p in PAIRS})
+        for k, t in PAIR_TITLES.items():
+            with self.subTest(k):
+                self.assertIn(" oder ", t)
+                self.assertIn("?", t)
+                self.assertLessEqual(len(t) + len(" · Waldtierkompass"), 70)
+        for k, d in PAIR_DESC.items():
+            self.assertIn(k, PAIR_TITLES)
+            self.assertTrue(50 <= len(d) <= 160, k)
 
     def test_month_events(self):
         self.assertEqual(sorted(MONTH_EVENTS), list(range(1, 13)))

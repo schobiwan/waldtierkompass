@@ -2,7 +2,8 @@
 """Spuren lesen (/spuren/): Trittsiegel nach Gruppen, maßstäblich gezeichnet, dazu Fraßspuren."""
 import art
 from ..helpers import BY, esc, write, slug, fact, ucfirst
-from ..layout import page
+from ..layout import page, ld_script
+from ..article import faq_section, faq_ld
 from ..products import gearband
 from . import track_pages
 
@@ -59,7 +60,8 @@ def nut_table(R):
 
 def detail_section(R):
     """Karten zu den vertieften Spurenseiten."""
-    items = [("faehrten-lesen", "Fährten lesen", "Anleitung für Einsteiger: Spuren finden, Gangarten lesen, Alter schätzen."),
+    items = [("tierspuren-im-schnee", "Tierspuren im Schnee", "Fuchs, Reh, Hase, Marder und Wildschwein an Trittsiegel und Gangart erkennen."),
+             ("faehrten-lesen", "Fährten lesen", "Anleitung für Einsteiger: Spuren finden, Gangarten lesen, Alter schätzen."),
              ("marderspuren", "Marderspuren", "Trittsiegel von Baum- und Steinmarder und wie du sie von Katze und Fuchs trennst."),
              ("wildschweinspuren", "Wildschweinspuren", "Trittsiegel mit Afterklauen, Wühlstellen, Suhlen und Malbäume."),
              ("wolfsspuren", "Wolfsspuren", "Großes ovales Trittsiegel, geschnürte Fährte und der Unterschied zum Hund."),
@@ -69,6 +71,32 @@ def detail_section(R):
     lis = "".join(f'<li><a href="{R}spuren/{k}/index.html"><b>{t}</b><span>{d}</span></a></li>' for k, t, d in items)
     return (f'<section class="block" aria-labelledby="h-detail"><div class="wrap"><h2 id="h-detail">Spuren im Detail</h2>'
             f'<ul class="explore">{lis}</ul></div></section>')
+
+
+QUESTIONS = [("Zwei Schalen, spitz zulaufend?", "Reh, Hirsch oder Wildschwein: an Größe und Afterklauen erkennbar.", "reh-und-hirschspuren"),
+             ("Eine Perlenkette aus vier Zehen?", "Der Fuchs schnürt, die Hinterpfote tritt in den Abdruck der Vorderpfote.", "tierspuren-im-schnee"),
+             ("Fünf Zehen, Abdrücke in Paaren?", "Marder springen. Die Seite zeigt, wie du Baum- und Steinmarder trennst.", "marderspuren"),
+             ("Abdruck wie eine kleine Hand?", "Fünf lange Finger im Schlamm am Bach: der Waschbär.", "waschbaerspuren"),
+             ("Großer, ovaler Abdruck?", "Wolf oder großer Hund: Gangart und Zehenstellung helfen.", "wolfsspuren"),
+             ("Tiefe Abdrücke mit Wühlstellen?", "Das Wildschwein hinterlässt Afterklauen, Suhlen und Malbäume.", "wildschweinspuren")]
+
+FAQ = [("Wie erkenne ich, welches Tier eine Spur hinterlassen hat?",
+        "Zähle zuerst die Zehen: zwei Schalen bei Reh, Hirsch und Wildschwein, vier Zehen bei Hund, Fuchs und Katze, fünf bei Marder, Dachs und Waschbär. "
+        "Dann prüfst du, ob Krallen zu sehen sind, misst die Größe und siehst dir die Gangart an."),
+       ("Wie unterscheide ich Hunde- und Fuchsspuren?",
+        "Der Fuchs schnürt: Seine Abdrücke liegen wie an einer Schnur in gerader Linie. Hunde laufen oft im Zickzack. Der Fuchsabdruck ist mit etwa fünf Zentimetern meist kleiner."),
+       ("Woran erkenne ich Katzenspuren?",
+        "Katzen ziehen die Krallen ein. Der Abdruck ist rundlich, zeigt vier Zehen und keine Krallen."),
+       ("Wann sind Tierspuren am besten zu sehen?",
+        "Früh am Morgen nach Neuschnee oder Regen, auf feuchtem Lehm am Wegrand und an Bachufern."),
+       ("Wie groß ist ein Trittsiegel von Reh, Fuchs und Wolf?",
+        "Etwa vier bis fünf Zentimeter beim Reh, rund fünf beim Fuchs und neun bis elf beim Wolf. Ein Lineal neben dem Abdruck hilft beim Vergleich.")]
+
+
+def question_section(R):
+    lis = "".join(f'<li><a href="{R}spuren/{k}/index.html"><b>{t}</b><span>{d}</span></a></li>' for t, d, k in QUESTIONS)
+    return (f'<section class="block" aria-labelledby="h-frage"><div class="wrap"><h2 id="h-frage">Welche Spur ist das?</h2>'
+            f'<p class="intro">Beschreibe, was du im Boden siehst, und die passende Seite führt dich zur Art.</p><ul class="explore">{lis}</ul></div></section>')
 
 
 def build():
@@ -83,11 +111,13 @@ def build():
     body = (f'<section class="block page"> <div class="wrap"> <h1>Tierspuren lesen und bestimmen</h1> {INTRO} '
             f'<nav class="jump" aria-label="Zu den Gruppen springen"><ul class="pills">{jump}<li><a href="#h-nut">Fraßspuren</a></li></ul></nav> '
             '<p class="intro small">Die Zeichnungen sind im Verhältnis zueinander skaliert: Ein großes Siegel ist auch in Wirklichkeit größer.</p> </div> </section> '
-            f'{detail_section(R)}\n{secs}\n{nut_table(R)}\n'
+            f'{question_section(R)}\n{detail_section(R)}\n{secs}\n{nut_table(R)}\n'
             f'<section class="block" aria-labelledby="h-tip"><div class="wrap"><h2 id="h-tip">Tipps für die Spurensuche</h2><ul class="explore tips">{tips}</ul><p><a class="moreln" href="{R}ausruestung/tierspuren-buch/index.html">Welches Spurenbuch passt zu dir?</a></p></div></section>')
     body += gearband(R, "Für die Spurensuche", ("buch-lebensgross", "buch-basic", "messschieber", "gips"), "spuren")
-    write("spuren/index.html", page("spuren/index.html", "Tierspuren bestimmen: Trittsiegel im Wald lesen",
-                                    "Tierspuren bestimmen: Trittsiegel und Fußspuren von Reh, Fuchs, Marder, Wildschwein und Co. mit Zeichnungen, dazu Fraßspuren an Haselnüssen.",
+    body += f'<div class="block"><div class="wrap">{faq_section(FAQ)}</div></div>'
+    body += ld_script(faq_ld(FAQ), safe=True)
+    write("spuren/index.html", page("spuren/index.html", "Welche Spur ist das? Tierspuren im Wald bestimmen",
+                                    "Welche Spur ist das? Trittsiegel von Reh, Fuchs, Marder, Wildschwein und Hase bestimmen: Zehen zählen, Größe messen, Gangart lesen. Mit Zeichnungen.",
                                     body, active="spuren", crumbs=[("Spuren", "")]))
     for p in track_pages.PAGES:
         track_pages.build_page(p, track_item)

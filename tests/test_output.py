@@ -13,7 +13,7 @@ from wtk.config import HERE, DOMAIN
 DIST = os.path.join(HERE, "dist")
 
 # Größenbudgets in Bytes (unkomprimiert). Wer sie reißen muss, prüft vorher PageSpeed.
-BUDGET = {"assets/site.css": 70_000, "assets/home.js": 20_000, "assets/app.js": 12_000, "search.json": 22_000, "index.html": 110_000}
+BUDGET = {"assets/site.css": 70_000, "assets/home.js": 20_000, "assets/app.js": 12_000, "search.json": 26_000, "index.html": 110_000}
 BUDGET_PAGE = 80_000      # jede andere HTML-Seite
 BUDGET_PHOTO = 200_000    # einzelnes Foto (720 px; aktuell höchstens ~165 KB, auf dem Handy lädt die 400-px-Fassung)
 

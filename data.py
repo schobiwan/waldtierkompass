@@ -651,13 +651,72 @@ PAIRS = [
          ("Gänge", "maulwurfsartige Gänge im Boden", "gräbt Baue, legt aber keine maulwurfsartigen Gänge an"),
          ("Lebensweise", "wenig sozial, frisst Wurzeln und Pflanzen", "sozial, lebt im Rudel, Allesfresser")],
    tip="Langer, nackter Schwanz und kräftiger Körper: Ratte. Kurzer Schwanz und rundlicher Kopf: Schermaus."),
+
+ dict(k="siebenschlaefer-oder-haselmaus", a="siebenschlaefer", b="haselmaus",
+   short="Der Siebenschläfer ist etwa doppelt so groß, einfarbig grau und hat einen buschigen Schwanz. Die Haselmaus ist daumengroß und goldbraun mit weißer Kehle.",
+   rows=[("Größe", "bis 20 cm Körperlänge, dazu etwa 13 cm Schwanz", "6,5–8,5 cm Körperlänge, so groß wie eine Hausmaus"),
+         ("Gewicht", "70–160 g", "etwa 15 g, vor dem Winterschlaf bis 40 g"),
+         ("Fell", "einfarbig blaugrau", "gelb- bis goldbraun, Brust und Kehle weiß"),
+         ("Schwanz", "buschig behaart", "fast körperlang, vollständig behaart"),
+         ("Fraßspuren", "angenagte Früchte und Bucheckern", "Haselnüsse mit kreisrundem Loch und Zahnspuren"),
+         ("Schutz", "geschützt wie alle Bilche", "geschützt, zusätzlich europaweit durch die FFH-Richtlinie")],
+   tip="Daumengroß und goldbraun: Haselmaus. Grau und etwa doppelt so groß: Siebenschläfer."),
+ dict(k="blindschleiche-oder-ringelnatter", a="blindschleiche", b="ringelnatter",
+   short="Die Blindschleiche ist eine beinlose Echse mit glatten Schuppen und beweglichen Augenlidern. Die Ringelnatter ist eine Schlange mit gelben Halbmonden am Hinterkopf.",
+   rows=[("Tiergruppe", "Echse ohne Beine, keine Schlange", "Schlange"),
+         ("Augen", "bewegliche Augenlider, kann blinzeln", "starrer Blick, Lider unbeweglich"),
+         ("Schuppen", "glatt und glänzend, bronze- bis graubraun", "gekielt, mit deutlicher Mittelrippe"),
+         ("Bauch", "viele kleine Schuppen in mehreren Reihen", "eine Längsreihe breiter Bauchschilde"),
+         ("Kopf", "klein, geht ohne Hals in den Körper über", "zwei scharf abgegrenzte gelbe Halbmonde am Hinterkopf, runde Pupille"),
+         ("Länge", "35–50 cm", "80–120 cm, einzelne Tiere noch länger")],
+   tip="Blinzelt das Tier, ist es eine Blindschleiche. Gelbe Halbmonde hinter dem Kopf: Ringelnatter."),
+ dict(k="rotfuchs-oder-steinmarder", a="rotfuchs", b="steinmarder",
+   short="Der Fuchs ist größer, rotbraun und hat eine lange, buschige Lunte. Der Steinmarder ist kleiner, kakaobraun und trägt einen weißen, gegabelten Kehlfleck.",
+   rows=[("Gewicht", "meist 5–10 kg", "1,1–2,3 kg"),
+         ("Fell", "rotbraun, Kehle und Bauch weiß, Ohrrückseiten und Läufe schwarz", "kakaofarben, weißer Kehlfleck bis auf die Vorderläufe gegabelt"),
+         ("Schwanz", "lang und buschig, meist mit weißer Spitze", "lang und struppig"),
+         ("Trittsiegel", "vier Zehen mit Krallen, etwa 5 cm lang", "fünf Zehen, oft nur vier deutlich, etwa 3,5–4 cm lang"),
+         ("Spur im Schnee", "schnürt: Hinterpfote tritt in den Abdruck der Vorderpfote", "springt, die Abdrücke liegen paarweise"),
+         ("Lebensraum", "vom Wald bis in die Großstadt", "Dörfer, Scheunen, Dachböden"),
+         ("Nachts zu hören", "heiseres Bellen und Schreien in der Ranzzeit", "poltert nachts auf dem Dachboden")],
+   tip="Rotes Tier mit langer Lunte: Fuchs. Dunkles Tier mit weißem Latz, das über Dach und Auto klettert: Steinmarder."),
 ]
 
-# Vertiefte Vergleichsseiten: eigener Titel, Beschreibung, Fließtext, häufige Fragen und Quellen.
+# Titel der Vergleichsseiten (höchstens 52 Zeichen, mit Zusatz „ · Waldtierkompass“ höchstens 70): Wort „oder“ zuerst, dann die Antwort
+# Auswertung Search Console (Dez. 2026): Seiten mit konkreter Frage und Antwort im Titel werden angeklickt, reine Namen nicht
+PAIR_TITLES = {
+ "reh-oder-rothirsch": "Reh oder Rothirsch? Größe und Spiegel verraten es",
+ "rothirsch-oder-damhirsch": "Rothirsch oder Damhirsch? Punkte und Schaufeln",
+ "baummarder-oder-steinmarder": "Baummarder oder Steinmarder? Der Kehlfleck zeigt es",
+ "waschbaer-oder-marderhund": "Waschbär oder Marderhund? Der Ringelschwanz",
+ "feldhase-oder-wildkaninchen": "Feldhase oder Wildkaninchen? Ohren und Größe",
+ "wildkatze-oder-hauskatze": "Wildkatze oder Hauskatze? Schwanz und Zeichnung",
+ "wolf-oder-hund": "Wolf oder Haushund? Schwanz und Spur verraten es",
+ "rotfuchs-oder-hund": "Rotfuchs oder Haushund? Lunte und Schnurspur",
+ "luchs-oder-wildkatze": "Luchs oder Wildkatze? Pinselohren, Stummelschwanz",
+ "hermelin-oder-mauswiesel": "Hermelin oder Mauswiesel? Die Schwanzspitze",
+ "erdkroete-oder-grasfrosch": "Erdkröte oder Grasfrosch? Warzig oder glatt",
+ "blindschleiche-oder-kreuzotter": "Blindschleiche oder Kreuzotter? Blinzeln verrät es",
+ "ringelnatter-oder-kreuzotter": "Ringelnatter oder Kreuzotter? Halbmonde zeigen es",
+ "bergmolch-oder-teichmolch": "Bergmolch oder Teichmolch? Der Bauch verrät es",
+ "waldeidechse-oder-zauneidechse": "Waldeidechse oder Zauneidechse? Grüne Flanken",
+ "roetelmaus-oder-waldmaus": "Rötelmaus oder Waldmaus? Ohren und Schwanz",
+ "maulwurf-oder-wuehlmaus": "Maulwurf oder Wühlmaus? Am Erdhügel erkennen",
+ "schermaus-oder-ratte": "Schermaus oder Ratte? Schwanz und Ohren verraten es",
+ "siebenschlaefer-oder-haselmaus": "Siebenschläfer oder Haselmaus? Die Größe zeigt es",
+ "blindschleiche-oder-ringelnatter": "Blindschleiche oder Ringelnatter? Echse, Schlange",
+ "rotfuchs-oder-steinmarder": "Fuchs oder Marder? Größe, Schwanz und Spur",
+}
+
+# Beschreibungen (50–160 Zeichen) für Vergleiche ohne vertiefte Seite, wenn die Standardfassung die Antwort nicht klar genug nennt
+PAIR_DESC = {
+ "blindschleiche-oder-kreuzotter": "Schlange oder Blindschleiche? Die Blindschleiche ist eine harmlose beinlose Echse mit Augenlidern, glatten Schuppen und ohne Zickzackband.",
+}
+
+# Vertiefte Vergleichsseiten: eigene Beschreibung, Fließtext, häufige Fragen und Quellen (der Titel steht in PAIR_TITLES).
 # text = [(Überschrift, Absatz)], faq = [(Frage, Antwort)], sources = [(Name, Adresse)], updated = ISO-Datum.
 PAIR_DEEP = {
  "ringelnatter-oder-kreuzotter": dict(
-   title="Ringelnatter oder Kreuzotter? Die Unterschiede",
    desc="Ringelnatter oder Kreuzotter? Gelbe Halbmonde am Hinterkopf oder Zickzackband: So unterscheidest du die harmlose Natter sicher von der Giftschlange.",
    updated="2026-11-16",
    text=[
@@ -690,7 +749,6 @@ PAIR_DEEP = {
      ("NABU: Reptilien in Deutschland", "https://www.nabu.de/tiere-und-pflanzen/amphibien-und-reptilien/reptilien/wissen.html"),
    ]),
  "luchs-oder-wildkatze": dict(
-   title="Luchs oder Wildkatze? Die Unterschiede",
    desc="Luchs oder Wildkatze? Pinselohren, Stummelschwanz und Größe verraten den Luchs. Alle Unterschiede bei Aussehen, Spur und Vorkommen in Deutschland.",
    updated="2026-11-16",
    text=[
@@ -724,7 +782,6 @@ PAIR_DEEP = {
      ("BUND: Wildkatzenwälder von morgen", "https://www.presseportal.de/pm/7666/6132526"),
    ]),
  "waldeidechse-oder-zauneidechse": dict(
-   title="Waldeidechse oder Zauneidechse? Die Unterschiede",
    desc="Waldeidechse oder Zauneidechse? Größe, Färbung und Lebensraum im Vergleich: So erkennst du die beiden häufigsten Eidechsen in Deutschland.",
    updated="2026-11-16",
    text=[
@@ -755,7 +812,6 @@ PAIR_DEEP = {
      ("Bayerisches Landesamt für Umwelt: Reptilien", "https://www.lfu.bayern.de/natur/bayaz/artenschutz_tiere/reptilien/index.htm"),
    ]),
  "schermaus-oder-ratte": dict(
-   title="Schermaus oder Ratte? Die Unterschiede",
    desc="Schermaus oder Ratte? Größe, Schwanz, Ohren und Gänge im Vergleich: So erkennst du die Wühlmaus am Gartenteich und die Wanderratte sicher.",
    updated="2026-12-04",
    text=[
@@ -786,6 +842,127 @@ PAIR_DEEP = {
      ("Umweltbundesamt: Wanderratte", "https://www.umweltbundesamt.de/wanderratte"),
      ("wissen.de: Ratten (Wanderratte und Wühlmaus im Vergleich)", "https://www.wissen.de/lexikon/ratten"),
      ("Spektrum Lexikon der Biologie: Wanderratte", "https://www.spektrum.de/lexikon/biologie/wanderratte/70137"),
+   ]),
+
+ "baummarder-oder-steinmarder": dict(
+   desc="Baummarder oder Steinmarder? Gelber, runder Kehlfleck oder weißer, gegabelter: So erkennst du die beiden Marder und weißt, wer auf dem Dachboden wohnt.",
+   updated="2026-12-09",
+   text=[
+     ("Der Kehlfleck verrät die Art",
+      "Das wichtigste Merkmal sitzt an der Kehle. Beim Baummarder ist der Fleck meist gelb bis rötlich, beim Steinmarder meist weiß, oft gegabelt, und er kann sich bis auf die Vorderbeine erstrecken. Das Fell des Steinmarders schimmert kakaofarben."),
+     ("Weitere Merkmale",
+      "Der Steinmarder hat unbehaarte Sohlen und einen graubraunen Balg, er wiegt meist zwischen 1,1 und 2,3 Kilogramm. Beim Baummarder helfen neben dem Kehlfleck die Ohrform und der Lebensraum bei der Bestimmung."),
+     ("Wer wohnt wo?",
+      "Der Baummarder lebt überwiegend im Wald und nutzt Hohlbäume, Vogelnester oder Erdbauten als Unterschlupf. Der Steinmarder zieht in Dörfer und Städte. Er ist als polternder Dachmarder und wegen durchgebissener Autokabel bekannt."),
+   ],
+   faq=[
+     ("Welcher Marder lebt auf dem Dachboden?",
+      "Fast immer der Steinmarder. Der Baummarder lebt überwiegend im Wald."),
+     ("Welcher Marder beißt Autokabel durch?",
+      "Dafür ist vor allem der Steinmarder bekannt, der in Dörfern und Städten lebt."),
+     ("Woran erkenne ich den Baummarder?",
+      "An seinem gelblichen bis rötlichen Kehlfleck und am Lebensraum: Er lebt überwiegend im Wald und nutzt Hohlbäume als Unterschlupf."),
+     ("Wie schwer ist ein Steinmarder?",
+      "Ein Steinmarder wiegt zwischen etwa 1,1 und 2,3 Kilogramm."),
+     ("Wie halte ich einen Steinmarder vom Dachboden fern?",
+      "Der Zugang darf nur nachts verschlossen werden, wenn der Marder auf der Jagd ist, damit er nicht eingesperrt wird. Lärm wie ein laufendes Radio in den Morgenstunden kann ihn zu einem ruhigeren Versteck bewegen."),
+   ],
+   sources=[
+     ("waldwissen.net: Baummarder oder Steinmarder", "https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/saeugetiere/baummarder-oder-steinmarder"),
+     ("Berlin.de: Der Steinmarder", "https://www.berlin.de/sen/uvk/natur-und-gruen/jagd-und-wildtiere/wildtiere-im-stadtgebiet/steinmarder/"),
+     ("Stadt München: Steinmarder Infos", "https://stadt.muenchen.de/dam/jcr:4e608358-5abe-4d41-86e1-54ea9cb88cb8/Steinmarder%20Infos.pdf"),
+     ("lrabb.de (Landratsamt): Wildtiere im Siedlungsraum", "https://www.lrabb.de/site/LRA-BB-2018/get/params_E931545824/24554996/Wildtiere%20im%20Siedlungsraum.pdf"),
+   ]),
+ "siebenschlaefer-oder-haselmaus": dict(
+   desc="Siebenschläfer oder Haselmaus? Größe, Fell und Schwanz im Vergleich: So erkennst du den grauen Bilch und die kleine goldbraune Haselmaus sicher.",
+   updated="2026-12-09",
+   text=[
+     ("Auf einen Blick erkennen",
+      "Der Siebenschläfer ist die größte heimische Schlafmaus. Er wird bis zu 20 cm lang, dazu kommt ein etwa 13 cm langer Schwanz, sein Pelz ist einfarbig blaugrau. Die Haselmaus ist nur etwa halb so groß, hat gelbbraunes Fell mit weißer Brust und Kehle und wiegt im Durchschnitt etwa 15 Gramm, vor dem Winterschlaf bis zu 40 Gramm."),
+     ("Beide sind Bilche",
+      "Siebenschläfer und Haselmaus gehören zu den Bilchen, auch Schlafmäuse genannt. Ein buschig behaarter Schwanz ist für die ganze Gruppe typisch. Alle Bilche sind geschützt, die Haselmaus steht zusätzlich europaweit unter dem Schutz der FFH-Richtlinie."),
+     ("Wo du sie findest",
+      "Der Siebenschläfer ist nachtaktiv und bleibt oft über viele Jahre am selben Platz, etwa an einem alten Kirschbaum oder in einem dichten Brombeergebüsch. Nadelholzbestände meidet er. Die Haselmaus baut im Sommer mehrere grapefruitgroße Nester aus Gras und Laub, im Freien, in Baumhöhlen oder in Nistkästen. Ihr Winterquartier ist eine lose Blätterkugel nahe am Boden."),
+   ],
+   faq=[
+     ("Wie groß ist eine Haselmaus?",
+      "Die Haselmaus ist 6,5 bis 8,5 cm lang, dazu kommt ein 5,5 bis 7,5 cm langer Schwanz. Sie ist etwa so groß wie eine Hausmaus."),
+     ("Wie groß wird ein Siebenschläfer?",
+      "Bis zu 20 cm Körperlänge, dazu kommt ein Schwanz von etwa 13 cm. Er ist die größte einheimische Schlafmaus und wiegt etwa 70 bis 160 Gramm."),
+     ("Woran erkenne ich eine Haselmaus an Haselnüssen?",
+      "Die leeren Schalen haben eine kreisrunde Öffnung mit Zahnspuren. Die Tiere fressen die Nüsse oft schon grün direkt am Strauch."),
+     ("Wie unterscheide ich Siebenschläfer und Gartenschläfer?",
+      "Der Gartenschläfer ist etwas kleiner, lebt überwiegend am Boden und trägt eine schwarze Gesichtsmaske."),
+     ("Wann hält die Haselmaus Winterschlaf?",
+      "Je nach Höhenlage von September oder November bis April, insgesamt bis zu etwa sieben Monate."),
+     ("Darf ich Siebenschläfer oder Haselmäuse fangen?",
+      "Nein. Alle Bilche sind geschützt, und das gilt auch für ihre Lebensstätten. Bei einem Siebenschläfer im Haus hilft die untere Naturschutzbehörde weiter."),
+   ],
+   sources=[
+     ("NABU: Siebenschläfer", "https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/01880.html"),
+     ("Bundesamt für Naturschutz: Merkmale der Haselmaus", "https://bfn.de/sites/default/files/AN4/documents/mammalia/muscardinus_avellanarius_merkm.pdf"),
+     ("waldwissen.net: Auf den Spuren der Haselmaus", "https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/saeugetiere/auf-den-spuren-der-haselmaus"),
+     ("BUND Naturschutz in Bayern: Das geheime Leben der Bilche", "https://bund-naturschutz.de/fileadmin/Bilder_und_Dokumente/Themen/Umweltbildung/Ausstellungen/Bilche/Ausstellung_Bilche.pdf"),
+     ("Spektrum: Eulbergs tönende Tierwelt, der Siebenschläfer", "https://www.spektrum.de/kolumne/eulbergs-toenende-tierwelt-der-siebenschlaefer/2228692"),
+     ("NABU: Haselmaus", "https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/31832.html"),
+     ("HLNUG: Schlafmäuse in Hessen", "https://www.hlnug.de/fileadmin/dokumente/naturschutz/shop/Schriften_Naturschutz_563.pdf"),
+   ]),
+ "blindschleiche-oder-ringelnatter": dict(
+   desc="Blindschleiche oder Ringelnatter? Echse oder Schlange: Augenlider, Schuppen und gelbe Halbmonde zeigen den Unterschied. So erkennst du beide sicher.",
+   updated="2026-12-09",
+   text=[
+     ("Echse oder Schlange?",
+      "Die Blindschleiche gehört nicht zu den Schlangen, sondern zu den Echsen. Beine fehlen ihr, doch sie hat bewegliche Augenlider, einen kleinen Kopf, der ohne Hals in den Körper übergeht, und einen stumpfen Schwanz. Ihre Oberseite ist glatt, braun und meist metallisch glänzend. Schlangen haben dagegen unbewegliche Augenlider und auf dem Bauch nur eine Längsreihe großer Schilde."),
+     ("So erkennst du die Ringelnatter",
+      "Ausgewachsene Ringelnattern sind 80 bis 120 cm lang, einzelne Tiere werden noch größer. Die beiden Halbmonde am Hinterkopf sind gelb und scharf abgegrenzt. Weitere Kennzeichen sind die runde Pupille, die deutlich erkennbaren Mittelrippen der gekielten Schuppen und die großen Schilde auf dem Kopf."),
+   ],
+   faq=[
+     ("Ist die Blindschleiche eine Schlange?",
+      "Nein, sie ist eine beinlose Echse. Anders als Schlangen kann sie ihre Augen mit beweglichen Lidern schließen."),
+     ("Ist die Blindschleiche blind?",
+      "Nein. Wie alle Echsen kann sie sehen und die Augen mit den Lidern schließen."),
+     ("Woran erkenne ich eine Ringelnatter?",
+      "An den gelben, scharf abgegrenzten Halbmonden am Hinterkopf, der runden Pupille und den gekielten Schuppen."),
+     ("Wie unterscheiden sich die Bauchschuppen?",
+      "Die Blindschleiche hat auf dem Bauch viele kleine Schuppen, Schlangen dagegen breite Bauchschilde in einer Längsreihe."),
+     ("Wie unterscheide ich Blindschleiche und Kreuzotter?",
+      "Die Kreuzotter hat ein Zickzackband auf dem Rücken, eine senkrechte Schlitzpupille und gekielte, matte Schuppen. Alle Unterschiede stehen im Vergleich Blindschleiche oder Kreuzotter."),
+   ],
+   sources=[
+     ("DGHT: Bestimmungsschlüssel der einheimischen Echsen", "https://www.dght.de/wp-content/uploads/2025/12/Echsenfaltblatt_ok-4.pdf"),
+     ("DGHT: Merkblatt Schlangen in Deutschland", "https://dght.de/wp-content/uploads/2024/05/DGHT-Faltblatt_Schlangen-2.pdf"),
+     ("NABU: Aus dem Leben der Ringelnatter", "https://www.nabu.de/natur-und-artenwissen/amphibien-und-reptilien/portraets-amphibien-und-reptilien/aus-dem-leben-der-ringelnatter"),
+     ("BUND Naturschutz in Bayern: Bestimmungsschlüssel Schlangen", "https://www.bund-naturschutz.de/fileadmin/Bilder_und_Dokumente/Themen/Umweltbildung/Artenkenntnis_f%C3%BCr_Einsteiger_innen/Bestimmungsschluessel_Schlangen.pdf"),
+     ("ÖKO·L: Die Westliche Blindschleiche", "https://www.zobodat.at/pdf/OEKO_2023_4_0015-0024.pdf"),
+   ]),
+ "rotfuchs-oder-steinmarder": dict(
+   desc="Fuchs oder Marder? Größe, Schwanz und Spur zeigen es: So unterscheidest du Rotfuchs und Steinmarder an Fell, Trittsiegel und Fährte im Schnee.",
+   updated="2026-12-09",
+   text=[
+     ("Größe und Fell",
+      "Ein Fuchs wiegt meist zwischen 5 und 10 Kilogramm. Der Steinmarder bleibt mit 1,1 bis 2,3 Kilogramm deutlich leichter. Sein Fell schimmert kakaofarben, und der weiße Kehlfleck ist bis auf die Vorderläufe gegabelt. Seine Rute ist lang und struppig."),
+     ("Die Spur im Schnee",
+      "Beim ruhigen Traben setzt der Fuchs die Tritte der Vorder- und Hinterläufe genau ineinander und schnurgerade hintereinander, die Spur wirkt wie eine Perlenschnur. Der Marder macht dagegen einen Paarsprung. Der einzelne Fuchsabdruck ist etwa 5 cm lang und zeigt vier Zehen mit Krallen, der Steinmarder hinterlässt einen Abdruck von etwa 3,5 cm."),
+     ("Fuchs oder Marder auf dem Grundstück?",
+      "Nachts polternde Dachmarder sind meist Steinmarder. Füchse dagegen hörst du in der Ranzzeit im Januar und Februar bellen und schreien, wie du im Beitrag zum Fuchsranz erfährst."),
+   ],
+   faq=[
+     ("Wie unterscheide ich Fuchs- und Marderspuren im Schnee?",
+      "Der Fuchs schnürt: Seine Abdrücke liegen wie an einer Perlenschnur in gerader Linie. Der Marder springt, die Abdrücke liegen paarweise. Außerdem ist der Fuchsabdruck mit etwa 5 cm größer als der des Steinmarders mit etwa 3,5 cm."),
+     ("Wer poltert nachts auf dem Dachboden?",
+      "Meist ein Steinmarder. Ausgestreutes Mehl auf dem Dachboden macht seine Abdrücke sichtbar."),
+     ("Wie viel wiegt ein Fuchs im Vergleich zum Steinmarder?",
+      "Ein Fuchs wiegt meist 5 bis 10 Kilogramm, ein Steinmarder 1,1 bis 2,3 Kilogramm."),
+     ("Woran erkenne ich den Steinmarder?",
+      "An seinem weißen Kehlfleck, der nach unten gegabelt bis auf die Vorderläufe reicht, und an der kakaobraunen Färbung."),
+   ],
+   sources=[
+     ("ANL Bayern: Tierspuren in Schnee und Matsch", "https://www.anl.bayern.de/projekte/tierelive/doc/14_tierspuren_a1.pdf"),
+     ("waldwissen.net: Die Kunst des Fährtenlesens", "https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/die-kunst-des-faehrtenlesens"),
+     ("Berlin.de: Der Steinmarder", "https://www.berlin.de/sen/uvk/natur-und-gruen/jagd-und-wildtiere/wildtiere-im-stadtgebiet/steinmarder/"),
+     ("Stadt München: Steinmarder Infos", "https://stadt.muenchen.de/dam/jcr:4e608358-5abe-4d41-86e1-54ea9cb88cb8/Steinmarder%20Infos.pdf"),
+     ("Umweltbundesamt: Steinmarder", "https://www.umweltbundesamt.de/system/files/medien/3521/dokumente/steinmarder_01.pdf"),
+     ("Landkreis Waldshut: Steckbrief Fuchs", "https://www.landkreis-waldshut.de/fileadmin/user_upload/Aemter_und_Eigenbetriebe/Forst/20240304_Steckbrief_Fuchs.pdf"),
    ]),
 }
 

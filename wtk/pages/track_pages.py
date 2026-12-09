@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Vertiefte Spurenseiten unter /spuren/<seite>/: Marder-, Wildschwein-, Wolfs-, Waschbär-, Reh- und Hirschspuren, Fährten lesen.
+"""Vertiefte Spurenseiten unter /spuren/<seite>/: Marder-, Wildschwein-, Wolfs-, Waschbär-, Reh- und Hirschspuren, Fährten lesen, Spuren im Schnee.
+Dazu Winterseiten unter /waldjahr/<seite>/ (area="waldjahr"): Fuchsranz, Wildschweine im Winter.
 Jede Seite: Trittsiegel-Zeichnungen, Fließtext, häufige Fragen (mit FAQPage-Strukturdaten) und Weiterverweise."""
 from ..helpers import esc, write
 from ..layout import page, ld_script
 from ..products import gearband
-from ..article import rich, paras, section, faq_section, faq_ld, more_section, webpage_ld
+from ..article import rich, paras, section, faq_section, faq_ld, more_section, webpage_ld, sources_section
 
 # Am Ende jeder Spurenseite: die Übersichtsseiten zum Weiterlesen
 HUB_LINKS = [("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")]
@@ -348,6 +349,149 @@ PAGES = [
         more=[("Dachs", "arten/dachs/"), ("Rotfuchs", "arten/rotfuchs/"), ("Reh", "arten/reh/"), ("Marderspuren", "spuren/marderspuren/")] + HUB_LINKS,
         gear=("Für die Spurensuche", ("handschuhe", "buch-olsen", "lupe", "notizbuch")),
     ),
+
+    dict(
+        slug="tierspuren-im-schnee",
+        title="Tierspuren im Schnee erkennen: Wer lief hier?",
+        desc="Tierspuren im Schnee erkennen: Fuchs, Reh, Hase, Marder und Wildschwein an Trittsiegel und Gangart bestimmen. Mit Tipps für Neuschnee und Winterruhe.",
+        h1="Tierspuren im Schnee erkennen",
+        crumb="Tierspuren im Schnee",
+        updated="2026-12-09",
+        intro=("Nach einer Schneenacht erzählt der Waldweg, wer unterwegs war. Im Schnee bleiben Abdrücke besonders klar stehen, und du siehst auch, wie sich das Tier bewegt hat. "
+               "So findest du heraus, welche Spur das ist."),
+        groups=[("Fünf Spuren im Schnee", ["rotfuchs", "feldhase", "reh", "wildschwein", "steinmarder"])],
+        text=[
+            ("Welche Spur ist das? Die Gangart verrät es",
+             [["<b>Schnurgerade Perlenkette:</b> Fuchs. Er schnürt und setzt die Hinterpfote in den Abdruck der Vorderpfote.",
+               "<b>Paare von Abdrücken:</b> Marder. Er springt, die Abdrücke liegen in Zweier- oder Dreiergruppen.",
+               "<b>Zwei Schalen:</b> Reh, Hirsch oder Wildschwein. Auf der Flucht spreizen sich die Schalen und die Afterklauen drücken sich mit ab.",
+               "<b>Große Hinterpfoten vor den kleinen Vorderpfoten:</b> Feldhase und Eichhörnchen.",
+               "<b>Zickzack mit Krallen:</b> meist ein Hund."]]),
+            ("Fuchs oder Marder?",
+             ["Beide laufen nachts durch Gärten und Waldränder. Der Fuchsabdruck ist mit etwa fünf Zentimetern deutlich größer als der des Steinmarders mit etwa dreieinhalb. "
+              "Mehr dazu im Vergleich [[unterscheiden/rotfuchs-oder-steinmarder/|Fuchs oder Marder]] und auf der Seite [[spuren/marderspuren/|Marderspuren]]."]),
+            ("Wann ist der beste Zeitpunkt?",
+             ["Früh am Morgen nach Neuschnee. Dann sind die Abdrücke der Nacht noch frisch und die Kanten scharf. Je länger die Sonne darauf scheint, desto schneller verlaufen sie."]),
+            ("Spuren festhalten",
+             ["Lege ein Lineal oder einen Schlüssel neben das Trittsiegel und fotografiere es von oben. Streiflicht macht Zehen und Krallen deutlicher. Notiere Ort und Datum. "
+              "Eine Anleitung für Einsteiger steht auf der Seite [[spuren/faehrten-lesen/|Fährten lesen]]."]),
+            ("Dem Tier Ruhe lassen",
+             ["Im Winter müssen Wildtiere Energie sparen. Bleib auf den Wegen, folge einer Fährte nicht bis zum Tier und nimm Hunde an die Leine. "
+              "Auch Felder meidest du, denn dort liegt der Feldhase in einer flachen Mulde."]),
+        ],
+        faq=[
+            ("Wie erkenne ich Fuchsspuren im Schnee?",
+             "An einer fast geraden Linie ovaler Abdrücke mit vier Zehen und Krallen. Der Fuchs schnürt: Die Hinterpfote tritt in den Abdruck der Vorderpfote, die Spur sieht aus wie eine Perlenkette."),
+            ("Wie sehen Rehspuren im Schnee aus?",
+             "Als Reihe zweigeteilter, spitzer Abdrücke, die Schalen. Beim schnellen Laufen spreizen sie sich und die Afterklauen sind mit zu sehen."),
+            ("Woran erkenne ich Marderspuren im Schnee?",
+             "Marder springen. Ihre Abdrücke liegen paarweise oder in Dreiergruppen, dazwischen sind deutliche Lücken."),
+            ("Woran erkenne ich Hasenspuren im Schnee?",
+             "Der Hase setzt die langen Hinterpfoten beim Sprung vor die Vorderpfoten. Die großen Abdrücke liegen deshalb vor den kleinen."),
+            ("Wann ist der beste Zeitpunkt für Spuren im Schnee?",
+             "Früh am Morgen nach einer Schneenacht. Dann sind die Abdrücke frisch und scharf."),
+        ],
+        more=[("Fährten lesen", "spuren/faehrten-lesen/"), ("Marderspuren", "spuren/marderspuren/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/"),
+              ("Wildschweinspuren", "spuren/wildschweinspuren/"), ("Fuchs oder Marder?", "unterscheiden/rotfuchs-oder-steinmarder/"), ("Waldtiere im Januar", "waldjahr/januar/"), ("Alle Tierspuren", "spuren/")],
+        gear=("Für die Spurensuche", ("buch-lebensgross", "messschieber", "gips", "wildkamera")),
+        sources=[("ANL Bayern: Tierspuren in Schnee und Matsch", "https://www.anl.bayern.de/projekte/tierelive/doc/14_tierspuren_a1.pdf"),
+                 ("waldwissen.net: Die Kunst des Fährtenlesens", "https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/die-kunst-des-faehrtenlesens"),
+                 ("leinetal24: So helfen Sie Wildtieren im Winter", "https://www.leinetal24.de/leben/so-helfen-sie-wildtieren-im-winter-zr-94031376.html")],
+    ),
+    dict(
+        slug="fuchsranz",
+        area="waldjahr",
+        title="Fuchsranz: Warum Füchse im Winter schreien",
+        desc="Fuchsranz im Januar: Was das Bellen und Schreien in der Nacht bedeutet, wann die Ranzzeit ist und wie du Füchse im Winter beobachtest, ohne zu stören.",
+        h1="Fuchsranz: Was ist das nächtliche Schreien im Winter?",
+        crumb="Fuchsranz",
+        updated="2026-12-09",
+        intro=("Hörst du im Januar nachts ein heiseres Bellen oder einen schrillen Schrei, ist das meist ein Fuchs. "
+               "Es ist die Ranzzeit, die Paarungszeit der Füchse. Das Schreien klingt unheimlich, ist aber normal."),
+        groups=[],
+        text=[
+            ("Wann ist Ranzzeit?",
+             ["Die Paarungszeit des Rotfuchses liegt im Winter. Sie wird durch heiseres Bellen von Anfang Januar bis Mitte Februar angekündigt, die Hauptranz findet im Januar und Februar statt. "
+              "Der Fuchs ist dann auch tagsüber häufiger zu sehen als sonst."]),
+            ("Was bedeuten die Laute?",
+             ["Füchse sind meist Einzelgänger. In der Ranzzeit rufen sie sich mit einem heiseren, weithin hörbaren Bellen. "
+              "Der schrille Schrei, den du nachts hörst, stammt meist von der Fähe, dem Weibchen, die damit Rüden anlockt. "
+              "Die Fähe ist nur wenige Tage empfängnisbereit, deshalb bleibt der Rüde in ihrer Nähe."]),
+            ("Und danach?",
+             ["Nach einer Tragzeit von etwa 50 bis 52 Tagen bringt die Fähe im Frühjahr meist drei bis fünf Welpen zur Welt, bei gutem Nahrungsangebot auch mehr. "
+              "Die Geburt erfolgt meist im April."]),
+            ("Fuchs im Dorf: Was tun?",
+             ["Füchse in der Ranzzeit sind nicht gefährlich, sondern beschäftigt. Bleib ruhig, geh langsam weiter und füttere sie nicht. Hunde gehören an die Leine. "
+              "Im Winter verrät dir außerdem eine Perlenkette im Schnee, wo ein Fuchs gelaufen ist, mehr dazu bei [[spuren/tierspuren-im-schnee/|Tierspuren im Schnee]]."]),
+        ],
+        faq=[
+            ("Wann ist die Fuchsranz?",
+             "Die Ranzzeit beginnt Anfang Januar und dauert bis Mitte Februar. Die Hauptranz liegt im Januar und Februar."),
+            ("Warum schreien Füchse im Winter?",
+             "In der Paarungszeit rufen sie sich mit heiserem Bellen und schrillen Schreien, um Partner zu finden. Den Schrei stößt meist die Fähe aus."),
+            ("Ist das Schreien eines Fuchses gefährlich?",
+             "Nein. Das Schreien gehört zur Paarungszeit. Du solltest dem Tier trotzdem nicht zu nahe kommen und es nicht füttern."),
+            ("Wie lange ist die Fähe trächtig?",
+             "Etwa 50 bis 52 Tage. Danach bringt sie meist drei bis fünf Welpen zur Welt, meist im April."),
+            ("Wie unterscheide ich Fuchs und Marder in der Nacht?",
+             "Das Fuchsbellen und die Schreie hörst du im Januar und Februar. Ein Poltern auf dem Dachboden stammt dagegen meist vom Steinmarder. Mehr im Vergleich Fuchs oder Marder."),
+        ],
+        more=[("Rotfuchs", "arten/rotfuchs/"), ("Fuchs oder Marder?", "unterscheiden/rotfuchs-oder-steinmarder/"), ("Rotfuchs oder Haushund?", "unterscheiden/rotfuchs-oder-hund/"),
+              ("Tierspuren im Schnee", "spuren/tierspuren-im-schnee/"), ("Waldtiere im Januar", "waldjahr/januar/"), ("Wildschweine im Winter", "waldjahr/wildschweine-im-winter/")],
+        gear=("Für Beobachtungen im Winter", ("fernglas", "wildkamera", "lampe", "buch-lebensgross")),
+        sources=[("Berlin.de: Der Fuchs", "https://www.berlin.de/sen/uvk/natur-und-gruen/jagd-und-wildtiere/wildtiere-im-stadtgebiet/fuchs/"),
+                 ("t-online: Das steckt hinter dem Schreien der Füchse", "https://www.t-online.de/leben/alltagswissen/id_100107474/fuechse-darum-schreien-die-tiere-im-januar.html"),
+                 ("Spektrum: Eulbergs tönende Tierwelt, der Rotfuchs", "https://www.spektrum.de/kolumne/eulbergs-toenende-tierwelt-der-rotfuchs/2245693"),
+                 ("Freie Hansestadt Bremen: Jagdstrecke Fuchs", "https://umwelt.bremen.de/sixcms/media.php/13/Jagdstrecke_HB_Fuchs.pdf")],
+    ),
+    dict(
+        slug="wildschweine-im-winter",
+        area="waldjahr",
+        title="Wildschweine im Winter: Was machen sie bei Frost?",
+        desc="Wildschweine im Winter: Wie Rotten Kälte überstehen, wann die Paarungszeit ist, was sie fressen und woran du ihre Spuren im Schnee erkennst.",
+        h1="Wildschweine im Winter",
+        crumb="Wildschweine im Winter",
+        updated="2026-12-09",
+        intro=("Wildschweine halten keinen Winterschlaf. Sie sind auch bei Frost und Schnee unterwegs, suchen Futter und ziehen in dieser Zeit oft Aufmerksamkeit auf sich. "
+               "Hier erfährst du, wie sie durch die kalte Jahreszeit kommen und woran du sie erkennst."),
+        groups=[("So sieht das Trittsiegel aus", ["wildschwein"])],
+        text=[
+            ("Aktiv im Winter",
+             ["Wildschweine, Füchse, Rehe und Rothirsche sind auch im Winter aktiv. Die Wildschweine schützt eine dichte Unterwolle vor Nässe und Kälte. "
+              "Wird es sehr eisig, kuscheln sich die Tiere einer Rotte im Unterholz aneinander und wärmen sich gegenseitig."]),
+            ("Was sie jetzt fressen",
+             ["Im Herbst zieht es die Rotten in den Wald, wo es Eicheln und Bucheckern gibt, die Idealnahrung des Wildschweins. In Mastjahren, wenn die Bäume üppig Früchte tragen, kommen fast alle Tiere gut durch den Winter. "
+              "Auf der Suche nach Nahrung wühlen sie den Boden um, mehr dazu bei [[spuren/wildschweinspuren/|Wildschweinspuren]]."]),
+            ("Paarungszeit im Winter",
+             ["Für gewöhnlich paaren sich Wildschweine im Winter, die Paarungszeit beginnt im November und endet im Januar. "
+              "Die Keiler, die sonst allein leben, kehren dann zur Rotte zurück. Frischlinge können heute das ganze Jahr über zur Welt kommen."]),
+            ("Spuren im Schnee",
+             ["Im Schnee fallen Wildschweine durch tiefe Abdrücke mit zwei breiten Schalen und deutlichen Afterklauen auf. Wie du sie von Reh und Hirsch trennst, "
+              "steht bei [[spuren/tierspuren-im-schnee/|Tierspuren im Schnee]] und [[spuren/reh-und-hirschspuren/|Reh- und Hirschspuren]]."]),
+            ("Abstand halten",
+             ["Beobachte Wildschweine nur aus der Ferne, füttere sie nie und nimm Hunde an die Leine. Besonders Bachen mit Frischlingen reagieren auf Störungen. "
+              "Bleib im Winter auf den Wegen, damit die Tiere Energie sparen können."]),
+        ],
+        faq=[
+            ("Halten Wildschweine Winterschlaf?",
+             "Nein. Wildschweine sind auch im Winter aktiv. Eine dichte Unterwolle schützt sie vor Kälte."),
+            ("Wie kommen Wildschweine durch den Winter?",
+             "Mit dichter Unterwolle und im Rudel: Bei Eis und Frost kuscheln sich die Tiere der Rotte im Unterholz aneinander. Im Wald finden sie Eicheln und Bucheckern."),
+            ("Wann ist die Paarungszeit der Wildschweine?",
+             "Meist von November bis Januar."),
+            ("Was fressen Wildschweine im Winter?",
+             "Vor allem Eicheln und Bucheckern, dazu Wurzeln, Larven und andere Nahrung, die sie beim Wühlen im Boden finden."),
+            ("Soll ich Wildschweine im Winter füttern?",
+             "Nein. Beobachte Wildschweine lieber aus der Ferne und lass sie in Ruhe."),
+        ],
+        more=[("Wildschwein", "arten/wildschwein/"), ("Wildschweinspuren", "spuren/wildschweinspuren/"), ("Tierspuren im Schnee", "spuren/tierspuren-im-schnee/"),
+              ("Fuchsranz", "waldjahr/fuchsranz/"), ("Waldtiere im Dezember", "waldjahr/dezember/"), ("Waldtiere im Januar", "waldjahr/januar/")],
+        gear=("Für Beobachtungen im Winter", ("fernglas", "wildkamera", "waermebild", "buch-lebensgross")),
+        sources=[("NABU: Wildschwein", "https://www.nabu.de/tiere-und-pflanzen/saeugetiere/sonstige-saeugetiere/28522.html"),
+                 ("leinetal24: So helfen Sie Wildtieren im Winter", "https://www.leinetal24.de/leben/so-helfen-sie-wildtieren-im-winter-zr-94031376.html"),
+                 ("waldwissen.net: Wildschweinproblem", "https://www.waldwissen.net/de/lebensraum-wald/wald-und-wild/wildtiermanagement/wildschweinproblem"),
+                 ("Wohllebens Waldakademie: Tiere im Winter", "https://www.wohllebens-waldakademie.de/en/blogs/wald-blog/tiere-im-winter-kalte-fuesse-und-liebesspiele")],
+    ),
 ]
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
@@ -358,11 +502,12 @@ PAGE_OF_SPECIES = {"baummarder": "marderspuren", "steinmarder": "marderspuren", 
 
 
 # Spurenseiten nachtaktiver Tiere: zusätzlich Link zur Wildkamera-Beratung
-WILDKAMERA_PAGES = {"marderspuren", "wildschweinspuren", "waschbaerspuren", "losung-bestimmen"}
+WILDKAMERA_PAGES = {"marderspuren", "wildschweinspuren", "waschbaerspuren", "losung-bestimmen", "wildschweine-im-winter", "fuchsranz"}
 
 
 def build_page(p, track_item):
     R = "../../"
+    area = p.get("area", "spuren")
     sections = "".join(section(h, f'<ul class="trkgrid">{"".join(track_item(R, k) for k in ks)}</ul>') for h, ks in p["groups"])
     sections += "".join(section(h, paras(R, content)) for h, content in p["text"])
     if p.get("steps"):
@@ -372,10 +517,14 @@ def build_page(p, track_item):
     more = p["more"] + [("Welches Spurenbuch?", "ausruestung/tierspuren-buch/")]
     if p["slug"] in WILDKAMERA_PAGES:
         more.append(("Wildkamera", "ausruestung/wildkamera/"))
-    sections += faq_section(p["faq"]) + more_section(R, more)
+    sections += faq_section(p["faq"])
+    if p.get("sources"):
+        sections += sources_section(p["sources"], p["updated"])
+    sections += more_section(R, more)
     body = (f'<article class="wrap pairpage trackpage"> <h1>{esc(p["h1"])}</h1> <p class="intro">{rich(p["intro"], R)}</p> {sections} </article>'
             f'{gearband(R, *p["gear"], "spuren")}')
     body += ld_script(faq_ld(p["faq"]), safe=True)   # FAQPage als eigenes Skript (je Skript ein Objekt)
-    path = f'spuren/{p["slug"]}/index.html'
-    write(path, page(path, p["title"], p["desc"], body, active="spuren", ld=webpage_ld(p, f'spuren/{p["slug"]}/'),
-                     crumbs=[("Spuren", "spuren/index.html"), (p["crumb"], "")]))
+    path = f'{area}/{p["slug"]}/index.html'
+    hub = ("Spuren", "spuren/index.html") if area == "spuren" else ("Waldjahr", "waldjahr/index.html")
+    write(path, page(path, p["title"], p["desc"], body, active=area, ld=webpage_ld(p, f'{area}/{p["slug"]}/'),
+                     crumbs=[hub, (p["crumb"], "")]))

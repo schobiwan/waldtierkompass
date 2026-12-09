@@ -2,14 +2,13 @@
 """Doppelgänger: Übersicht (/unterscheiden/) und je Paar eine Vergleichsseite."""
 import random
 
-from data import PAIRS, PAIR_DEEP
-from ..config import MONTHS
+from data import PAIRS, PAIR_DEEP, PAIR_TITLES, PAIR_DESC
 from ..helpers import BY, esc, write, name_of, lat_of, photo_key, art_of, pair_title
 from ..components import pair_card
 from ..layout import page
-from ..media import img, credit, new_tab
+from ..media import img, credit
 from ..products import gearband, gear_for_pair
-from ..article import faq_ld
+from ..article import faq_ld, sources_section
 
 
 def build_index():
@@ -41,10 +40,7 @@ def deep_sections(d):
     out = "".join(f'<section class="deep" aria-labelledby="h-t{i}"> <h2 id="h-t{i}">{esc(h)}</h2> <p>{esc(t)}</p> </section> ' for i, (h, t) in enumerate(d["text"]))
     out += ('<section class="faq" aria-labelledby="h-faq"> <h2 id="h-faq">Häufige Fragen</h2> '
             + "".join(f'<div class="qa"> <h3>{esc(q)}</h3> <p>{esc(a)}</p> </div> ' for q, a in d["faq"]) + '</section> ')
-    y, mo, _ = d["updated"].split("-")
-    out += ('<section class="more" aria-labelledby="h-src"> <h2 id="h-src">Quellen</h2> <ul class="morelinks"> '
-            + "".join(f'<li>{new_tab(esc(u), esc(n))}</li> ' for n, u in d["sources"])
-            + f'</ul> <p class="stand">Stand: <time datetime="{d["updated"]}">{MONTHS[int(mo)-1]} {y}</time></p> </section> ')
+    out += sources_section(d["sources"], d["updated"])
     return out, faq_ld(d["faq"])
 
 
@@ -66,14 +62,11 @@ def build(p):
             f'{deep}<section class="related" aria-labelledby="h-more"> <h2 id="h-more">Weitere Doppelgänger</h2> '
             f'<ul class="pairs three">{"".join(pair_card(R, q, "h3") for q in related(p))}</ul> </section> </article>'
             f'{gearband(R, "Zum Unterscheiden draußen", gear_for_pair(art_of(a)[1]))}')
-    title = f"{pair_title(p)}?"
-    long_title = f"{pair_title(p)}? Die Unterschiede"
-    if len(long_title) + len(" · Waldtierkompass") <= 66:   # Suchwort „Unterschiede“ im Titel, wenn es passt
-        title = long_title
-    desc = p["short"]
-    if len(desc) + len(" Aussehen, Spuren und Merkhilfe im Vergleich.") <= 160:
+    title = PAIR_TITLES.get(p["k"]) or f"{pair_title(p)}? Die Unterschiede"
+    desc = PAIR_DESC.get(p["k"]) or p["short"]
+    if p["k"] not in PAIR_DESC and len(desc) + len(" Aussehen, Spuren und Merkhilfe im Vergleich.") <= 160:
         desc += " Aussehen, Spuren und Merkhilfe im Vergleich."
-    write(f"unterscheiden/{p['k']}/index.html", page(f"unterscheiden/{p['k']}/index.html", d["title"] if d else title, d["desc"] if d else desc, body,
+    write(f"unterscheiden/{p['k']}/index.html", page(f"unterscheiden/{p['k']}/index.html", title, d["desc"] if d else desc, body,
                                                      active="unterscheiden", ld=ld, crumbs=[("Doppelgänger", "unterscheiden/index.html"), (pair_title(p), "")]))
 
 
