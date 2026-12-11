@@ -11,8 +11,12 @@ LINK = re.compile(r"\[\[(.+?)\|(.+?)\]\]")
 
 
 def rich(t, R):
-    """Text mit Verweisen: [[arten/dachs/|Dachs]] wird zum Link (Adresse relativ zur Wurzel)."""
-    return LINK.sub(lambda m: f'<a href="{R}{m.group(1)}index.html">{m.group(2)}</a>', esc(t))
+    """Text mit Verweisen: [[arten/dachs/|Dachs]] wird zum Link (Adresse relativ zur Wurzel); [[https://…|Text]] verweist auf eine andere Seite."""
+    def link(m):
+        if m.group(1).startswith("https://"):
+            return f'<a href="{m.group(1)}" rel="noopener">{m.group(2)}</a>'
+        return f'<a href="{R}{m.group(1)}index.html">{m.group(2)}</a>'
+    return LINK.sub(link, esc(t))
 
 
 def paras(R, items):

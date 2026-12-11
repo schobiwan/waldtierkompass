@@ -470,7 +470,8 @@ PAGES = [
               "steht bei [[spuren/tierspuren-im-schnee/|Tierspuren im Schnee]] und [[spuren/reh-und-hirschspuren/|Reh- und Hirschspuren]]."]),
             ("Abstand halten",
              ["Beobachte Wildschweine nur aus der Ferne, füttere sie nie und nimm Hunde an die Leine. Besonders Bachen mit Frischlingen reagieren auf Störungen. "
-              "Bleib im Winter auf den Wegen, damit die Tiere Energie sparen können."]),
+              "Bleib im Winter auf den Wegen, damit die Tiere Energie sparen können.",
+              "[[https://vogelkompass.de/aktuell/silvester-voegel-feuerwerk/|Wie sich Silvesterfeuerwerk auf Vögel auswirkt]], erklärt der Vogelkompass."]),
         ],
         faq=[
             ("Halten Wildschweine Winterschlaf?",
@@ -529,9 +530,11 @@ PAGES = [
               "Pestizide treffen Spinnentiere und Insekten, ihre Hauptnahrung. Dazu kommen Versiegelung, zerschnittene Landschaften und Windräder im Wald. "
               "In Wäldern fehlen außerdem zunehmend Totholz und alte Bäume, die ihr als Unterschlupf dienen, und moderne Gebäude bieten weniger geeignete Quartiere."]),
             ("Was du tun kannst",
-             ["Totholz und alte Bäume im Wald sind ein Quartier, das sich nicht ersetzen lässt: Lass sie stehen, wo es sicher ist. "
-              "Ein Fledermauskasten kann im Garten zusätzlichen Platz zum Schlafen bieten, die Stiftung nennt Kästen als mögliches Sommerquartier der Art. "
-              "Störe Fledermäuse nicht in ihren Winterquartieren, und schau sie dir lieber bei einer Abendexkursion eines Naturschutzverbands an."]),
+             ["Tote und alte Bäume, in denen Spechte Höhlen zimmern, bieten Fledermäusen Verstecke. Nach dem Bayerischen Landesamt für Umwelt sollen sie stehen bleiben, damit neue Höhlen entstehen können. "
+              "Das gilt dort, wo es sicher ist: Wo ein Baum eine Gefahr darstellt, kann nach dem Landesamt oft ein Teil des Stamms erhalten bleiben. "
+              "Ein Fledermauskasten kann im Garten zusätzlichen Platz zum Schlafen bieten, die Stiftung nennt Kästen als mögliches Sommerquartier der Art. Nach dem Landesamt sind sie aber auf Dauer kein Ersatz für natürliche Quartiere. "
+              "Im Winter sparen Fledermäuse Energie, und jedes Aufwachen kostet sie viel davon. Störe sie deshalb nicht in ihren Winterquartieren; waldwissen.net schreibt, dass Störungen für die Tiere lebensbedrohlich sein können. "
+              "Schau sie dir lieber bei einer Abendexkursion eines Naturschutzverbands an."]),
         ],
         faq=[
             ("Warum heißt die Fransenfledermaus so?",
@@ -551,7 +554,9 @@ PAGES = [
         sources=[("Deutsche Wildtier Stiftung: Die Fransenfledermaus ist Tier des Jahres 2027", "https://www.deutschewildtierstiftung.de/aktuelles/artikel/die-fransenfledermaus-ist-tier-des-jahres-2027"),
                  ("Deutsche Wildtier Stiftung: Pressemitteilung zur Wahl zum Tier des Jahres 2027 (PDF)", "https://www.deutschewildtierstiftung.de/media/pages/presse/8791d1dd7c-1787290433/260811_pm_wahl-tier-des-jahres-2027.pdf"),
                  ("ZDFheute: Fransenfledermaus ist Tier des Jahres", "https://www.zdfheute.de/panorama/fledermaus-tier-des-jahres-100.html"),
-                 ("Volksstimme: Die Fransenfledermaus ist Tier des Jahres 2027", "https://www.volksstimme.de/panorama/die-fransenfledermaus-ist-tier-des-jahres-2027-4358390")],
+                 ("Volksstimme: Die Fransenfledermaus ist Tier des Jahres 2027", "https://www.volksstimme.de/panorama/die-fransenfledermaus-ist-tier-des-jahres-2027-4358390"),
+                 ("Bayerisches Landesamt für Umwelt: Fledermausschutz im Wald", "https://www.lfu.bayern.de/natur/fledermausschutz/doc/fledermausschutz_wald.pdf"),
+                 ("waldwissen.net: Fledermäuse im Winter, was sie tun und warum Ruhe überlebenswichtig ist", "https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/saeugetiere/fledermaeuse-im-winter-was-sie-tun-und-warum-ruhe-ueberlebenswichtig-ist")],
     ),
 ]
 
