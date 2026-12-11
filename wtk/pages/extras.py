@@ -49,6 +49,7 @@ def llms_txt():
              f"- [Reh- und Hirschspuren]({DOMAIN}/spuren/reh-und-hirschspuren/): Trittsiegel, Verbiss, Fegen",
              f"- [Losung bestimmen]({DOMAIN}/spuren/losung-bestimmen/): Kot von Reh, Fuchs, Dachs, Marder und Hase erkennen",
              f"- [Waldjahr]({DOMAIN}/waldjahr/): welche Tiere in welchem Monat aktiv sind",
+             f"- [Fransenfledermaus]({DOMAIN}/waldjahr/fransenfledermaus-tier-des-jahres-2027/): Tier des Jahres 2027, Name, Jagd, Quartiere, Gefährdung",
              f"- [Ausrüstung]({DOMAIN}/ausruestung/): Fernglas, Wildkamera, Bestimmungsbücher",
              f"- [Wildkamera]({DOMAIN}/ausruestung/wildkamera/): Kaufberatung, Standort und was rechtlich gilt",
              f"- [Fernglas]({DOMAIN}/ausruestung/fernglas/): 8x42 oder 10x42 für die Dämmerung",

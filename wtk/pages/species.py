@@ -21,7 +21,8 @@ def build_index():
         sec.append(f'<h2 class="h3 grp-h" id="g-{slug(g)}">{g}</h2><ul class="grid">{"".join(card(R, s, i, eager=n + i < 4) for i, s in enumerate(ss))}</ul>')
         n += len(ss)
     body = (f'<section class="block page"> <div class="wrap"> <h1>Alle Waldtiere</h1> {actlegend()} <p class="intro">{len(SPECIES)} Arten, nach Gruppen geordnet. '
-            f'Zum Suchen und Filtern geht es zur <a href="../index.html#arten">Startseite</a>.</p> {"".join(sec)} </div> </section>'
+            f'Zum Suchen und Filtern geht es zur <a href="../index.html#arten">Startseite</a>. '
+            f'Neu: <a href="../waldjahr/fransenfledermaus-tier-des-jahres-2027/index.html">Fransenfledermaus, Tier des Jahres 2027</a>.</p> {"".join(sec)} </div> </section>'
             f'{gearband(R, "Zum Beobachten und Bestimmen", ("fernglas", "buch-lebensgross", "wildkamera", "waldfuehrer"), "art")}')
     write("arten/index.html", page("arten/index.html", "Waldtiere in Deutschland: alle Arten im Überblick", f"Waldtiere in Deutschland als Liste: {len(SPECIES)} Arten von Huftieren und Raubtieren bis zu Amphibien, Reptilien und Insekten, mit Foto und Steckbrief.",
                                    body, active="index", crumbs=[("Arten", "")]))
@@ -114,6 +115,7 @@ EXTRA_LINKS = {"rotfuchs": [("waldjahr/fuchsranz/", "Fuchsranz: Warum Füchse im
                             ("unterscheiden/rotfuchs-oder-steinmarder/", "Fuchs oder Marder? Die Unterschiede")],
                "wildschwein": [("waldjahr/wildschweine-im-winter/", "Wildschweine im Winter")],
                "steinmarder": [("unterscheiden/rotfuchs-oder-steinmarder/", "Fuchs oder Marder? Die Unterschiede")],
+               "braunes-langohr": [("waldjahr/fransenfledermaus-tier-des-jahres-2027/", "Fransenfledermaus: Tier des Jahres 2027")],
                "reh": [("spuren/tierspuren-im-schnee/", "Tierspuren im Schnee erkennen")],
                "siebenschlaefer": [("unterscheiden/siebenschlaefer-oder-haselmaus/", "Siebenschläfer oder Haselmaus? Die Unterschiede")],
                "haselmaus": [("unterscheiden/siebenschlaefer-oder-haselmaus/", "Siebenschläfer oder Haselmaus? Die Unterschiede")],

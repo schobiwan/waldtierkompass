@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Vertiefte Spurenseiten unter /spuren/<seite>/: Marder-, Wildschwein-, Wolfs-, Waschbär-, Reh- und Hirschspuren, Fährten lesen, Spuren im Schnee.
-Dazu Winterseiten unter /waldjahr/<seite>/ (area="waldjahr"): Fuchsranz, Wildschweine im Winter.
+Dazu Winterseiten unter /waldjahr/<seite>/ (area="waldjahr"): Fuchsranz, Wildschweine im Winter, Fransenfledermaus (Tier des Jahres 2027).
 Jede Seite: Trittsiegel-Zeichnungen, Fließtext, häufige Fragen (mit FAQPage-Strukturdaten) und Weiterverweise."""
 from ..helpers import esc, write
 from ..layout import page, ld_script
@@ -492,6 +492,67 @@ PAGES = [
                  ("waldwissen.net: Wildschweinproblem", "https://www.waldwissen.net/de/lebensraum-wald/wald-und-wild/wildtiermanagement/wildschweinproblem"),
                  ("Wohllebens Waldakademie: Tiere im Winter", "https://www.wohllebens-waldakademie.de/en/blogs/wald-blog/tiere-im-winter-kalte-fuesse-und-liebesspiele")],
     ),
+    dict(
+        slug="fransenfledermaus-tier-des-jahres-2027",
+        area="waldjahr",
+        place="ratgeber",
+        title="Tier des Jahres 2027: die Fransenfledermaus",
+        desc="Die Fransenfledermaus ist Tier des Jahres 2027: Woher ihr Name kommt, wie sie mit der Flughaut Spinnen erbeutet und was ihr in Wäldern fehlt.",
+        h1="Fransenfledermaus: Tier des Jahres 2027",
+        crumb="Tier des Jahres 2027",
+        updated="2026-12-11",
+        intro=("Die Deutsche Wildtier Stiftung hat die Fransenfledermaus zum Tier des Jahres 2027 gekürt. Sie jagt mit ihrer Schwanzflughaut wie mit einem Kescher "
+               "und ist eine der heimischen Fledermausarten, die kaum jemand kennt. Hier steht, was die Stiftung über sie schreibt."),
+        groups=[],
+        text=[
+            ("Die Wahl",
+             ["Die Deutsche Wildtier Stiftung aus Hamburg gab die Fransenfledermaus (Myotis nattereri) am 18. November 2026 als Tier des Jahres 2027 bekannt. "
+              "Zur Wahl standen außerdem der Waldiltis und die Zwergmaus, alle drei sind nachtaktiv. Die Stiftung führt die Wahl seit 2017 durch.",
+              "Mit der Wahl will die Stiftung auf eine unterschätzte und wenig bekannte Art aufmerksam machen."]),
+            ("Woher kommt der Name?",
+             ["Am Rand der Schwanzflughaut sitzen kammartige, nach innen gebogene Borsten. Sie sehen aus wie Fransen und geben der Art ihren Namen."]),
+            ("Jagen mit der Flughaut",
+             ["Die Fransenfledermaus nutzt die Schwanzflughaut wie einen Kescher. Damit streift sie Spinnen, Asseln und Käfer von Blättern, Ästen oder Wänden ab. "
+              "Im Rüttelflug kann sie Beute auch von Pflanzen oder vom Boden aufsammeln und fängt außerdem Fliegen, besonders in Ställen. "
+              "Gefunden wird die Beute mit Echoortung, also mit Ultraschall, der Fledermäusen auch in völliger Dunkelheit den Weg zeigt.",
+              "Ähnlich geht das [[arten/braunes-langohr/|Braune Langohr]] vor: Es sammelt Spinnen und Käfer ebenfalls direkt von Blättern ab."]),
+            ("Größe und Verbreitung",
+             ["Die Kopf-Rumpf-Länge beträgt 43 bis 48 Millimeter, die Art zählt damit zu den mittelgroßen Fledermäusen. "
+              "Sie ist fast in ganz Deutschland zu finden, vor allem in strukturreichen Wäldern, an Gewässern sowie in Parks und auf Streuobstwiesen. "
+              "Deutschland hat insgesamt 25 heimische Fledermausarten."]),
+            ("Quartiere im Sommer und im Winter",
+             ["Tagsüber schläft die Fransenfledermaus im Sommer in Baumhöhlen und Baumspalten, in Gebäuden oder in Fledermauskästen. "
+              "Im Frühsommer bilden die Weibchen Wochenstuben, die Jungen sind nach etwa vier Wochen flugfähig. "
+              "Ab Oktober hält die Art Winterschlaf in frostfreien Höhlen, Felsspalten und Kellern."]),
+            ("Nicht gefährdet, aber nicht sorgenfrei",
+             ["Auf der Roten Liste der Säugetiere Deutschlands gilt die Fransenfledermaus als nicht gefährdet. Die Stiftung weist trotzdem darauf hin, dass ihre Lebensgrundlagen bedroht sind. "
+              "Pestizide treffen Spinnentiere und Insekten, ihre Hauptnahrung. Dazu kommen Versiegelung, zerschnittene Landschaften und Windräder im Wald. "
+              "In Wäldern fehlen außerdem zunehmend Totholz und alte Bäume, die ihr als Unterschlupf dienen, und moderne Gebäude bieten weniger geeignete Quartiere."]),
+            ("Was du tun kannst",
+             ["Totholz und alte Bäume im Wald sind ein Quartier, das sich nicht ersetzen lässt: Lass sie stehen, wo es sicher ist. "
+              "Ein Fledermauskasten kann im Garten zusätzlichen Platz zum Schlafen bieten, die Stiftung nennt Kästen als mögliches Sommerquartier der Art. "
+              "Störe Fledermäuse nicht in ihren Winterquartieren, und schau sie dir lieber bei einer Abendexkursion eines Naturschutzverbands an."]),
+        ],
+        faq=[
+            ("Warum heißt die Fransenfledermaus so?",
+             "Am Rand ihrer Schwanzflughaut sitzen kammartige, nach innen gebogene Borsten, die wie Fransen aussehen."),
+            ("Wie jagt die Fransenfledermaus?",
+             "Sie nutzt die Schwanzflughaut wie einen Kescher und streift Spinnen, Asseln und Käfer von Blättern, Ästen oder Wänden ab. Im Rüttelflug sammelt sie Beute auch von Pflanzen oder vom Boden."),
+            ("Ist die Fransenfledermaus gefährdet?",
+             "Auf der Roten Liste der Säugetiere Deutschlands gilt sie als nicht gefährdet. Ihre Lebensgrundlagen sind laut Deutscher Wildtier Stiftung trotzdem bedroht, etwa durch fehlendes Totholz und alte Bäume."),
+            ("Wie groß ist die Fransenfledermaus?",
+             "Die Kopf-Rumpf-Länge beträgt 43 bis 48 Millimeter. Damit gehört sie zu den mittelgroßen Fledermausarten."),
+            ("Wo schläft die Fransenfledermaus im Winter?",
+             "Ab Oktober hält sie Winterschlaf in frostfreien Höhlen, Felsspalten und Kellern."),
+        ],
+        more=[("Braunes Langohr", "arten/braunes-langohr/"), ("Waldtiere im Dezember", "waldjahr/dezember/"), ("Fuchsranz", "waldjahr/fuchsranz/"),
+              ("Wildschweine im Winter", "waldjahr/wildschweine-im-winter/"), ("Alle Arten", "arten/")],
+        gear=("Für Fledermausfreunde", ("fledermauskasten", "detektor")),
+        sources=[("Deutsche Wildtier Stiftung: Die Fransenfledermaus ist Tier des Jahres 2027", "https://www.deutschewildtierstiftung.de/aktuelles/artikel/die-fransenfledermaus-ist-tier-des-jahres-2027"),
+                 ("Deutsche Wildtier Stiftung: Pressemitteilung zur Wahl zum Tier des Jahres 2027 (PDF)", "https://www.deutschewildtierstiftung.de/media/pages/presse/8791d1dd7c-1787290433/260811_pm_wahl-tier-des-jahres-2027.pdf"),
+                 ("ZDFheute: Fransenfledermaus ist Tier des Jahres", "https://www.zdfheute.de/panorama/fledermaus-tier-des-jahres-100.html"),
+                 ("Volksstimme: Die Fransenfledermaus ist Tier des Jahres 2027", "https://www.volksstimme.de/panorama/die-fransenfledermaus-ist-tier-des-jahres-2027-4358390")],
+    ),
 ]
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
@@ -522,7 +583,7 @@ def build_page(p, track_item):
         sections += sources_section(p["sources"], p["updated"])
     sections += more_section(R, more)
     body = (f'<article class="wrap pairpage trackpage"> <h1>{esc(p["h1"])}</h1> <p class="intro">{rich(p["intro"], R)}</p> {sections} </article>'
-            f'{gearband(R, *p["gear"], "spuren")}')
+            f'{gearband(R, *p["gear"], p.get("place", "spuren"))}')
     body += ld_script(faq_ld(p["faq"]), safe=True)   # FAQPage als eigenes Skript (je Skript ein Objekt)
     path = f'{area}/{p["slug"]}/index.html'
     hub = ("Spuren", "spuren/index.html") if area == "spuren" else ("Waldjahr", "waldjahr/index.html")

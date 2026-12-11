@@ -17,6 +17,7 @@ Sprache: Deutsch. Angaben zu Aktivität und Jahreszeiten sind grobe Richtwerte f
 - [Reh- und Hirschspuren](https://waldtierkompass.de/spuren/reh-und-hirschspuren/): Trittsiegel, Verbiss, Fegen
 - [Losung bestimmen](https://waldtierkompass.de/spuren/losung-bestimmen/): Kot von Reh, Fuchs, Dachs, Marder und Hase erkennen
 - [Waldjahr](https://waldtierkompass.de/waldjahr/): welche Tiere in welchem Monat aktiv sind
+- [Fransenfledermaus](https://waldtierkompass.de/waldjahr/fransenfledermaus-tier-des-jahres-2027/): Tier des Jahres 2027, Name, Jagd, Quartiere, Gefährdung
 - [Ausrüstung](https://waldtierkompass.de/ausruestung/): Fernglas, Wildkamera, Bestimmungsbücher
 - [Wildkamera](https://waldtierkompass.de/ausruestung/wildkamera/): Kaufberatung, Standort und was rechtlich gilt
 - [Fernglas](https://waldtierkompass.de/ausruestung/fernglas/): 8x42 oder 10x42 für die Dämmerung

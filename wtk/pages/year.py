@@ -28,7 +28,8 @@ def cal_table(R):
             f'<tbody> {"".join(rows)} </tbody> </table></div>')
 
 
-WINTER = [("fuchsranz", "Fuchsranz: Warum Füchse im Winter bellen"), ("wildschweine-im-winter", "Wildschweine im Winter"), ("../spuren/tierspuren-im-schnee", "Tierspuren im Schnee")]
+WINTER = [("fuchsranz", "Fuchsranz: Warum Füchse im Winter bellen"), ("wildschweine-im-winter", "Wildschweine im Winter"), ("../spuren/tierspuren-im-schnee", "Tierspuren im Schnee"),
+          ("fransenfledermaus-tier-des-jahres-2027", "Tier des Jahres 2027: die Fransenfledermaus")]
 
 
 def winter_pills(R):
@@ -47,7 +48,7 @@ def build_index():
             f'Wähle einen Monat, um zu sehen, wer dann unterwegs ist und was es zu entdecken gibt.</p> <ul class="monthlinks">{links}</ul> </div> </section>\n'
             f'<section class="block" aria-labelledby="h-ev"> <div class="wrap"> <h2 id="h-ev">Das Wichtigste im Jahreslauf</h2> <ul class="yearline">{events}</ul> </div> </section>\n'
             f'<section class="block" aria-labelledby="h-win"> <div class="wrap"> <h2 id="h-win">Winter im Wald</h2> <p class="intro">Was Dezember bis Februar im Wald los ist: '
-            f'nächtliche Rufe, Spuren im Schnee und Tiere bei Frost.</p> <ul class="pills">{winter_pills(R)}</ul> </div> </section>\n'
+            f'nächtliche Rufe, Spuren im Schnee, Tiere bei Frost und das Tier des Jahres 2027.</p> <ul class="pills">{winter_pills(R)}</ul> </div> </section>\n'
             f'<section class="block" aria-labelledby="h-cal"> <div class="wrap"> <h2 id="h-cal">Wann siehst du wen?</h2> <p class="intro">Monate, in denen die Art aktiv ist, '
             f'und wann sie besonders gut zu beobachten ist.</p> <p class="mlegend callegend" aria-hidden="true"><span class="lh">Hauptzeit</span><span class="lp">aktiv</span>'
             f'<span class="ln">aktueller Monat</span></p> <p class="swipe">Seitlich wischen, um alle Monate zu sehen.</p> {cal_table(R)} </div> </section>'
