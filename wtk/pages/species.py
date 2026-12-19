@@ -36,6 +36,8 @@ SEO = {
                   "Damhirsch (Dama dama): weiß gepunktetes Sommerfell und schaufelförmiges Geweih. Aussehen, Spuren und wann du ihn im Wald siehst."),
     "hermelin": ("Hermelin: Aussehen, Spuren und Winterfell",
                  "Hermelin (Mustela erminea): kleiner, flinker Jäger mit schwarzer Schwanzspitze, im Winter weiß. Aussehen, Spuren, Unterschied zum Mauswiesel."),
+    "steinmarder": ("Steinmarder: Aussehen, Spuren und Lebensweise",
+                    "Steinmarder (Martes foina): So sieht der Marder vom Dachboden aus: weißer, gegabelter Kehlfleck. Merkmale, Spuren und wann du ihn siehst."),
     "baummarder": ("Baummarder: Aussehen, Spuren und Lebensweise",
                    "Baummarder (Martes martes): So sieht der Waldmarder aus: dottergelber Kehlfleck, Kletterer. Merkmale, Spuren und Unterschied zum Steinmarder."),
 }

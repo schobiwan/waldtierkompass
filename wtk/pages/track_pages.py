@@ -14,7 +14,7 @@ HUB_LINKS = [("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen"
 PAGES = [
     dict(
         slug="marderspuren",
-        title="Marderspuren erkennen: So sehen Trittsiegel aus",
+        title="Marderspuren: Fußabdruck und Trittsiegel erkennen",
         desc="Marderspuren erkennen: Trittsiegel von Baum- und Steinmarder, Unterschied zu Katze, Fuchs und Dachs, Sprungspur im Schnee und Spuren auf dem Auto.",
         h1="Marderspuren erkennen",
         crumb="Marderspuren",
@@ -46,7 +46,7 @@ PAGES = [
               "Auf dem Dachboden zeigt feiner, ausgestreuter Sand oder etwas Mehl, wer nachts unterwegs ist."]),
         ],
         faq=[
-            ("Wie groß ist eine Marderspur?",
+            ("Wie groß ist ein Marder-Fußabdruck?",
              "Das Trittsiegel misst etwa vier bis fünf Zentimeter in der Länge und rund dreieinhalb Zentimeter in der Breite. Es ist damit so groß wie das einer Hauskatze, aber länglicher und mit Krallen."),
             ("Woran erkenne ich Marderspuren im Schnee?",
              "An Paaren oder Dreiergruppen von Abdrücken in Sprüngen und an fünf Zehen mit Krallen im einzelnen Abdruck. Oft sind nur vier Zehen deutlich zu sehen."),
@@ -447,11 +447,11 @@ PAGES = [
     dict(
         slug="wildschweine-im-winter",
         area="waldjahr",
-        title="Wildschweine im Winter: Was machen sie bei Frost?",
-        desc="Wildschweine im Winter: Wie Rotten Kälte überstehen, wann die Paarungszeit ist, was sie fressen und woran du ihre Spuren im Schnee erkennst.",
+        title="Wildschweine im Winter: Machen sie Winterschlaf?",
+        desc="Machen Wildschweine Winterschlaf? Nein. So überstehen Rotten Frost, wann die Paarungszeit ist, was sie fressen und wie ihre Spuren im Schnee aussehen.",
         h1="Wildschweine im Winter",
         crumb="Wildschweine im Winter",
-        updated="2026-12-09",
+        updated="2026-12-19",
         intro=("Wildschweine halten keinen Winterschlaf. Sie sind auch bei Frost und Schnee unterwegs, suchen Futter und ziehen in dieser Zeit oft Aufmerksamkeit auf sich. "
                "Hier erfährst du, wie sie durch die kalte Jahreszeit kommen und woran du sie erkennst."),
         groups=[("So sieht das Trittsiegel aus", ["wildschwein"])],
