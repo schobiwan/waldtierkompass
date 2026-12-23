@@ -49,8 +49,8 @@ PAGES = [
              "Im Garten ist die Wildkamera ideal für Igel. Mit einem Igelhaus an einer ruhigen Stelle siehst du, ob es bewohnt ist, ohne hineinzuschauen.",
              ["igelhaus"]),
             ("products", "Lieber selbst hinsehen?",
-             "Mit Wärmebild oder Nachtsicht beobachtest du live in der Dunkelheit, statt am nächsten Morgen die Speicherkarte auszulesen:",
-             ["waermebild", "nachtsicht"]),
+             "Mit einer Wärmebildkamera beobachtest du live in der Dunkelheit, statt am nächsten Morgen die Speicherkarte auszulesen:",
+             ["waermebild"]),
         ],
         faq=[
             ("Wie hoch hänge ich eine Wildkamera auf?",
@@ -95,9 +95,9 @@ PAGES = [
                "<b>Gewicht:</b> Nimm das Glas vor dem Kauf eine Weile in die Hand. Nach einer Stunde Ansitz zählt jedes Gramm.",
                "<b>Trageriemen:</b> Ein breiter Riemen schont den Nacken. Ein Brustgurt hält das Glas beim Gehen ruhig."]]),
             ("products", "Leichter oder für die Nacht",
-             "Ein Monokular passt in die Jackentasche. Wenn es ganz dunkel wird, hilft ein Fernglas nicht mehr: Dann zeigt eine Wärmebildkamera warme Tierkörper, "
-             "ein Nachtsichtgerät ein Bild mit Infrarot.",
-             ["monokular", "waermebild", "nachtsicht"]),
+             "Ein Monokular passt in die Jackentasche. Wenn es ganz dunkel wird, hilft ein Fernglas nicht mehr: Dann zeigt eine Wärmebildkamera "
+             "warme Tierkörper.",
+             ["monokular", "waermebild"]),
             ("text", "So siehst du mehr",
              [["Geh gegen den Wind, damit dich die Tiere nicht wittern.",
                "Setz dich eine halbe Stunde vor Sonnenuntergang an den Waldrand und bleib ruhig sitzen. Wer still sitzt, sieht mehr als wer läuft.",

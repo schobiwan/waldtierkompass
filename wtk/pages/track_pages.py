@@ -292,7 +292,7 @@ PAGES = [
         ],
         more=[("Reh", "arten/reh/"), ("Rothirsch", "arten/rothirsch/"), ("Damhirsch", "arten/damhirsch/"), ("Reh oder Rothirsch?", "unterscheiden/reh-oder-rothirsch/"),
               ("Wildschweinspuren", "spuren/wildschweinspuren/"), ("Alle Tierspuren", "spuren/")],
-        gear=("Für die Spurensuche", ("buch-lebensgross", "messschieber", "fernglas", "tarnzelt")),
+        gear=("Für die Spurensuche", ("buch-lebensgross", "messschieber", "fernglas", "notizbuch")),
     ),
     dict(
         slug="losung-bestimmen",

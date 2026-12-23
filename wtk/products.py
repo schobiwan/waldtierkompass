@@ -68,12 +68,6 @@ PRODUCTS = {
  "monokular": dict(cat="Fernglas", name="HURYSIN Monokular 8x42", by="HURYSIN", tip=False,
    why="Halb so schwer wie ein Fernglas und passt in die Jackentasche. Gut für spontane Blicke auf den Waldrand.",
    url=amazon("dp/B0CHDHFK61?")),
- "nachtsicht": dict(cat="Nachtsicht", name="Bresser Digital NV Binokular 3x", by="Bresser", tip=False,
-   why="Zeigt Dachs, Fuchs und Wildschwein in der Nacht. Stelle die Infrarotleuchte auf die schwächste Stufe, das stört die Tiere am wenigsten.",
-   url=amazon("dp/B07TYGWCKK?")),
- "tarnzelt": dict(cat="Ansitz", name="B.I.G. Tent-S Tarnzelt für eine Person", by="B.I.G.", tip=False,
-   why="Darin sitzt du verborgen am Waldrand, und Rehe ziehen in Ruhe vorbei. Nur auf Flächen aufstellen, wo du darfst.",
-   url=amazon("dp/B0CWL2W34Y?")),
  "hocker": dict(cat="Ansitz", name="Walkstool Basic Dreibeinhocker", by="Walkstool", tip=False,
    why="Wer still sitzt, sieht mehr. Ein leichter Hocker macht eine Stunde Warten am Waldrand bequem.",
    url=amazon("dp/B00I2OTOE4?")),
@@ -99,7 +93,7 @@ PRODUCTS = {
 
 # Empfehlungen auf den Artseiten: erst nach Art, sonst nach Gruppe
 GEAR_GRP = {
- "Huftiere": ["fernglas", "tarnzelt", "wildkamera"],
+ "Huftiere": ["fernglas", "hocker", "wildkamera"],
  "Raubtiere": ["wildkamera", "waermebild", "buch-lebensgross"],
  "Kleinsäuger": ["wildkamera", "lupe", "buch-basic"],
  "Amphibien": ["lampe", "waldfuehrer", "notizbuch"],
@@ -107,11 +101,11 @@ GEAR_GRP = {
  "Insekten": ["becherlupe", "lupe", "waldfuehrer"],
 }
 GEAR_FOR = {
- "reh": ["fernglas", "tarnzelt", "hocker"],
- "rothirsch": ["fernglas", "waermebild", "tarnzelt"],
- "damhirsch": ["fernglas", "tarnzelt", "buch-lebensgross"],
+ "reh": ["fernglas", "hocker", "wildkamera"],
+ "rothirsch": ["fernglas", "waermebild", "hocker"],
+ "damhirsch": ["fernglas", "hocker", "buch-lebensgross"],
  "wildschwein": ["wildkamera", "waermebild", "buch-lebensgross"],
- "dachs": ["wildkamera", "nachtsicht", "gips"],
+ "dachs": ["wildkamera", "waermebild", "gips"],
  "luchs": ["wildkamera", "buch-lebensgross", "gips"],
  "wildkatze": ["wildkamera", "buch-lebensgross", "gips"],
  "igel": ["igelhaus", "wildkamera", "lampe"],
