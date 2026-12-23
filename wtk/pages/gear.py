@@ -8,7 +8,7 @@ from .guides import cards
 SECTIONS = [
     ("Beobachten", ("fernglas", "monokular", "waermebild", "nachtsicht", "wildkamera", "lampe", "detektor")),
     ("Still sitzen und warten", ("tarnzelt", "hocker", "notizbuch")),
-    ("Spuren und Fraßspuren", ("buch-lebensgross", "buch-olsen", "buch-basic", "messschieber", "gips", "lupe", "handschuhe")),
+    ("Spuren und Fraßspuren", ("buch-lebensgross", "buch-basic", "messschieber", "gips", "lupe", "handschuhe")),
     ("Bücher für den ganzen Wald", ("waldfuehrer", "wildtierguide", "buch")),
     ("Für Kinder", ("buch-kinder-wald", "buch-kinder-spuren", "becherlupe")),
     ("Für Garten und Waldrand", ("igelhaus", "fledermauskasten", "futterkasten", "bilchkasten")),

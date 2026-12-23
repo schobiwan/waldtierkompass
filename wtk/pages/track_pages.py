@@ -102,7 +102,7 @@ PAGES = [
              "Normalerweise meiden sie Menschen. Gefährlich werden können Bachen mit Frischlingen und verletzte Tiere. Bleib ruhig, geh langsam zurück und lass dem Tier den Rückzug."),
         ],
         more=[("Wildschwein", "arten/wildschwein/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/")] + HUB_LINKS,
-        gear=("Für die Spurensuche", ("buch-olsen", "messschieber", "wildkamera", "waermebild")),
+        gear=("Für die Spurensuche", ("buch-lebensgross", "messschieber", "wildkamera", "waermebild")),
     ),
     dict(
         slug="faehrten-lesen",
@@ -200,7 +200,7 @@ PAGES = [
              "Bei der Wolfsstelle oder dem Wolfsmonitoring deines Bundeslandes. Ein Foto mit Lineal, Ort und Datum hilft dort bei der Einschätzung."),
         ],
         more=[("Wolf", "arten/wolf/"), ("Wolf oder Hund?", "unterscheiden/wolf-oder-hund/"), ("Rotfuchs", "arten/rotfuchs/")] + HUB_LINKS,
-        gear=("Für die Spurensuche", ("buch-olsen", "gips", "messschieber", "wildkamera")),
+        gear=("Für die Spurensuche", ("buch-lebensgross", "gips", "messschieber", "wildkamera")),
     ),
     dict(
         slug="waschbaerspuren",
@@ -347,7 +347,7 @@ PAGES = [
              "Er kann Krankheitserreger enthalten, zum Beispiel die Eier des Fuchsbandwurms. Fass Losung deshalb nicht mit bloßen Händen an und wasch dir nach dem Aufenthalt im Wald die Hände."),
         ],
         more=[("Dachs", "arten/dachs/"), ("Rotfuchs", "arten/rotfuchs/"), ("Reh", "arten/reh/"), ("Marderspuren", "spuren/marderspuren/")] + HUB_LINKS,
-        gear=("Für die Spurensuche", ("handschuhe", "buch-olsen", "lupe", "notizbuch")),
+        gear=("Für die Spurensuche", ("handschuhe", "buch-lebensgross", "lupe", "notizbuch")),
     ),
 
     dict(

@@ -122,29 +122,28 @@ PAGES = [
     dict(
         slug="tierspuren-buch",
         card="Welches Spurenbuch?",
-        teaser="Sechs Bestimmungsbücher für Tierspuren im Vergleich, für Einsteiger, Profis und Kinder.",
+        teaser="Fünf Bestimmungsbücher für Tierspuren im Vergleich, für Einsteiger, Profis und Kinder.",
         title="Tierspuren-Buch: Welcher Spurenführer passt?",
-        desc="Tierspuren-Buch im Vergleich: lebensgroße Trittsiegel, Taschenführer, ausführliches Nachschlagewerk und Kinderbuch. Welches Buch zu dir passt.",
+        desc="Tierspuren-Buch im Vergleich: lebensgroße Trittsiegel, Taschenführer, Wildtierguide und Kinderbuch. Welches Buch zu dir passt.",
         h1="Welches Tierspuren-Buch passt zu dir?",
         crumb="Spurenbuch",
         intro=("Ein Trittsiegel im Schnee, ein Haufen Losung am Weg: Mit einem guten Buch in der Tasche bestimmst du solche Spuren gleich draußen. "
-               "Die Zeichnungen auf dieser Website helfen beim Einstieg, siehe [[spuren/|Tierspuren bestimmen]]. Für unterwegs habe ich sechs Bücher verglichen."),
+               "Die Zeichnungen auf dieser Website helfen beim Einstieg, siehe [[spuren/|Tierspuren bestimmen]]. Für unterwegs habe ich fünf Bücher verglichen."),
         blocks=[
             ("table", "Die Bücher im Vergleich",
              ["Buch", "Umfang", "Stärke", "Für wen"],
-             [["Tierspuren lebensgroß (Kosmos)", "75 Arten", "Trittsiegel in Originalgröße zum Danebenlegen", "Einsteiger"],
+             [["Tierspuren lebensgroß (Kosmos)", "75 Spuren", "Trittsiegel in Originalgröße zum Danebenlegen", "Einsteiger"],
               ["Anaconda Taschenführer Tierspuren", "70 Spuren", "Fuß-, Kot- und Fraßspuren im Jackentaschenformat", "Wanderer"],
               ["BASIC Tierspuren (Kosmos)", "92 Spuren", "Klein und leicht, in drei Schritten zur Spur", "Einsteiger"],
-              ["Tier-Spuren von Lars-Henrik Olsen (BLV)", "280 Seiten", "Fährten, Losungen, Gewölle, Baue und Fraßspuren", "Fortgeschrittene"],
               ["Welche Tierspur ist das? (Kosmos)", "Kindernaturführer", "Spuren im Schnee und Matsch, mit Ideen zum Mitmachen", "Kinder ab etwa 8 Jahren"],
               ["Tiere beobachten mit dem Wildtierguide (Kosmos)", "65 Arten, 208 Seiten", "Beobachten, Tarnung und Spurenlesen", "Tierbeobachter"]]),
             ("text", "Meine Empfehlung",
              ["Für den Anfang nimm „Tierspuren lebensgroß“. Du legst das Buch einfach neben das Trittsiegel und vergleichst Form und Größe, ohne umzurechnen. "
               "Das hilft vor allem bei ähnlichen Spuren wie Fuchs und Hund, siehe [[unterscheiden/rotfuchs-oder-hund/|Rotfuchs oder Hund]].",
-              "Wer schon Erfahrung hat und auch Gewölle, Baue und Fraßspuren deuten will, greift zum ausführlichen Buch von Lars-Henrik Olsen. "
+              "Wer neben den Spuren auch das Beobachten und Tarnen lernen will, greift zum Wildtierguide. "
               "Für die Jackentasche sind die kleinen Taschenführer ideal."]),
             ("products", "Für Einsteiger", "", ["buch-lebensgross", "buch-basic", "buch"]),
-            ("products", "Zum Nachschlagen und Vertiefen", "", ["buch-olsen", "wildtierguide"]),
+            ("products", "Zum Nachschlagen und Vertiefen", "", ["wildtierguide"]),
             ("products", "Für Kinder", "", ["buch-kinder-spuren", "buch-kinder-wald"]),
             ("text", "Kleines Zubehör, große Hilfe",
              ["Ein Trittsiegel bestimmst du am sichersten über die Maße. Miss Länge und Breite und notiere sie gleich, zusammen mit Ort und Datum. "
