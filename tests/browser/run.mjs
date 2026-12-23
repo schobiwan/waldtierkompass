@@ -261,6 +261,15 @@ console.log("\nHandy");
   await test("Startseite ohne waagerechtes Scrollen", async () => {
     expect(await home.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Startseite breiter als der Bildschirm");
   });
+  await test("Handy: zuerst 12 Arten, Knopf zeigt alle, Zurück behält die offene Liste", async () => {
+    const { page } = home;
+    expect((await visibleCards(page)).length === 12 && (await page.textContent("#rcount")) === "34 Arten", "nicht genau 12 Arten");
+    await page.click("#more-btn");
+    expect((await visibleCards(page)).length === 34 && !(await page.isVisible("#more-btn")), "nicht alle Arten nach dem Knopf");
+    await page.locator("#grid a.open").nth(25).click(); await page.waitForLoadState("load");
+    await page.goBack(); await pause(page, 500);
+    expect((await visibleCards(page)).length === 34, "Liste nach Zurück wieder gekürzt");
+  });
   await home.close();
 }
 await test("Computer: Abschnitte offen, nicht zuklappbar", async () => {

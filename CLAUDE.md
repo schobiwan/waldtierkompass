@@ -36,4 +36,5 @@ Gilt gleich für Vogel-, Waldtier-, Meeres- und Gartentierkompass. Dieser Abschn
 - Bei inhaltlichen Änderungen `CONTENT_UPDATED` in `wtk/config.py` anpassen (Autorenzeile, Sitemap).
 - IndexNow meldet geänderte Seiten nach jedem Push automatisch (`.github/workflows/indexnow.yml`); den Schlüssel `INDEXNOW_KEY` nie ändern.
 - Werbung: eine Amazon-Tracking-ID je Werbeplatz (`TAGS` in `wtk/config.py`: start, art, spuren, ratgeber), damit sich im PartnerNet auswerten lässt, welche Platzierung wirkt. `product()` und `gearband()` bekommen den Werbeplatz als `place`.
+- Startseite auf dem Handy (bis 760 px): Ohne Suche und Filter stehen nur 12 Arten da, der Rest kommt über „Alle … Arten anzeigen“. Der Verlaufseintrag (`history.state.alle`) merkt sich die offene Liste für „Zurück“.
 - Waldtierkompass deckt auch Tierspuren ab (Trittsiegel als SVG aus `art.py`).

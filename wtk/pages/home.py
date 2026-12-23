@@ -93,7 +93,7 @@ def species_grid():
     cards = "".join(card("", s, i) for i, s in enumerate(by_name(SPECIES)))
     groups = "".join(f'<button type="button" class="chip" data-sgrp="{g}">{g}</button>' for g in GROUPS)
     return ('<section class="sub" aria-labelledby="arten-h"> <div class="wrap"> <h2 class="sr-only" id="arten-h">Arten</h2> '
-            f'{actlegend()} <ul class="grid" id="grid"> {cards} </ul> <div class="empty" id="empty" hidden><p id="empty-msg">Kein Tier passt zu deiner Suche oder Auswahl.</p>'
+            f'{actlegend()} <ul class="grid" id="grid"> {cards} </ul> <p class="gridmore" id="gridmore" hidden><button class="btn ghost" id="more-btn" type="button">Alle {len(SPECIES)} Arten anzeigen</button></p> <div class="empty" id="empty" hidden><p id="empty-msg">Kein Tier passt zu deiner Suche oder Auswahl.</p>'
             f'<p id="empty-suggest" hidden></p><div class="empty-groups" aria-label="Stattdessen eine Tiergruppe ansehen">{groups}</div>'
             '<button class="btn ghost" type="button" id="empty-reset">Suche und Filter zurücksetzen</button></div> </div> </section>')
 

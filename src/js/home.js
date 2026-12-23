@@ -68,6 +68,11 @@ function suggest(term) {
 const byName = (a, b) => a.name.localeCompare(b.name, "de");
 const nowRank = (a) => (a.peak.includes(NOW) ? 0 : a.present.includes(NOW) ? 1 : 2);
 let lastOrder = "";
+// Handy: ohne Suche und Filter nur die ersten Arten zeigen, der Rest kommt per Knopf.
+// Der Zustand steht im Verlaufseintrag, damit „Zurück“ von einer Artseite wieder an derselben Stelle landet.
+const FIRST = 12;
+const phone = matchMedia("(max-width: 760px)");
+let expanded = Boolean(history.state?.alle);
 const sep = document.createElement("li");
 sep.className = "grid-sep";
 sep.innerHTML = "<span>Gerade kaum zu sehen</span>";
@@ -85,6 +90,10 @@ function render() {
   if (state.sort === "az") list.sort(byName);
   else if (state.sort === "size") list.sort((a, b) => a.mid - b.mid || byName(a, b));
   else list.sort((a, b) => nowRank(a) - nowRank(b) || byName(a, b));
+  const full = list.length;
+  const collapsed = phone.matches && !expanded && !state.q.trim() && !state.count() && full > FIRST;
+  if (collapsed) list.length = FIRST;
+  $("gridmore").hidden = !collapsed;
   const order = state.sort + ":" + list.map((a) => a.key).join();
   grid.classList.toggle("calm", order === lastOrder);
   if (order !== lastOrder) {
@@ -125,7 +134,7 @@ function render() {
   const fc = $("fcount");
   fc.hidden = !n;
   fc.innerHTML = `${n}<span class="sr-only"> aktiv</span>`;
-  $("rcount").textContent = list.length === TOTAL ? `${TOTAL} Arten` : `${list.length} von ${TOTAL} Arten`;
+  $("rcount").textContent = full === TOTAL ? `${TOTAL} Arten` : `${full} von ${TOTAL} Arten`;
 
   $$(".fchips .chip").forEach((c) => {
     const g = c.dataset.g, v = c.dataset.v;
@@ -190,6 +199,13 @@ $("active").addEventListener("click", (e) => {
   render();
   focusEl($("active").querySelector("button") || q);
 });
+const cardLinks = () => $$("#grid > li.bird:not([hidden]) a.open");
+$("more-btn").addEventListener("click", () => {
+  const n = cardLinks().length;
+  expanded = true; history.replaceState({ ...history.state, alle: true }, "");
+  render(); focusEl(cardLinks()[n]);
+});
+phone.addEventListener("change", render);
 // Suchbegriff aus der Schnellsuche anderer Seiten übernehmen (index.html?q=…#arten)
 const fromUrl = new URLSearchParams(location.search).get("q");
 if (fromUrl) setQuery(fromUrl);
