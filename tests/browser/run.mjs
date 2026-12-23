@@ -274,8 +274,9 @@ console.log("\nHandy");
 }
 await test("Computer: Abschnitte offen, nicht zuklappbar", async () => {
   const { page, close } = await open("/arten/igel/");
-  await page.click("details[data-fold] summary");
+  await page.click("details[data-fold] summary h3");
   expect(await page.$eval("details[data-fold]", (d) => d.open), "am Computer zugeklappt");
+  expect(await page.$eval("details[data-fold] summary", (s) => getComputedStyle(s).visibility === "hidden" && !s.hasAttribute("tabindex")), "Überschrift ist noch ein Bedienelement");
   await close();
 });
 

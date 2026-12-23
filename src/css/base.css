@@ -323,7 +323,7 @@ section.sub{padding-top:28px}
 .ph.big img{width:100%;aspect-ratio:5 / 4;object-fit:cover;display:block}
 .ph.big figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;color:#fff;background:var(--scrim);font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,2.4vw,1.5rem)}
 .ph.big figcaption i{font-weight:400;font-size:.7em}
-.cmp-wrap{overflow-x:auto;background:var(--surface);border-radius:8px;box-shadow:var(--shadow)}
+.cmp-wrap{position:relative;overflow-x:auto;background:var(--surface);border-radius:8px;box-shadow:var(--shadow)}
 table.cmp{border-collapse:collapse;width:100%;min-width:520px}
 .cmp th,.cmp td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
 .cmp thead th,.cmp thead td{border-top:0;font-family:var(--display);font-size:1.1rem;color:var(--heading)}

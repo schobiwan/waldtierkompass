@@ -9,7 +9,6 @@ const mq = matchMedia("(max-width: 760px)");
 const folds = $$("details.fold");
 const syncFolds = () => folds.forEach((d) => {
   if (!mq.matches || d.hasAttribute("data-fold")) d.open = !mq.matches;
-  d.querySelector("summary")?.setAttribute("tabindex", mq.matches ? "0" : "-1");
 });
 syncFolds();
 mq.addEventListener("change", syncFolds);

@@ -128,7 +128,7 @@ figcaption small a,.sp-photo figcaption a{position:relative;z-index:3;color:inhe
 @media(max-width:1024px){.h5-month{display:none}}
 @media(max-width:760px){.hero5-in{grid-template-columns:minmax(0,1fr)}.spot>a:not(.cred){aspect-ratio:16 / 10}}
 @media(max-width:560px){.hsearch-btn,.cbtn{display:none}.now-nav a{margin:0}
-.hchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.hchips::-webkit-scrollbar{display:none}.hchip{flex:none}
+.hchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -16px -2px 0;padding:2px 16px 2px 0}.hchips::-webkit-scrollbar{display:none}.hchip{flex:none}
 .spot figcaption{padding:44px 16px 14px}.spot figcaption>span:last-child{font-size:.88rem}
 .nowband{background:linear-gradient(var(--forest) 0 96px,var(--bg) 96px)}
 .nowcards{gap:10px;margin-right:-16px;padding-right:16px}.nowcards li{flex-basis:44%}}
@@ -409,3 +409,9 @@ source{display:none}
 /* Kaufberatung (/ausruestung/<seite>/): Empfehlungen so breit wie die Textspalte (--measure), mit Abstand zur Einleitung */
 .products.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:var(--measure);margin-top:24px}
 .products.wide .pmeta{max-width:none}
+
+/* Am Computer sind die Abschnitte immer offen: Die Überschrift ist dann kein Bedienelement. Ohne tabindex (Chrome meldet ihn an summary als Problem) nimmt visibility sie aus dem Tab-Lauf, ihr Inhalt bleibt sichtbar und vorlesbar. */
+@media not all and (max-width: 760px) {
+  .fold > summary { visibility: hidden; }
+  .fold > summary > * { visibility: visible; }
+}

@@ -10,21 +10,26 @@ from .media import new_tab
 LINK = re.compile(r"\[\[(.+?)\|(.+?)\]\]")
 
 
-def rich(t, R):
-    """Text mit Verweisen: [[arten/dachs/|Dachs]] wird zum Link (Adresse relativ zur Wurzel); [[https://…|Text]] verweist auf eine andere Seite."""
+def linked(html, R):
+    """Verweise in fertigem HTML: [[arten/dachs/|Dachs]] wird zum Link (Adresse relativ zur Wurzel); [[https://…|Text]] verweist auf eine andere Seite."""
     def link(m):
         if m.group(1).startswith("https://"):
             return f'<a href="{m.group(1)}" rel="noopener">{m.group(2)}</a>'
         return f'<a href="{R}{m.group(1)}index.html">{m.group(2)}</a>'
-    return LINK.sub(link, esc(t))
+    return LINK.sub(link, html)
+
+
+def rich(t, R):
+    """Reiner Text mit Verweisen."""
+    return linked(esc(t), R)
 
 
 def paras(R, items):
-    """Absätze (Text mit Verweisen) und Listen (Liste von HTML-Punkten) in der angegebenen Reihenfolge."""
+    """Absätze (Text mit Verweisen) und Listen (Liste von HTML-Punkten, ebenfalls mit Verweisen) in der angegebenen Reihenfolge."""
     out = ""
     for it in items:
         if isinstance(it, list):
-            out += '<ul class="tiplist">' + "".join(f"<li>{x}</li>" for x in it) + "</ul>"
+            out += '<ul class="tiplist">' + "".join(f"<li>{linked(x, R)}</li>" for x in it) + "</ul>"
         else:
             out += f"<p>{rich(it, R)}</p>"
     return out

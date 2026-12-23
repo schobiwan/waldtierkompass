@@ -172,6 +172,11 @@ const panel = $("fpanel"), toggle = $("f-toggle");
 const showPanel = (on = panel.hidden) => { panel.hidden = !on; toggle.setAttribute("aria-expanded", String(on)); };
 // 2.4.3: Nach dem Öffnen steht der Fokus auf der ersten Filteroption
 toggle.addEventListener("click", () => { showPanel(); if (!panel.hidden) panel.querySelector(".chip")?.focus(); });
+// Escape schließt das Filterfeld und gibt den Fokus an den Filter-Knopf zurück
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || panel.hidden || !panel.contains(document.activeElement) && document.activeElement !== toggle) return;
+  showPanel(false); toggle.focus();
+});
 $("f-done").addEventListener("click", () => { showPanel(false); toggle.focus(); });
 $("f-reset").addEventListener("click", () => { state.reset(true); render(); });
 $("empty-reset").addEventListener("click", () => { state.reset(); setQuery(""); render(); focusEl(q); });

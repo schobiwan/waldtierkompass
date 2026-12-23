@@ -62,3 +62,48 @@ a[rel~="sponsored"]:not(.btn):not(.plink)::after { content: "↗" / ""; display:
 .explore a:hover b, .monthlinks a:hover b, .pair:hover .pair-link, .alike h2 a:hover, .cal .n a:hover, .cal thead a:hover {
   color: var(--rust); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
+
+/* Klickflächen mindestens 40 px. Kleine Links und Knöpfe bekommen eine unsichtbare Fläche bis 40 px (das Aussehen bleibt);
+   untereinander stehende Listen brauchen dafür echte Höhe. */
+:where(
+.brand,
+.flogo,
+.crumbs a,
+.gearmore,
+.gearall a,
+.now-nav a,
+.smore a,
+.moreln,
+.related > p a,
+a.cred,
+.cred a,
+.chip,
+.hchip,
+.cbtn,
+.linkbtn,
+.cmp a,
+.cal a,
+#active button,
+.clear
+) { position: relative; }
+.brand::before,
+.flogo::before,
+.crumbs a::before,
+.gearmore::before,
+.gearall a::before,
+.now-nav a::before,
+.smore a::before,
+.moreln::before,
+.related > p a::before,
+a.cred::before,
+.cred a::before,
+.chip::before,
+.hchip::before,
+.cbtn::before,
+.linkbtn::before,
+.cmp a::before,
+.cal a::before,
+#active button::before,
+.clear::before { content: ""; position: absolute; inset: min(0px, calc(50% - 1.25rem)); }
+footer .fcols li a, footer .flegal a { padding-block: .7rem; }
+.products.compact .plink { min-height: 40px; margin-bottom: -.375rem; }
