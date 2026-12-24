@@ -54,5 +54,5 @@ def cred(key, R="", cls="", id_=""):
 
 def credit_row(anchor, label, a, lic, url):
     """Tabellenzeile im Bildnachweis."""
-    return (f'<tr id="{anchor}"><th scope="row">{esc(label)}</th><td>{esc(a)}</td><td>{lic_link(lic)}</td>'
-            f'<td>{new_tab(esc(url), "Quelle")}</td></tr>')
+    return (f'<tr id="{anchor}"><th scope="row">{esc(label)}</th><td data-label="Urheber">{esc(a)}</td><td data-label="Lizenz">{lic_link(lic)}</td>'
+            f'<td data-label="Quelle">{new_tab(esc(url), "Quelle")}</td></tr>')

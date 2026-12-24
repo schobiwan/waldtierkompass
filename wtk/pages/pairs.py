@@ -56,7 +56,7 @@ def build(p):
     d = PAIR_DEEP.get(p["k"])
     deep, ld = deep_sections(d)
     body = (f'<article class="wrap pairpage"> <h1>{na} oder {nb}?</h1> <p class="intro">{esc(p["short"])}</p> <div class="ph big"> {figs} </div> '
-            f'<section aria-labelledby="h-cmp"> <h2 id="h-cmp">Die Unterschiede</h2> <div class="cmp-wrap"><table class="cmp cmp-pair"> '
+            f'<section aria-labelledby="h-cmp"> <h2 id="h-cmp">Die Unterschiede</h2> <div class="cmp-wrap"><table class="cmp"> '
             f'<thead><tr><td></td><th scope="col">{na}</th><th scope="col">{nb}</th></tr></thead> <tbody>{rows}</tbody> </table></div> '
             f'<p class="merksatz"><b>Merkhilfe:</b> {esc(p["tip"])}</p> <p class="actions"> {btns} </p> </section> '
             f'{deep}<section class="related" aria-labelledby="h-more"> <h2 id="h-more">Weitere Doppelgänger</h2> '

@@ -214,7 +214,7 @@ def block_html(R, b):
         thead = "".join(f'<th scope="col">{esc(c)}</th>' for c in cols)
         trs = "".join(f'<tr><th scope="row">{esc(r[0])}</th>' + "".join(f'<td data-label="{esc(c)}">{esc(v)}</td>' for c, v in zip(cols[1:], r[1:])) + "</tr>"
                       for r in rows)
-        return section(h, f'<div class="cmp-wrap"><table class="cmp cmp-pair"><thead><tr>{thead}</tr></thead><tbody>{trs}</tbody></table></div>')
+        return section(h, f'<div class="cmp-wrap"><table class="cmp"><thead><tr>{thead}</tr></thead><tbody>{trs}</tbody></table></div>')
     raise ValueError(kind)
 
 
