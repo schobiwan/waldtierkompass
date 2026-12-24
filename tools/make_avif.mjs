@@ -2,7 +2,8 @@
 // Browser mit AVIF laden die .avif-Datei (<picture>-Quelle in wtk/media.py), alle anderen weiter die .webp-Datei.
 // Aufruf nach neuen oder geänderten Fotos: node tools/make_avif.mjs   (erzeugt nur fehlende oder veraltete Dateien)
 // Qualität 60 ist im Vergleich mit doppelter Vergrößerung nicht von der WebP-Vorlage zu unterscheiden. Wird die Datei
-// dabei nicht mindestens 5 % kleiner (einfache Motive wie Möwen vor glattem Himmel), geht es in Fünferschritten bis 50 herunter.
+// dabei nicht mindestens 5 % kleiner (einfache Motive wie Möwen vor glattem Himmel) oder bleibt sie über 60 KB (das Foto
+// oben auf der Startseite bestimmt die Ladezeit), geht es in Fünferschritten bis 50 herunter.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -19,7 +20,7 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.webp')).sort()) {
   let buf;
   for (let q = 60; q >= 50; q -= 5) {
     buf = await sharp(src).avif({ quality: q, effort: 6, chromaSubsampling: '4:2:0' }).toBuffer();
-    if (buf.length <= w * 0.95) break;
+    if (buf.length <= Math.min(w * 0.95, 60 * 1024)) break;
   }
   fs.writeFileSync(out, buf);
   made++; sumW += w; sumA += buf.length;
