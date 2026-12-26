@@ -12,11 +12,16 @@ LINK = re.compile(r"\[\[(.+?)\|(.+?)\]\]")
 
 def rich(t, R):
     """Text mit Verweisen: [[arten/dachs/|Dachs]] wird zum Link (Adresse relativ zur Wurzel); [[https://…|Text]] verweist auf eine andere Seite."""
+    return links(esc(t), R)
+
+
+def links(html, R):
+    """Ersetzt die Verweise in fertigem HTML (z. B. in Listenpunkten)."""
     def link(m):
         if m.group(1).startswith("https://"):
             return f'<a href="{m.group(1)}" rel="noopener">{m.group(2)}</a>'
         return f'<a href="{R}{m.group(1)}index.html">{m.group(2)}</a>'
-    return LINK.sub(link, esc(t))
+    return LINK.sub(link, html)
 
 
 def paras(R, items):
@@ -24,7 +29,7 @@ def paras(R, items):
     out = ""
     for it in items:
         if isinstance(it, list):
-            out += '<ul class="tiplist">' + "".join(f"<li>{x}</li>" for x in it) + "</ul>"
+            out += '<ul class="tiplist">' + "".join(f"<li>{links(x, R)}</li>" for x in it) + "</ul>"
         else:
             out += f"<p>{rich(it, R)}</p>"
     return out

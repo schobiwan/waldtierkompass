@@ -247,7 +247,6 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
 .tab .chev{width:14px;height:14px;margin-left:-2px;opacity:.7;transition:transform .2s ease}
 .tab[aria-expanded=true] .chev{transform:rotate(180deg)}
 .mpanel{position:absolute;top:calc(100% + 6px);left:-8px;z-index:30;width:360px;padding:12px;border-radius:14px;background:var(--surface);color:var(--fg);box-shadow:0 18px 48px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.08)}
-.mpanel:before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .mpanel .mintro{margin:2px 10px 8px;font-size:.8rem;font-weight:700;color:var(--muted)}
 .mpanel ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .mpanel a{display:grid;gap:1px;padding:9px 10px;border-radius:10px;color:var(--fg);text-decoration:none}
@@ -257,6 +256,11 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
 .mpanel a:hover b{color:var(--rust)}
 .mpanel a[aria-current=page]{background:color-mix(in srgb,var(--moss) 20%,var(--surface))}
 .mpanel :focus-visible{outline-color:var(--rust)}
+/* Am Computer: Menüs, die höher als das Fenster sind, scrollen; die Brücke zwischen Reiter und Menü liegt am Reiter, sonst würde sie mit abgeschnitten */
+@media(min-width:961px){
+  .mpanel{max-height:calc(100vh - 5.5rem);max-height:calc(100dvh - 5.5rem);overflow-y:auto;overscroll-behavior:contain}
+  .has-menu:has(>.mpanel:not([hidden]))::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+}
 .mbackdrop{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.35)}
 @keyframes sheet{from{transform:translateY(16px);opacity:0}}
 @media(max-width:960px){
@@ -266,7 +270,6 @@ main:has(>.gearband:last-child)+footer,main:has(>section:last-child>.gearband)+f
   .tab[aria-current=true]{color:var(--heading);background:color-mix(in srgb,var(--moss) 18%,var(--surface))}
   .tab[aria-expanded=true]{color:var(--heading);background:color-mix(in srgb,var(--moss) 12%,var(--surface))}
   .mpanel{position:fixed;top:auto;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:auto;max-height:calc(100vh - 140px);overflow:auto;animation:sheet .22s ease both}
-  .mpanel:before{display:none}
 }
 
 /* ---------- Kopfbereich „Variante G“ (4.12.2026) ----------
@@ -411,3 +414,9 @@ source{display:none}
 /* Kaufberatung (/ausruestung/<seite>/): Empfehlungen so breit wie die Textspalte (--measure), mit Abstand zur Einleitung */
 .products.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:var(--measure);margin-top:24px}
 .products.wide .pmeta{max-width:none}
+
+/* Schmale Handys: lange Namen trennen, sonst scrollt die Seite seitlich */
+.pager a{min-width:0}
+.pager b{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:24em){h1,h2{overflow-wrap:break-word;hyphens:auto}}
+.pname,.cmp td{min-width:0;overflow-wrap:anywhere;hyphens:auto}
