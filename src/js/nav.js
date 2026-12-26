@@ -36,7 +36,10 @@ if (mbtn && mnav) {
   addEventListener("resize", () => { if (!mobile()) closeMenu(); });
 }
 
+// Menü, das durch Hinzeigen aufging: Der erste Klick lässt es offen, erst der nächste schließt es
+let hovered = null;
 function closeAll(except) {
+  hovered = null;
   triggers.forEach((t) => {
     if (t === except) return;
     t.setAttribute("aria-expanded", "false");
@@ -44,7 +47,6 @@ function closeAll(except) {
   });
   if (!except && backdrop) backdrop.hidden = true;
 }
-let openedAt = 0; // Zeitpunkt, zu dem ein Menü per Maus aufging
 function open(t, focusFirst = false) {
   closeMenu();
   closeAll(t);
@@ -60,8 +62,7 @@ triggers.forEach((t) => {
   const li = t.parentElement;
   t.addEventListener("click", (e) => {
     e.preventDefault();
-    // Wer mit der Maus hinzeigt und gleich klickt, will das Menü offen halten, nicht schließen
-    if (isOpen(t) && Date.now() - openedAt > 600) closeAll(); else open(t);
+    if (isOpen(t) && hovered !== t) closeAll(); else open(t);
   });
   t.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || ((e.key === "Enter" || e.key === " ") && !isOpen(t))) { e.preventDefault(); open(t, true); }
@@ -69,7 +70,7 @@ triggers.forEach((t) => {
   });
   li.addEventListener("mouseenter", () => {
     if (!canHover() || mobile()) return;
-    clearTimeout(hoverTimer); hoverTimer = window.setTimeout(() => { if (!isOpen(t)) { open(t); openedAt = Date.now(); } }, 80);
+    clearTimeout(hoverTimer); hoverTimer = window.setTimeout(() => { if (!isOpen(t)) { open(t); hovered = t; } }, 80);
   });
   li.addEventListener("mouseleave", () => {
     if (!canHover() || mobile()) return;
