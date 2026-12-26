@@ -45,6 +45,8 @@ def search_rows():
        "Rehlosung Hasenköttel", icon="track")
     pg("Das Waldjahr", "waldjahr/", "Waldjahr Waldkalender Kalender Jahreslauf Monat Monate",
        "Brunft Rauschzeit Ranzzeit Krötenwanderung Winterschlaf Winterruhe Laichzeit Setzzeit", icon="year")
+    pg("Winterschlaf, Winterruhe, Winterstarre", "waldjahr/winterschlaf-winterruhe-winterstarre/", "Winterschlaf Winterruhe Winterstarre Unterschied",
+       "Winter schlafen aufwachen Kältestarre überwintern Winterquartier", kind="Waldjahr", icon="year")
     for m in range(1, 13):
         pg(f"Der Wald im {MONTHS[m-1]}", f"waldjahr/{MSLUG[m-1]}/", f"{MONTHS[m-1]} Wald im {MONTHS[m-1]}", "", kind="Waldjahr", icon="year")
     pg("Doppelgänger unterscheiden", "unterscheiden/", "Doppelgänger Unterschied Unterschiede unterscheiden Verwechslung verwechseln Vergleich ähnlich",

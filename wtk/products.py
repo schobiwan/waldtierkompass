@@ -156,6 +156,12 @@ def product(R, key, compact=False, place="ratgeber"):
             f'<span class="sr-only"> {esc(p["name"])} (Werbelink, öffnet in neuem Fenster)</span></a> </div> </li>')
 
 
+def text_ad(key, label, place="ratgeber"):
+    """Einzelner Werbelink im Fließtext, ohne Bild und Karte; der Hinweis ADNOTE gehört direkt darunter."""
+    return (f'<a href="{link(key, place)}" target="_blank" rel="sponsored nofollow noopener">{esc(label)}<span aria-hidden="true">*</span>'
+            '<span class="sr-only"> (öffnet in neuem Fenster)</span></a> (Werbelink)')
+
+
 def gearband(R, title, picks, place="ratgeber"):
     """Band mit Empfehlungen über die ganze Breite (Startseite, Spuren, Monatsseiten)."""
     return (f'<section class="gearband" aria-labelledby="h-gear"><div class="wrap"><div class="head-row"><h2 id="h-gear">{title}</h2>'

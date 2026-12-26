@@ -36,6 +36,15 @@ def section(h, inner):
     return f'<section class="deep" aria-labelledby="{sid}"><h2 id="{sid}">{esc(h)}</h2>{inner}</section> '
 
 
+def table(R, cols, rows, caption=""):
+    """Vergleichstabelle mit Spalten- und Zeilenköpfen; caption = Beschriftung für Screenreader. Zellen dürfen Verweise enthalten."""
+    cap = f'<caption class="sr-only">{esc(caption)}</caption>' if caption else ""
+    thead = "".join(f'<th scope="col">{esc(c)}</th>' for c in cols)
+    trs = "".join(f'<tr><th scope="row">{esc(r[0])}</th>' + "".join(f'<td data-label="{esc(c)}">{rich(v, R)}</td>' for c, v in zip(cols[1:], r[1:])) + "</tr>"
+                  for r in rows)
+    return f'<div class="cmp-wrap"><table class="cmp">{cap}<thead><tr>{thead}</tr></thead><tbody>{trs}</tbody></table></div>'
+
+
 def faq_section(faq):
     return ('<section class="faq" aria-labelledby="h-faq"><h2 id="h-faq">Häufige Fragen</h2>'
             + "".join(f'<div class="qa"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in faq) + "</section> ")

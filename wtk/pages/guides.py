@@ -5,7 +5,7 @@ Jede Seite: Fließtext, Empfehlungen, häufige Fragen (FAQPage-Strukturdaten) un
 from ..helpers import esc, write
 from ..layout import page, ld_script
 from ..products import product, ADNOTE
-from ..article import rich, paras, section, faq_section, faq_ld, more_section, webpage_ld
+from ..article import rich, paras, section, table, faq_section, faq_ld, more_section, webpage_ld
 
 # Inhalt je Abschnitt: ("text", Überschrift, [Absätze oder Liste]), ("products", Überschrift, Einleitung, [Produkte]),
 # ("table", Überschrift, [Spaltenköpfe], [[Zeilen]]). In Texten wird [[pfad/|Text]] zum Link (Pfad relativ zur Wurzel).
@@ -210,11 +210,7 @@ def block_html(R, b):
         intro = f"<p>{rich(b[2], R)}</p>" if b[2] else ""
         return section(h, f'{intro}<ul class="products wide">{"".join(product(R, k, place="ratgeber") for k in b[3])}</ul>')
     if kind == "table":
-        cols, rows = b[2], b[3]
-        thead = "".join(f'<th scope="col">{esc(c)}</th>' for c in cols)
-        trs = "".join(f'<tr><th scope="row">{esc(r[0])}</th>' + "".join(f'<td data-label="{esc(c)}">{esc(v)}</td>' for c, v in zip(cols[1:], r[1:])) + "</tr>"
-                      for r in rows)
-        return section(h, f'<div class="cmp-wrap"><table class="cmp"><thead><tr>{thead}</tr></thead><tbody>{trs}</tbody></table></div>')
+        return section(h, table(R, b[2], b[3]))
     raise ValueError(kind)
 
 

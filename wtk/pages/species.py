@@ -123,6 +123,10 @@ EXTRA_LINKS = {"rotfuchs": [("waldjahr/fuchsranz/", "Fuchsranz: Warum Füchse im
                "haselmaus": [("unterscheiden/siebenschlaefer-oder-haselmaus/", "Siebenschläfer oder Haselmaus? Die Unterschiede")],
                "blindschleiche": [("unterscheiden/blindschleiche-oder-ringelnatter/", "Blindschleiche oder Ringelnatter? Echse oder Schlange")],
                "ringelnatter": [("unterscheiden/blindschleiche-oder-ringelnatter/", "Blindschleiche oder Ringelnatter? Echse oder Schlange")]}
+# Arten aus dem Winterartikel: jede verweist zurück
+for _k in ("igel", "siebenschlaefer", "haselmaus", "braunes-langohr", "eichhoernchen", "dachs", "waschbaer", "erdkroete", "zauneidechse", "grasfrosch",
+           "rotfuchs", "wolf", "wildkatze", "reh", "rothirsch", "wildschwein"):
+    EXTRA_LINKS.setdefault(_k, []).append(("waldjahr/winterschlaf-winterruhe-winterstarre/", "Winterschlaf, Winterruhe oder Winterstarre?"))
 TRACK_GROUP = {k: (slug(t), t) for t, _, ks in TRACK_GROUPS for k in ks}
 
 

@@ -17,6 +17,7 @@
  " | p.intro | rgb(194, 65, 12) | underline | 400 | - | - | intern",
  " | p.yeartext | rgb(194, 65, 12) | underline | 400 | - | - | intern",
  " | section.alike | rgb(20, 48, 31) | none | 600 | - | - | intern",
+ " | section.deep | rgb(194, 65, 12) | underline | 400 | - | \"↗\" / \"\" | extern",
  " | section.deep | rgb(194, 65, 12) | underline | 400 | - | - | intern",
  " | table.cal | rgb(84, 90, 80) | none | 700 | - | - | intern",
  " | table.cmp | rgb(194, 65, 12) | underline | 400 | - | - | extern",

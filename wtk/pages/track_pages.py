@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """Vertiefte Spurenseiten unter /spuren/<seite>/: Marder-, Wildschwein-, Wolfs-, Waschbär-, Reh- und Hirschspuren, Fährten lesen, Spuren im Schnee.
-Dazu Winterseiten unter /waldjahr/<seite>/ (area="waldjahr"): Fuchsranz, Wildschweine im Winter, Fransenfledermaus (Tier des Jahres 2027).
+Dazu Winterseiten unter /waldjahr/<seite>/ (area="waldjahr"): Fuchsranz, Wildschweine im Winter, Fransenfledermaus (Tier des Jahres 2027), Winterschlaf/Winterruhe/Winterstarre.
 Jede Seite: Trittsiegel-Zeichnungen, Fließtext, häufige Fragen (mit FAQPage-Strukturdaten) und Weiterverweise."""
 from ..helpers import esc, write
 from ..layout import page, ld_script
-from ..products import gearband
-from ..article import rich, paras, section, faq_section, faq_ld, more_section, webpage_ld, sources_section
+from ..products import gearband, text_ad, ADNOTE
+from ..article import rich, paras, section, table, faq_section, faq_ld, more_section, webpage_ld, sources_section
 
 # Am Ende jeder Spurenseite: die Übersichtsseiten zum Weiterlesen
 HUB_LINKS = [("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")]
@@ -392,7 +392,7 @@ PAGES = [
              "Früh am Morgen nach einer Schneenacht. Dann sind die Abdrücke frisch und scharf."),
         ],
         more=[("Fährten lesen", "spuren/faehrten-lesen/"), ("Marderspuren", "spuren/marderspuren/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/"),
-              ("Wildschweinspuren", "spuren/wildschweinspuren/"), ("Fuchs oder Marder?", "unterscheiden/rotfuchs-oder-steinmarder/"), ("Waldtiere im Januar", "waldjahr/januar/"), ("Alle Tierspuren", "spuren/")],
+              ("Wildschweinspuren", "spuren/wildschweinspuren/"), ("Fuchs oder Marder?", "unterscheiden/rotfuchs-oder-steinmarder/"), ("Waldtiere im Januar", "waldjahr/januar/"), ("Winterschlaf, Winterruhe, Winterstarre", "waldjahr/winterschlaf-winterruhe-winterstarre/"), ("Alle Tierspuren", "spuren/")],
         gear=("Für die Spurensuche", ("buch-lebensgross", "messschieber", "gips", "wildkamera")),
         sources=[("ANL Bayern: Tierspuren in Schnee und Matsch", "https://www.anl.bayern.de/projekte/tierelive/doc/14_tierspuren_a1.pdf"),
                  ("waldwissen.net: Die Kunst des Fährtenlesens", "https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/die-kunst-des-faehrtenlesens"),
@@ -437,7 +437,8 @@ PAGES = [
              "Das Fuchsbellen und die Schreie hörst du im Januar und Februar. Ein Poltern auf dem Dachboden stammt dagegen meist vom Steinmarder. Mehr im Vergleich Fuchs oder Marder."),
         ],
         more=[("Rotfuchs", "arten/rotfuchs/"), ("Fuchs oder Marder?", "unterscheiden/rotfuchs-oder-steinmarder/"), ("Rotfuchs oder Haushund?", "unterscheiden/rotfuchs-oder-hund/"),
-              ("Tierspuren im Schnee", "spuren/tierspuren-im-schnee/"), ("Waldtiere im Januar", "waldjahr/januar/"), ("Wildschweine im Winter", "waldjahr/wildschweine-im-winter/")],
+              ("Tierspuren im Schnee", "spuren/tierspuren-im-schnee/"), ("Waldtiere im Januar", "waldjahr/januar/"), ("Wildschweine im Winter", "waldjahr/wildschweine-im-winter/"),
+              ("Winterschlaf, Winterruhe, Winterstarre", "waldjahr/winterschlaf-winterruhe-winterstarre/")],
         gear=("Für Beobachtungen im Winter", ("fernglas", "wildkamera", "lampe", "buch-lebensgross")),
         sources=[("Berlin.de: Der Fuchs", "https://www.berlin.de/sen/uvk/natur-und-gruen/jagd-und-wildtiere/wildtiere-im-stadtgebiet/fuchs/"),
                  ("t-online: Das steckt hinter dem Schreien der Füchse", "https://www.t-online.de/leben/alltagswissen/id_100107474/fuechse-darum-schreien-die-tiere-im-januar.html"),
@@ -486,7 +487,8 @@ PAGES = [
              "Nein. Beobachte Wildschweine lieber aus der Ferne und lass sie in Ruhe."),
         ],
         more=[("Wildschwein", "arten/wildschwein/"), ("Wildschweinspuren", "spuren/wildschweinspuren/"), ("Tierspuren im Schnee", "spuren/tierspuren-im-schnee/"),
-              ("Fuchsranz", "waldjahr/fuchsranz/"), ("Waldtiere im Dezember", "waldjahr/dezember/"), ("Waldtiere im Januar", "waldjahr/januar/")],
+              ("Fuchsranz", "waldjahr/fuchsranz/"), ("Winterschlaf, Winterruhe, Winterstarre", "waldjahr/winterschlaf-winterruhe-winterstarre/"),
+              ("Waldtiere im Dezember", "waldjahr/dezember/"), ("Waldtiere im Januar", "waldjahr/januar/")],
         gear=("Für Beobachtungen im Winter", ("fernglas", "wildkamera", "waermebild", "buch-lebensgross")),
         sources=[("NABU: Wildschwein", "https://www.nabu.de/tiere-und-pflanzen/saeugetiere/sonstige-saeugetiere/28522.html"),
                  ("leinetal24: So helfen Sie Wildtieren im Winter", "https://www.leinetal24.de/leben/so-helfen-sie-wildtieren-im-winter-zr-94031376.html"),
@@ -549,7 +551,7 @@ PAGES = [
              "Ab Oktober hält sie Winterschlaf in frostfreien Höhlen, Felsspalten und Kellern."),
         ],
         more=[("Braunes Langohr", "arten/braunes-langohr/"), ("Waldtiere im Dezember", "waldjahr/dezember/"), ("Fuchsranz", "waldjahr/fuchsranz/"),
-              ("Wildschweine im Winter", "waldjahr/wildschweine-im-winter/"), ("Alle Arten", "arten/")],
+              ("Wildschweine im Winter", "waldjahr/wildschweine-im-winter/"), ("Winterschlaf, Winterruhe, Winterstarre", "waldjahr/winterschlaf-winterruhe-winterstarre/"), ("Alle Arten", "arten/")],
         gear=("Für Fledermausfreunde", ("fledermauskasten", "detektor")),
         sources=[("Deutsche Wildtier Stiftung: Die Fransenfledermaus ist Tier des Jahres 2027", "https://www.deutschewildtierstiftung.de/aktuelles/artikel/die-fransenfledermaus-ist-tier-des-jahres-2027"),
                  ("Deutsche Wildtier Stiftung: Pressemitteilung zur Wahl zum Tier des Jahres 2027 (PDF)", "https://www.deutschewildtierstiftung.de/media/pages/presse/8791d1dd7c-1787290433/260811_pm_wahl-tier-des-jahres-2027.pdf"),
@@ -557,6 +559,80 @@ PAGES = [
                  ("Volksstimme: Die Fransenfledermaus ist Tier des Jahres 2027", "https://www.volksstimme.de/panorama/die-fransenfledermaus-ist-tier-des-jahres-2027-4358390"),
                  ("Bayerisches Landesamt für Umwelt: Fledermausschutz im Wald", "https://www.lfu.bayern.de/natur/fledermausschutz/doc/fledermausschutz_wald.pdf"),
                  ("waldwissen.net: Fledermäuse im Winter, was sie tun und warum Ruhe überlebenswichtig ist", "https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/saeugetiere/fledermaeuse-im-winter-was-sie-tun-und-warum-ruhe-ueberlebenswichtig-ist")],
+    ),
+    dict(
+        slug="winterschlaf-winterruhe-winterstarre",
+        area="waldjahr",
+        title="Winterschlaf, Winterruhe, Winterstarre: Unterschied",
+        desc="Winterschlaf, Winterruhe oder Winterstarre? Der Unterschied einfach erklärt, mit Tabelle: was Igel, Eichhörnchen, Dachs, Frosch und Fuchs im Winter machen.",
+        h1="Winterschlaf, Winterruhe, Winterstarre: Welches Waldtier macht was?",
+        crumb="Winterschlaf, Winterruhe, Winterstarre",
+        updated="2026-12-26",
+        intro=("Der Igel hält Winterschlaf, das Eichhörnchen Winterruhe und der Frosch fällt in Winterstarre. Der Unterschied liegt vor allem in der Körpertemperatur "
+               "und darin, ob ein Tier zwischendurch aufwacht. Andere Waldtiere wie Fuchs und Reh bleiben den ganzen Winter aktiv."),
+        groups=[],
+        table=("Der Unterschied auf einen Blick", "Winterschlaf, Winterruhe, Winterstarre und aktive Tiere im Vergleich: Körpertemperatur, Aufwachen, Nahrung, Beispiele",
+               ["Strategie", "Temperatur", "Aufwachen", "Nahrung", "Beispiele"],
+               [["Winterschlaf", "sinkt stark, beim Igel auf 1 bis 8 °C", "kurze Wachphasen, dazwischen Tage bis Wochen Schlaf", "Fettreserven", "Igel, Siebenschläfer, Haselmaus, Fledermäuse"],
+                ["Winterruhe", "bleibt weitgehend normal", "häufig", "Fettreserven und Futter in den Wachphasen", "Eichhörnchen, Dachs, Waschbär"],
+                ["Winterstarre", "folgt der Umgebung", "erst, wenn es wärmer wird", "keine", "Frösche, Eidechsen, viele Insekten"],
+                ["Aktiv", "bleibt normal", "kein Winterquartier", "tägliche Suche", "Rotfuchs, Wolf, Reh, Wildschwein"]]),
+        text=[
+            ("Winterschlaf: Igel, Bilche und Fledermäuse",
+             ["Winterschläfer fahren ihren Körper weit herunter. Beim [[arten/igel/|Igel]] fällt die Körpertemperatur laut NABU von 36 Grad auf ein bis acht Grad. "
+              "Sein Herz schlägt dann noch etwa fünfmal statt 200-mal pro Minute, und er atmet nur ein- bis zweimal.",
+              "Auch der [[arten/siebenschlaefer/|Siebenschläfer]] und die [[arten/haselmaus/|Haselmaus]] halten Winterschlaf. "
+              "Der Siebenschläfer verschwindet schon im September und kommt erst im Mai oder Juni wieder hervor.",
+              "Fledermäuse wie das [[arten/braunes-langohr/|Braune Langohr]] und die [[waldjahr/fransenfledermaus-tier-des-jahres-2027/|Fransenfledermaus]] ziehen sich in Höhlen, Stollen und Keller zurück. "
+              "Zwischen zwei Atemzügen können bei Fledermäusen 60 bis 90 Minuten liegen.",
+              "Durchgehend ist der Winterschlaf nicht: Lange Schlafphasen wechseln sich mit kurzen Wachphasen ab."]),
+            ("Winterruhe: Eichhörnchen, Dachs und Waschbär",
+             ["In der Winterruhe schlafen die Tiere viel, ihre Körpertemperatur senken sie aber nicht wie Winterschläfer ab. Sie sind häufig wach und wechseln die Schlafposition.",
+              "Das [[arten/eichhoernchen/|Eichhörnchen]] bleibt an kalten, grauen Tagen im Kobel. Scheint die Sonne, holt es sich Nüsse und Samen aus seinen Verstecken. "
+              "Der [[arten/dachs/|Dachs]] bleibt bei Frost oft wochenlang im Bau, wacht aber zwischendurch auf. Auch der [[arten/waschbaer/|Waschbär]] hält Winterruhe."]),
+            ("Winterstarre: Frösche, Eidechsen und Insekten",
+             ["Wechselwarme Tiere können ihre Körpertemperatur nicht selbst halten. Wird es kalt, kühlen sie mit der Umgebung aus und werden starr. Aus eigener Kraft wachen sie nicht auf, erst Wärme macht sie wieder beweglich.",
+              "Wichtig ist deshalb ein frostfreies Versteck. Die [[arten/erdkroete/|Erdkröte]] verkriecht sich in Laubhaufen, zwischen Baumwurzeln oder in feuchten Erdlöchern, "
+              "die [[arten/zauneidechse/|Zauneidechse]] in Holzhaufen, Baumstümpfen und Gesteinsspalten. "
+              "Beim [[arten/grasfrosch/|Grasfrosch]] ist die Starre weniger streng: Überwintert er im Gewässer, kann er sich dort auch im Winter bewegen.",
+              "Die meisten Insekten verbringen den Winter als Ei, Larve oder Puppe. Mehr dazu im Gartentierkompass: [[https://gartentierkompass.de/ratgeber/insekten-ueberwintern/|Wo überwintern Insekten im Garten?]]"]),
+            ("Diese Waldtiere bleiben aktiv",
+             ["[[arten/rotfuchs/|Rotfuchs]], [[arten/wolf/|Wolf]] und [[arten/wildkatze/|Wildkatze]] gehen auch bei Schnee auf die Jagd. Beim Fuchs ist im Januar und Februar sogar Paarungszeit, "
+              "mehr dazu bei der [[waldjahr/fuchsranz/|Fuchsranz]].",
+              "[[arten/reh/|Reh]] und [[arten/rothirsch/|Rothirsch]] tragen ein dickeres Fell und vermeiden unnötige Anstrengung. "
+              "[[arten/wildschwein/|Wildschweine]] schützt eine dichte Unterwolle, siehe [[waldjahr/wildschweine-im-winter/|Wildschweine im Winter]]. "
+              "Wer gerade unterwegs ist, zeigt dir die Seite [[waldjahr/januar/|Waldtiere im Januar]]."]),
+            ("Nicht stören",
+             ["Jedes ungeplante Aufwachen kostet einen Winterschläfer viel Energie, und seine Fettreserven müssen bis zum Frühjahr reichen. "
+              "Betritt im Winter keine Höhlen und Stollen, in denen Fledermäuse schlafen, und lass Laub- und Reisighaufen liegen. "
+              "Bleib im Wald auf den Wegen und nimm Hunde an die Leine, denn auch Reh und Hirsch müssen jetzt Kraft sparen.",
+              "Du hast im Winter einen Igel gefunden? Wann er Hilfe braucht und wann nicht, steht im Gartentierkompass: [[https://gartentierkompass.de/ratgeber/igel-im-winter/|Igel im Winter]]"]),
+            ("Ein Winterquartier im Garten",
+             ["Am besten hilfst du mit einer ruhigen Ecke, in der Laub, Reisig und Totholz liegen bleiben. Das kostet nichts und nützt Igeln, Kröten und Insekten zugleich. "
+              "Wo dafür der Platz fehlt, kann ein Igelhaus unter einer Hecke das Versteck ersetzen. Stell es schon im Herbst auf und schau im Winter nicht hinein."]),
+        ],
+        ad=("Ein Beispiel mit Boden und verwinkeltem Eingang:", "igelhaus", "Igelhaus XL bei Amazon"),
+        faq=[
+            ("Was ist der Unterschied zwischen Winterschlaf und Winterruhe?",
+             "Im Winterschlaf sinken Körpertemperatur, Herzschlag und Atmung stark ab. In der Winterruhe bleibt die Körpertemperatur weitgehend normal, die Tiere sind häufig wach und fressen zwischendurch."),
+            ("Hält das Eichhörnchen Winterschlaf?",
+             "Nein, es hält Winterruhe. An kalten Tagen bleibt es im Kobel, an sonnigen Tagen sucht es seine versteckten Nüsse und Samen."),
+            ("Hält der Dachs Winterschlaf?",
+             "Nein, auch der Dachs hält Winterruhe. Bei Frost bleibt er oft wochenlang im Bau, wacht aber zwischendurch auf."),
+            ("Welche Waldtiere halten Winterschlaf?",
+             "Zum Beispiel Igel, Siebenschläfer, Haselmaus und Fledermäuse."),
+            ("Wachen Tiere in Winterstarre von selbst auf?",
+             "Nein. Ihr Körper hat die Temperatur der Umgebung. Sie werden erst wieder beweglich, wenn es wärmer wird."),
+            ("Hält der Fuchs Winterschlaf?",
+             "Nein. Füchse sind den ganzen Winter aktiv und jagen Mäuse. Im Januar und Februar ist ihre Paarungszeit."),
+        ],
+        more=[("Das Waldjahr", "waldjahr/"), ("Waldtiere im Januar", "waldjahr/januar/"), ("Wildschweine im Winter", "waldjahr/wildschweine-im-winter/"), ("Fuchsranz", "waldjahr/fuchsranz/"),
+              ("Tier des Jahres 2027", "waldjahr/fransenfledermaus-tier-des-jahres-2027/"), ("Tierspuren im Schnee", "spuren/tierspuren-im-schnee/")],
+        sources=[("NABU: Winterschlaf und Winterruhe", "https://www.nabu.de/tiere-und-pflanzen/saeugetiere/02722.html"),
+                 ("NABU: Winterquartiere im Garten", "https://www.nabu.de/aktiv-werden/naturnah-gaertnern/tiere-im-garten/winterquartiere-im-garten"),
+                 ("wetter.com: Winterschlaf, Winterruhe oder Winterstarre?", "https://www.wetter.com/magazin/winterschlaf-winterruhe-und-winterstarre-das-sind-die-unterschiede-und-welches-tier-was-haelt_aid_6ae86d0ebfbf2ccceb023493.html"),
+                 ("leinetal24: So helfen Sie Wildtieren im Winter", "https://www.leinetal24.de/leben/so-helfen-sie-wildtieren-im-winter-zr-94031376.html"),
+                 ("wissen.de: Was machen Amphibien im Winter?", "https://www.wissen.de/was-machen-amphibien-im-winter")],
     ),
 ]
 
@@ -575,12 +651,18 @@ def build_page(p, track_item):
     R = "../../"
     area = p.get("area", "spuren")
     sections = "".join(section(h, f'<ul class="trkgrid">{"".join(track_item(R, k) for k in ks)}</ul>') for h, ks in p["groups"])
+    if p.get("table"):
+        h, caption, cols, rows = p["table"]
+        sections += section(h, table(R, cols, rows, caption))
     sections += "".join(section(h, paras(R, content)) for h, content in p["text"])
+    if p.get("ad"):   # statt des Empfehlungsbands: ein einzelner Werbelink im Text
+        lead, key, label = p["ad"]
+        sections = sections.removesuffix("</section> ") + f"<p>{esc(lead)} {text_ad(key, label)}</p>{ADNOTE}</section> "
     if p.get("steps"):
         h, steps = p["steps"]
         sections += section(h, '<ol class="steps3">' + "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in steps) + "</ol>")
     sections += "".join(section(h, paras(R, content)) for h, content in p.get("text2", []))
-    more = p["more"] + [("Welches Spurenbuch?", "ausruestung/tierspuren-buch/")]
+    more = p["more"] + ([("Welches Spurenbuch?", "ausruestung/tierspuren-buch/")] if p.get("gear") else [])
     if p["slug"] in WILDKAMERA_PAGES:
         more.append(("Wildkamera", "ausruestung/wildkamera/"))
     sections += faq_section(p["faq"])
@@ -588,7 +670,7 @@ def build_page(p, track_item):
         sections += sources_section(p["sources"], p["updated"])
     sections += more_section(R, more)
     body = (f'<article class="wrap pairpage trackpage"> <h1>{esc(p["h1"])}</h1> <p class="intro">{rich(p["intro"], R)}</p> {sections} </article>'
-            f'{gearband(R, *p["gear"], p.get("place", "spuren"))}')
+            + (gearband(R, *p["gear"], p.get("place", "spuren")) if p.get("gear") else ""))
     body += ld_script(faq_ld(p["faq"]), safe=True)   # FAQPage als eigenes Skript (je Skript ein Objekt)
     path = f'{area}/{p["slug"]}/index.html'
     hub = ("Spuren", "spuren/index.html") if area == "spuren" else ("Waldjahr", "waldjahr/index.html")
