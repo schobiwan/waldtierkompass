@@ -503,7 +503,7 @@ PAGES = [
         desc="Die Fransenfledermaus ist Tier des Jahres 2027: Woher ihr Name kommt, wie sie mit der Flughaut Spinnen erbeutet und was ihr in Wäldern fehlt.",
         h1="Fransenfledermaus: Tier des Jahres 2027",
         crumb="Tier des Jahres 2027",
-        updated="2026-12-11",
+        updated="2026-12-26",
         intro=("Die Deutsche Wildtier Stiftung hat die Fransenfledermaus zum Tier des Jahres 2027 gekürt. Sie jagt mit ihrer Schwanzflughaut wie mit einem Kescher "
                "und ist eine der heimischen Fledermausarten, die kaum jemand kennt. Hier steht, was die Stiftung über sie schreibt."),
         groups=[],
@@ -536,7 +536,8 @@ PAGES = [
               "Das gilt dort, wo es sicher ist: Wo ein Baum eine Gefahr darstellt, kann nach dem Landesamt oft ein Teil des Stamms erhalten bleiben. "
               "Ein Fledermauskasten kann im Garten zusätzlichen Platz zum Schlafen bieten, die Stiftung nennt Kästen als mögliches Sommerquartier der Art. Nach dem Landesamt sind sie aber auf Dauer kein Ersatz für natürliche Quartiere. "
               "Im Winter sparen Fledermäuse Energie, und jedes Aufwachen kostet sie viel davon. Störe sie deshalb nicht in ihren Winterquartieren; waldwissen.net schreibt, dass Störungen für die Tiere lebensbedrohlich sein können. "
-              "Schau sie dir lieber bei einer Abendexkursion eines Naturschutzverbands an."]),
+              "Schau sie dir lieber bei einer Abendexkursion eines Naturschutzverbands an.",
+              "Liegt im Winter eine Fledermaus im Haus? Die ersten Schritte stehen im Gartentierkompass: [[https://gartentierkompass.de/ratgeber/fledermaus-im-winter-gefunden/|Fledermaus im Haus gefunden]]"]),
         ],
         faq=[
             ("Warum heißt die Fransenfledermaus so?",
