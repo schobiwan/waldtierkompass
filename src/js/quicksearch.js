@@ -1,11 +1,10 @@
 // Schnellsuche auf jeder Seite (wie beim Vogelkompass): Knopf „Suchen“ in der Leiste oder Taste „/“.
 // Auf der Startseite springt sie stattdessen zum Suchfeld im Kopfbereich.
-import { $, escapeHtml, focusEl, debounce, fold, ROOT, IDX } from "./util.js";
+import { $, escapeHtml, debounce, fold, ROOT, IDX } from "./util.js";
 import { prepare, rank, suggest } from "./search.js";
 import { sisterFor, sisterHint } from "./sisters.js";
 
 const dlg = $("sdlg"), btn = $("navsearch"), sq = $("sq"), list = $("sresults"), more = $("smore"), moreLink = $("smore-link"), status = $("sstatus");
-const home = $("hq") || $("q"); // Suchfeld der Startseite
 
 let entries = null;
 async function data() {
@@ -53,17 +52,16 @@ async function results() {
   moreLink.href = `${ROOT}${IDX}?q=${encodeURIComponent(q)}#arten`;
 }
 
+// Auf jeder Seite dasselbe Suchfenster, auch auf der Startseite; ein Klick daneben (auch auf das Such-Icon) schließt es
 function openSearch() {
-  if (home) { // Startseite: das vorhandene Suchfeld über der Liste nutzen
-    home.scrollIntoView({ block: "center" }); focusEl(home); return;
-  }
   if (!dlg) return;
   dlg.showModal(); sq.focus(); results();
 }
 
 btn?.addEventListener("click", openSearch);
 $("sclose")?.addEventListener("click", () => dlg.close());
-dlg?.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+// Auch ein Link schließt: Auf der Startseite kann das Ziel auf derselben Seite liegen
+dlg?.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("a")) dlg.close(); });
 sq?.addEventListener("input", debounce(results, 100));
 // Escape schließt das Fenster sofort, statt erst das Feld zu leeren
 sq?.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); dlg.close(); } });
@@ -71,6 +69,7 @@ $("sform")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   await results();
   const links = list.querySelectorAll("a");
+  dlg.close();
   location.href = links.length === 1 ? links[0].href : moreLink.href;
 });
 // Tastenkürzel „/“ öffnet die Suche

@@ -190,9 +190,10 @@ console.log("\nStartseite: Suche und Filter");
     await page.fill("#hq", "Igel"); await page.click(".hsearch-btn"); await pause(page, 400);
     expect((await visibleCards(page))[0] === "igel", String(await visibleCards(page)));
   });
-  await test("Schnellsuche-Knopf springt auf der Startseite zum Suchfeld", async () => {
+  await test("Schnellsuche-Knopf öffnet auf der Startseite dasselbe Suchfenster", async () => {
     await page.click("#navsearch");
-    expect(await page.evaluate(() => ["hq", "q"].includes(document.activeElement.id)), "Fokus nicht im Suchfeld");
+    expect(await page.evaluate(() => document.getElementById("sdlg").open && document.activeElement.id === "sq"), "Suchfenster nicht offen");
+    await page.click("#sclose");
   });
   await test("keine Fehler auf der Startseite", async () => expect(!errors.length, errors.join("\n")));
   await close();
