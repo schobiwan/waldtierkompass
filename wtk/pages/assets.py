@@ -43,6 +43,12 @@ def search_rows():
        "Reh Spur Trittsiegel Rothirsch Damhirsch Schalen Afterklauen Verbiss Fegen Schälen Wildschwein Schaf Ziege Fährte", icon="track")
     pg("Losung bestimmen", "spuren/losung-bestimmen/", "Losung Kot Dachslosung Fuchslosung",
        "Rehlosung Hasenköttel", icon="track")
+    pg("Marder- oder Katzenspur?", "spuren/marder-oder-katzenspur/", "Katzenspur Marderspur Pfotenabdruck",
+       "Marder Katze Hauskatze Auto Terrasse Zehen Krallen Trittsiegel", icon="track")
+    pg("Waschbärkot oder Marderkot?", "spuren/waschbaerkot-oder-marderkot/", "Waschbärkot Marderkot",
+       "Waschbär Marder Losung Kot Latrine Dachboden Spulwurm", icon="track")
+    pg("Wildschweine in der Nähe?", "spuren/wildschweine-in-der-naehe/", "Wildschweine Nähe Maggi Geruch",
+       "Wildschwein Wühlstellen Suhle Grunzen Verhalten Begegnung", icon="track")
     pg("Das Waldjahr", "waldjahr/", "Waldjahr Waldkalender Kalender Jahreslauf Monat Monate",
        "Brunft Rauschzeit Ranzzeit Krötenwanderung Winterschlaf Winterruhe Laichzeit Setzzeit", icon="year")
     pg("Winterschlaf, Winterruhe, Winterstarre", "waldjahr/winterschlaf-winterruhe-winterstarre/", "Winterschlaf Winterruhe Winterstarre Unterschied",
@@ -51,6 +57,10 @@ def search_rows():
         pg(f"Der Wald im {MONTHS[m-1]}", f"waldjahr/{MSLUG[m-1]}/", f"{MONTHS[m-1]} Wald im {MONTHS[m-1]}", "", kind="Waldjahr", icon="year")
     pg("Doppelgänger unterscheiden", "unterscheiden/", "Doppelgänger Unterschied Unterschiede unterscheiden Verwechslung verwechseln Vergleich ähnlich",
        "Reh Hirsch Marder Natter Otter", icon="pair")
+    pg("Wie sieht ein Marder aus?", "unterscheiden/marder-erkennen/", "Marder erkennen Aussehen Merkmale",
+       "Steinmarder Baummarder Kehlfleck Katze Waschbär", kind="Vergleich", icon="pair")
+    pg("Schwarzer Molch mit orangem Bauch", "unterscheiden/molch-mit-orangem-bauch/", "Molch schwarz oranger roter Bauch",
+       "Bergmolch Kammmolch Teichmolch Fadenmolch Flecken", kind="Vergleich", icon="pair")
     for p in PAIRS:
         pg(f"{pair_title(p)}?", f"unterscheiden/{p['k']}/", f"{name_of(p['a'])} {name_of(p['b'])} Unterschied",
            p["short"], kind="Vergleich", icon="", key=photo_key(p["a"]))

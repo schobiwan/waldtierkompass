@@ -3,18 +3,38 @@
 import random
 
 from data import PAIRS, PAIR_DEEP, PAIR_TITLES, PAIR_DESC
-from ..helpers import BY, esc, write, name_of, lat_of, photo_key, art_of, pair_title
-from ..components import pair_card
+from ..helpers import BY, esc, write, name_of, art_of, pair_title
+from ..components import pair_card, photo_pair
 from ..layout import page
-from ..media import img, credit
 from ..products import gearband, gear_for_pair
-from ..article import faq_ld, sources_section
+from ..article import faq_ld, sources_section, section, paras
+
+
+# Fragen zu Merkmalen und Spuren: Karten unter den Vergleichen (Adresse, Titel, Text)
+QUESTIONS = [("unterscheiden/marder-erkennen/", "Wie sieht ein Marder aus?", "Körperbau, Kehlfleck und der Unterschied zu Katze und Waschbär."),
+             ("unterscheiden/molch-mit-orangem-bauch/", "Schwarzer Molch mit orangem Bauch", "Bergmolch, Kammmolch oder Teichmolch: Die Flecken entscheiden."),
+             ("spuren/marder-oder-katzenspur/", "Marder- oder Katzenspur?", "Zehen zählen, Krallen suchen: Pfotenabdruck auf Auto und Terrasse."),
+             ("spuren/waschbaerkot-oder-marderkot/", "Waschbärkot oder Marderkot?", "Form, Größe und Fundort im Vergleich, dazu Tipps zum Entfernen.")]
+
+# Rückverweis auf die passende Merkmalseite: Paar → (Überschrift, Absatz)
+PAIR_QUESTION = {
+    "baummarder-oder-steinmarder": ("War es überhaupt ein Marder?", "Körperbau, Schwanz und Pfoten im Vergleich mit Katze und Waschbär zeigt die Seite [[unterscheiden/marder-erkennen/|Marder erkennen]]."),
+    "rotfuchs-oder-steinmarder": ("Marder sicher erkennen", "Wie ein Marder aussieht und was ihn von Katze und Waschbär trennt, steht auf der Seite [[unterscheiden/marder-erkennen/|Marder erkennen]]."),
+    "bergmolch-oder-teichmolch": ("Schwarzer Rücken, oranger Bauch?", "Alle vier heimischen Molche im Vergleich findest du auf der Seite [[unterscheiden/molch-mit-orangem-bauch/|Molch mit orangem Bauch]]."),
+    "wildkatze-oder-hauskatze": ("Nur ein Pfotenabdruck?", "Ob Katze oder Marder gelaufen ist, klärt die Seite [[spuren/marder-oder-katzenspur/|Marder- oder Katzenspur]]."),
+}
+
+
+def question_section(R):
+    lis = "".join(f'<li><a href="{R}{href}index.html"><b>{esc(t)}</b><span>{esc(d)}</span></a></li>' for href, t, d in QUESTIONS)
+    return f'<section class="block" aria-labelledby="h-frage"><div class="wrap"><h2 id="h-frage">An Merkmalen und Spuren erkennen</h2><ul class="explore">{lis}</ul></div></section>'
 
 
 def build_index():
     R = "../"
     body = (f'<section class="block page"> <div class="wrap"> <h1>Doppelgänger unterscheiden</h1> <p class="intro">Viele Waldtiere sehen sich auf den ersten Blick ähnlich '
             f'oder hinterlassen fast gleiche Spuren. Diese Merkmale helfen beim Unterscheiden.</p> <ul class="pairs">{"".join(pair_card(R, p) for p in PAIRS)}</ul> </div> </section>'
+            f'{question_section(R)}'
             f'{gearband(R, "Zum Unterscheiden draußen", ("fernglas", "buch", "gips", "lupe"))}')
     write("unterscheiden/index.html", page("unterscheiden/index.html", "Doppelgänger unterscheiden",
                                            "Reh oder Rothirsch, Baummarder oder Steinmarder, Ringelnatter oder Kreuzotter: Waldtiere sicher unterscheiden.",
@@ -48,14 +68,15 @@ def build(p):
     R = "../../"
     a, b = p["a"], p["b"]
     na, nb = esc(name_of(a)), esc(name_of(b))
-    figs = "".join(f'<figure>{img(R, photo_key(k), name_of(k), eager=(k == a), high=(k == a), sizes="(max-width: 760px) 92vw, 560px")}'
-                   f'<figcaption>{esc(name_of(k))} <i lang="la">{esc(lat_of(k))}</i><small>{credit(photo_key(k))}</small></figcaption></figure>' for k in (a, b))
     rows = "".join(f'<tr><th scope="row">{esc(x)}</th><td data-label="{na}">{esc(y)}</td><td data-label="{nb}">{esc(z)}</td></tr>' for x, y, z in p["rows"])
     btns = " ".join(f'<a class="btn{"" if i == 0 else " ghost"}" href="{R}arten/{k}/index.html">{esc(name_of(k))} im Porträt</a>'
                     for i, k in enumerate([x for x in (a, b) if x in BY]))
     d = PAIR_DEEP.get(p["k"])
     deep, ld = deep_sections(d)
-    body = (f'<article class="wrap pairpage"> <h1>{na} oder {nb}?</h1> <p class="intro">{esc(p["short"])}</p> <div class="ph big"> {figs} </div> '
+    if p["k"] in PAIR_QUESTION:
+        h, t = PAIR_QUESTION[p["k"]]
+        deep = section(h, paras(R, [t])) + deep
+    body = (f'<article class="wrap pairpage"> <h1>{na} oder {nb}?</h1> <p class="intro">{esc(p["short"])}</p> {photo_pair(R, (a, b))}'
             f'<section aria-labelledby="h-cmp"> <h2 id="h-cmp">Die Unterschiede</h2> <div class="cmp-wrap"><table class="cmp"> '
             f'<thead><tr><td></td><th scope="col">{na}</th><th scope="col">{nb}</th></tr></thead> <tbody>{rows}</tbody> </table></div> '
             f'<p class="merksatz"><b>Merkhilfe:</b> {esc(p["tip"])}</p> <p class="actions"> {btns} </p> </section> '

@@ -1,11 +1,14 @@
 # -*- coding: utf-8 -*-
 """Vertiefte Spurenseiten unter /spuren/<seite>/: Marder-, Wildschwein-, Wolfs-, Waschbär-, Reh- und Hirschspuren, Fährten lesen, Spuren im Schnee.
 Dazu Winterseiten unter /waldjahr/<seite>/ (area="waldjahr"): Fuchsranz, Wildschweine im Winter, Fransenfledermaus (Tier des Jahres 2027), Winterschlaf/Winterruhe/Winterstarre.
+Die Seiten zu Suchfragen („X oder Y?“, Merkmale) stehen in question_pages.py.
 Jede Seite: Trittsiegel-Zeichnungen, Fließtext, häufige Fragen (mit FAQPage-Strukturdaten) und Weiterverweise."""
 from ..helpers import esc, write
+from ..components import photo_pair
 from ..layout import page, ld_script
 from ..products import gearband, text_ad, ADNOTE
 from ..article import rich, paras, section, table, faq_section, faq_ld, more_section, webpage_ld, sources_section
+from . import question_pages
 
 # Am Ende jeder Spurenseite: die Übersichtsseiten zum Weiterlesen
 HUB_LINKS = [("Losung bestimmen", "spuren/losung-bestimmen/"), ("Fährten lesen", "spuren/faehrten-lesen/"), ("Alle Tierspuren", "spuren/")]
@@ -37,7 +40,7 @@ PAGES = [
               "So entstehen im Schnee Paare oder Dreiergruppen von Abdrücken, dazwischen liegen deutliche Lücken. Eine solche Reihe ist ein gutes Zeichen, dass ein Marder gelaufen ist."]),
             ("Nicht verwechseln mit …",
              [["<b>Fuchs:</b> vier Zehen, länglicher Abdruck, die Spur läuft wie an einer Schnur gezogen.",
-               "<b>Hauskatze:</b> vier Zehen, rundlicher Abdruck und keine Krallen, weil sie eingezogen sind.",
+               "<b>Hauskatze:</b> vier Zehen, rundlicher Abdruck und keine Krallen, weil sie eingezogen sind ([[spuren/marder-oder-katzenspur/|Marder- oder Katzenspur]]).",
                "<b>Dachs:</b> größer, fünf Zehen mit langen Krallen, der Abdruck wirkt fast wie eine Hand.",
                "<b>Waschbär:</b> lange, fingerartige Zehen und ein handähnlicher Abdruck (<a href=\"../../spuren/waschbaerspuren/index.html\">Waschbärspuren</a>).",
                "<b>Hermelin:</b> viel kleiner, der Abdruck misst nur etwa zwei Zentimeter."]]),
@@ -57,7 +60,8 @@ PAGES = [
             ("Wie finde ich heraus, ob ein Marder auf dem Dachboden ist?",
              "Streue abends feinen Sand oder etwas Mehl aus und sieh am Morgen nach den Abdrücken. Einschlupflöcher verschließt du erst, wenn sicher kein Tier mehr im Haus ist, und nicht in der Jungenzeit im Frühjahr."),
         ],
-        more=[("Baummarder", "arten/baummarder/"), ("Steinmarder", "arten/steinmarder/"), ("Baummarder oder Steinmarder?", "unterscheiden/baummarder-oder-steinmarder/")] + HUB_LINKS,
+        more=[("Baummarder", "arten/baummarder/"), ("Steinmarder", "arten/steinmarder/"), ("Baummarder oder Steinmarder?", "unterscheiden/baummarder-oder-steinmarder/"),
+              ("Marder- oder Katzenspur?", "spuren/marder-oder-katzenspur/"), ("Marder erkennen", "unterscheiden/marder-erkennen/"), ("Waschbärkot oder Marderkot?", "spuren/waschbaerkot-oder-marderkot/")] + HUB_LINKS,
         gear=("Für die Spurensuche", ("buch-lebensgross", "messschieber", "gips", "wildkamera")),
     ),
     dict(
@@ -87,7 +91,8 @@ PAGES = [
                "<b>Suhlen:</b> Schlammlöcher in feuchten Senken. Darin wälzen sich Wildschweine, um sich abzukühlen und Parasiten loszuwerden.",
                "<b>Malbäume:</b> Baumstämme mit Schlammspuren in Rückenhöhe der Tiere. Daran reiben sich Wildschweine nach dem Bad in der Suhle."]]),
             ("Rücksicht und Abstand",
-             ["Sieh dir Spuren und Wühlstellen in Ruhe an, aber halte Abstand zu den Tieren, besonders zu Bachen mit Frischlingen. Füttere Wildschweine nie und nimm Hunde an die Leine."]),
+             ["Sieh dir Spuren und Wühlstellen in Ruhe an, aber halte Abstand zu den Tieren, besonders zu Bachen mit Frischlingen. Füttere Wildschweine nie und nimm Hunde an die Leine. "
+              "Woran du merkst, dass sie gerade nah sind, steht unter [[spuren/wildschweine-in-der-naehe/|Wildschweine in der Nähe]]."]),
         ],
         faq=[
             ("Wie groß ist ein Wildschwein-Trittsiegel?",
@@ -101,7 +106,7 @@ PAGES = [
             ("Sind Wildschweine gefährlich?",
              "Normalerweise meiden sie Menschen. Gefährlich werden können Bachen mit Frischlingen und verletzte Tiere. Bleib ruhig, geh langsam zurück und lass dem Tier den Rückzug."),
         ],
-        more=[("Wildschwein", "arten/wildschwein/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/")] + HUB_LINKS,
+        more=[("Wildschwein", "arten/wildschwein/"), ("Wildschweine in der Nähe?", "spuren/wildschweine-in-der-naehe/"), ("Reh- und Hirschspuren", "spuren/reh-und-hirschspuren/")] + HUB_LINKS,
         gear=("Für die Spurensuche", ("buch-lebensgross", "messschieber", "wildkamera", "waermebild")),
     ),
     dict(
@@ -230,7 +235,8 @@ PAGES = [
                "<b>Hauskatze:</b> rundlich, vier Zehen, keine Krallen."]]),
             ("Spuren am Haus",
              ["Kratzspuren an Fallrohren und Baumstämmen, aufgerissene Mülltonnen und umgestürzte Blumentöpfe weisen auf einen Waschbären hin. "
-              "Sichere Mülltonnen und lass kein Tierfutter draußen stehen. Kotstellen, sogenannte Latrinen, fasst du nicht an, weil der Kot Krankheitserreger enthalten kann."]),
+              "Sichere Mülltonnen und lass kein Tierfutter draußen stehen. Kotstellen, sogenannte Latrinen, fasst du nicht an, weil der Kot Krankheitserreger enthalten kann. "
+              "Mehr dazu unter [[spuren/waschbaerkot-oder-marderkot/|Waschbärkot oder Marderkot]]."]),
         ],
         faq=[
             ("Wie sieht eine Waschbärspur aus?",
@@ -242,7 +248,8 @@ PAGES = [
             ("Wie unterscheide ich Waschbär und Marder?",
              "Der Waschbär hat längere, weit auseinanderstehende Finger und hinterlässt einen handähnlichen Abdruck. Beim Marder wirken Zehen und Ballen gedrungener."),
         ],
-        more=[("Waschbär", "arten/waschbaer/"), ("Waschbär oder Marderhund?", "unterscheiden/waschbaer-oder-marderhund/"), ("Marderspuren", "spuren/marderspuren/")] + HUB_LINKS,
+        more=[("Waschbär", "arten/waschbaer/"), ("Waschbär oder Marderhund?", "unterscheiden/waschbaer-oder-marderhund/"), ("Waschbärkot oder Marderkot?", "spuren/waschbaerkot-oder-marderkot/"),
+              ("Marderspuren", "spuren/marderspuren/")] + HUB_LINKS,
         gear=("Für die Spurensuche", ("buch-basic", "gips", "wildkamera", "messschieber")),
     ),
     dict(
@@ -325,7 +332,7 @@ PAGES = [
             ("Weitere Hinweise",
              [["<b>Wildschwein:</b> Je nach Nahrung wurstförmig bis fladenartig und groß, mit Pflanzenresten und Eichelschalen. Dazu passen Wühlstellen und Suhlen ([[spuren/wildschweinspuren/|Wildschweinspuren]]).",
                "<b>Igel:</b> kleine, dunkle, oft glänzende Würstchen mit glitzernden Resten von Käferpanzern.",
-               "<b>Waschbär:</b> Er nutzt feste Plätze, etwa umgestürzte Stämme, Baumstümpfe oder Dächer. Die Losung ähnelt der vom Hund und enthält oft Kerne und Fruchtreste.",
+               "<b>Waschbär:</b> Er nutzt feste Plätze, etwa umgestürzte Stämme, Baumstümpfe oder Dächer. Die Losung ähnelt der vom Hund und enthält oft Kerne und Fruchtreste ([[spuren/waschbaerkot-oder-marderkot/|Waschbärkot oder Marderkot]]).",
                "<b>Wolf:</b> dick, oft voller Haare und Knochensplitter, an Wegen und Kreuzungen abgesetzt. Von Hundekot lässt sie sich nach dem Aussehen allein nicht sicher trennen."]]),
             ("Nicht anfassen und Hände waschen",
              ["Fass Losung nicht mit bloßen Händen an. Im Kot von Fuchs, Hund und Katze können Eier des Fuchsbandwurms stecken. Er ist selten, wird aber gefährlich, wenn die Eier in den Mund gelangen. "
@@ -346,7 +353,7 @@ PAGES = [
             ("Ist Wildtierkot gefährlich?",
              "Er kann Krankheitserreger enthalten, zum Beispiel die Eier des Fuchsbandwurms. Fass Losung deshalb nicht mit bloßen Händen an und wasch dir nach dem Aufenthalt im Wald die Hände."),
         ],
-        more=[("Dachs", "arten/dachs/"), ("Rotfuchs", "arten/rotfuchs/"), ("Reh", "arten/reh/"), ("Marderspuren", "spuren/marderspuren/")] + HUB_LINKS,
+        more=[("Dachs", "arten/dachs/"), ("Rotfuchs", "arten/rotfuchs/"), ("Reh", "arten/reh/"), ("Waschbärkot oder Marderkot?", "spuren/waschbaerkot-oder-marderkot/"), ("Marderspuren", "spuren/marderspuren/")] + HUB_LINKS,
         gear=("Für die Spurensuche", ("handschuhe", "buch-lebensgross", "lupe", "notizbuch")),
     ),
 
@@ -486,7 +493,7 @@ PAGES = [
             ("Soll ich Wildschweine im Winter füttern?",
              "Nein. Beobachte Wildschweine lieber aus der Ferne und lass sie in Ruhe."),
         ],
-        more=[("Wildschwein", "arten/wildschwein/"), ("Wildschweinspuren", "spuren/wildschweinspuren/"), ("Tierspuren im Schnee", "spuren/tierspuren-im-schnee/"),
+        more=[("Wildschwein", "arten/wildschwein/"), ("Wildschweinspuren", "spuren/wildschweinspuren/"), ("Wildschweine in der Nähe?", "spuren/wildschweine-in-der-naehe/"), ("Tierspuren im Schnee", "spuren/tierspuren-im-schnee/"),
               ("Fuchsranz", "waldjahr/fuchsranz/"), ("Winterschlaf, Winterruhe, Winterstarre", "waldjahr/winterschlaf-winterruhe-winterstarre/"),
               ("Waldtiere im Dezember", "waldjahr/dezember/"), ("Waldtiere im Januar", "waldjahr/januar/")],
         gear=("Für Beobachtungen im Winter", ("fernglas", "wildkamera", "waermebild", "buch-lebensgross")),
@@ -637,6 +644,8 @@ PAGES = [
     ),
 ]
 
+PAGES += question_pages.PAGES
+
 BY_SLUG = {p["slug"]: p for p in PAGES}
 # Artseiten, auf denen ein Verweis zur passenden Spurenseite steht
 PAGE_OF_SPECIES = {"baummarder": "marderspuren", "steinmarder": "marderspuren", "wildschwein": "wildschweinspuren", "wolf": "wolfsspuren", "waschbaer": "waschbaerspuren",
@@ -646,6 +655,10 @@ PAGE_OF_SPECIES = {"baummarder": "marderspuren", "steinmarder": "marderspuren", 
 
 # Spurenseiten nachtaktiver Tiere: zusätzlich Link zur Wildkamera-Beratung
 WILDKAMERA_PAGES = {"marderspuren", "wildschweinspuren", "waschbaerspuren", "losung-bestimmen", "wildschweine-im-winter", "fuchsranz"}
+
+
+# Bereich der Adresse → Übersichtsseite für die Brotkrumen
+HUBS = {"spuren": ("Spuren", "spuren/index.html"), "waldjahr": ("Waldjahr", "waldjahr/index.html"), "unterscheiden": ("Doppelgänger", "unterscheiden/index.html")}
 
 
 def build_page(p, track_item):
@@ -658,7 +671,7 @@ def build_page(p, track_item):
     sections += "".join(section(h, paras(R, content)) for h, content in p["text"])
     if p.get("ad"):   # statt des Empfehlungsbands: ein einzelner Werbelink im Text
         lead, key, label = p["ad"]
-        sections = sections.removesuffix("</section> ") + f"<p>{esc(lead)} {text_ad(key, label)}</p>{ADNOTE}</section> "
+        sections = sections.removesuffix("</section> ") + f"<p>{esc(lead)} {text_ad(key, label, p.get("place", "ratgeber"))}</p>{ADNOTE}</section> "
     if p.get("steps"):
         h, steps = p["steps"]
         sections += section(h, '<ol class="steps3">' + "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in steps) + "</ol>")
@@ -670,10 +683,9 @@ def build_page(p, track_item):
     if p.get("sources"):
         sections += sources_section(p["sources"], p["updated"])
     sections += more_section(R, more)
-    body = (f'<article class="wrap pairpage trackpage"> <h1>{esc(p["h1"])}</h1> <p class="intro">{rich(p["intro"], R)}</p> {sections} </article>'
+    body = (f'<article class="wrap pairpage trackpage"> <h1>{esc(p["h1"])}</h1> <p class="intro">{rich(p["intro"], R)}</p> {photo_pair(R, p["photos"]) if p.get("photos") else ""}{sections} </article>'
             + (gearband(R, *p["gear"], p.get("place", "spuren")) if p.get("gear") else ""))
     body += ld_script(faq_ld(p["faq"]), safe=True)   # FAQPage als eigenes Skript (je Skript ein Objekt)
     path = f'{area}/{p["slug"]}/index.html'
-    hub = ("Spuren", "spuren/index.html") if area == "spuren" else ("Waldjahr", "waldjahr/index.html")
     write(path, page(path, p["title"], p["desc"], body, active=area, ld=webpage_ld(p, f'{area}/{p["slug"]}/'),
-                     crumbs=[hub, (p["crumb"], "")]))
+                     crumbs=[HUBS[area], (p["crumb"], "")]))

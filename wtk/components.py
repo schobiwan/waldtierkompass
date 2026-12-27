@@ -3,7 +3,7 @@
 import art
 from data import ACTS
 from .config import MONTHS, MSHORT
-from .helpers import esc, month_state, month_list, name_of, photo_key, fact, ucfirst, pair_title
+from .helpers import esc, month_state, month_list, name_of, lat_of, photo_key, fact, ucfirst, pair_title
 from .icons import act_svg
 from .media import img, cred, credit
 
@@ -50,6 +50,13 @@ def months_bar(s):
         out.append(f'<span data-month="{m}"{c} title="{MONTHS[m-1]}: {t}"><i class="ml">{MSHORT[m-1]}</i><i class="ms">{MSHORT[m-1][0]}</i></span>')
     return (f'<div class="months" aria-hidden="true">{"".join(out)}</div>'
             '<p class="mlegend" aria-hidden="true"><span class="lh">Hauptzeit</span><span class="lp">aktiv</span><span class="ln">jetzt</span></p>')
+
+
+def photo_pair(R, keys):
+    """Zwei große Fotos nebeneinander mit Name und Bildnachweis (Vergleichs- und Merkmalseiten)."""
+    figs = "".join(f'<figure>{img(R, photo_key(k), name_of(k), eager=(i == 0), high=(i == 0), sizes="(max-width: 760px) 92vw, 560px")}'
+                   f'<figcaption>{esc(name_of(k))} <i lang="la">{esc(lat_of(k))}</i><small>{credit(photo_key(k))}</small></figcaption></figure>' for i, k in enumerate(keys))
+    return f'<div class="ph big"> {figs} </div> '
 
 
 def pair_card(R, p, h="h2"):
