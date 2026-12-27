@@ -138,6 +138,16 @@ class Files(unittest.TestCase):
         self.assertEqual(len(locs), len(set(locs)))
         self.assertNotIn("404", sm)
 
+    def test_sitemap_images(self):
+        sm = self.read("sitemap.xml")
+        for url in re.findall(r"<url>(.*?)</url>", sm):
+            loc = re.search(r"<loc>([^<]+)</loc>", url).group(1)
+            imgs = re.findall(r"<image:loc>([^<]+)</image:loc>", url)
+            if re.search(r"/(arten|unterscheiden)/[^/]+/$", loc):
+                self.assertTrue(imgs, loc)
+            for i in imgs:
+                self.assertTrue(os.path.exists(os.path.join(DIST, i[len(DOMAIN) + 1:])), i)
+
     def test_robots_indexnow_manifest(self):
         self.assertIn(f"Sitemap: {DOMAIN}/sitemap.xml", self.read("robots.txt"))
         key = "5e1f0c9a7b3d4e8f9a2c6b1d0e7f3a48"

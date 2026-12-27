@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://waldtierkompass.de/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://waldtierkompass.de/arten/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://waldtierkompass.de/ausruestung/</loc><lastmod>2026-12-27</lastmod></url>
@@ -10,40 +10,40 @@
   <url><loc>https://waldtierkompass.de/ueber/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://waldtierkompass.de/unterscheiden/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://waldtierkompass.de/waldjahr/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/baummarder/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/bergmolch/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/blindschleiche/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/braunes-langohr/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/dachs/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/damhirsch/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/eichhoernchen/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/erdkroete/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/feldhase/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/feuersalamander/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/grasfrosch/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/haselmaus/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/hermelin/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/hirschkaefer/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/igel/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/kreuzotter/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/luchs/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/marderhund/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/maulwurf/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/reh/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/ringelnatter/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/roetelmaus/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/rote-waldameise/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/rotfuchs/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/rothirsch/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/siebenschlaefer/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/steinmarder/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/waldeidechse/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/waschbaer/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/wildkaninchen/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/wildkatze/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/wildschwein/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/wolf/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/arten/zauneidechse/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://waldtierkompass.de/arten/baummarder/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/baummarder.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/bergmolch/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/bergmolch.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/blindschleiche/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/blindschleiche.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/braunes-langohr/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/braunes-langohr.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/dachs/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/dachs.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/damhirsch/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/damhirsch.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/eichhoernchen/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/eichhoernchen.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/erdkroete/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/erdkroete.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/feldhase/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/feldhase.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/feuersalamander/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/feuersalamander.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/grasfrosch/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/grasfrosch.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/haselmaus/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/haselmaus.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/hermelin/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/hermelin.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/hirschkaefer/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/hirschkaefer.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/igel/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/igel.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/kreuzotter/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/kreuzotter.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/luchs/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/luchs.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/marderhund/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/marderhund.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/maulwurf/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/maulwurf.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/reh/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/reh.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/ringelnatter/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/ringelnatter.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/roetelmaus/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/roetelmaus.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/rote-waldameise/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/rote-waldameise.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/rotfuchs/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/rotfuchs.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/rothirsch/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/rothirsch.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/siebenschlaefer/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/siebenschlaefer.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/steinmarder/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/steinmarder.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/waldeidechse/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/waldeidechse.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/waschbaer/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/waschbaer.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/wildkaninchen/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/wildkaninchen.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/wildkatze/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/wildkatze.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/wildschwein/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/wildschwein.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/wolf/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/wolf.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/arten/zauneidechse/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/zauneidechse.webp</image:loc></image:image></url>
   <url><loc>https://waldtierkompass.de/ausruestung/fernglas/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://waldtierkompass.de/ausruestung/geschenke/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://waldtierkompass.de/ausruestung/tierspuren-buch/</loc><lastmod>2026-12-27</lastmod></url>
@@ -59,29 +59,29 @@
   <url><loc>https://waldtierkompass.de/spuren/wildschweine-in-der-naehe/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://waldtierkompass.de/spuren/wildschweinspuren/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://waldtierkompass.de/spuren/wolfsspuren/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/baummarder-oder-steinmarder/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/bergmolch-oder-teichmolch/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/blindschleiche-oder-kreuzotter/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/blindschleiche-oder-ringelnatter/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/erdkroete-oder-grasfrosch/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/feldhase-oder-wildkaninchen/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/hermelin-oder-mauswiesel/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/luchs-oder-wildkatze/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/marder-erkennen/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/maulwurf-oder-wuehlmaus/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/molch-mit-orangem-bauch/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/reh-oder-rothirsch/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/ringelnatter-oder-kreuzotter/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/roetelmaus-oder-waldmaus/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/rotfuchs-oder-hund/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/rotfuchs-oder-steinmarder/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/rothirsch-oder-damhirsch/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/schermaus-oder-ratte/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/siebenschlaefer-oder-haselmaus/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/waldeidechse-oder-zauneidechse/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/waschbaer-oder-marderhund/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/wildkatze-oder-hauskatze/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://waldtierkompass.de/unterscheiden/wolf-oder-hund/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/baummarder-oder-steinmarder/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/baummarder.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/steinmarder.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/bergmolch-oder-teichmolch/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/bergmolch.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/x-teichmolch.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/blindschleiche-oder-kreuzotter/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/blindschleiche.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/kreuzotter.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/blindschleiche-oder-ringelnatter/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/blindschleiche.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/ringelnatter.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/erdkroete-oder-grasfrosch/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/erdkroete.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/grasfrosch.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/feldhase-oder-wildkaninchen/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/feldhase.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/wildkaninchen.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/hermelin-oder-mauswiesel/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/hermelin.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/x-mauswiesel.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/luchs-oder-wildkatze/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/luchs.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/wildkatze.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/marder-erkennen/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/steinmarder.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/baummarder.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/maulwurf-oder-wuehlmaus/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/maulwurf.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/x-wuehlmaus.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/molch-mit-orangem-bauch/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/bergmolch.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/x-teichmolch.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/reh-oder-rothirsch/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/reh.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/rothirsch.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/ringelnatter-oder-kreuzotter/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/ringelnatter.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/kreuzotter.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/roetelmaus-oder-waldmaus/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/roetelmaus.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/x-waldmaus.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/rotfuchs-oder-hund/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/rotfuchs.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/x-hund.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/rotfuchs-oder-steinmarder/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/rotfuchs.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/steinmarder.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/rothirsch-oder-damhirsch/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/rothirsch.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/damhirsch.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/schermaus-oder-ratte/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/x-wuehlmaus.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/x-wanderratte.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/siebenschlaefer-oder-haselmaus/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/siebenschlaefer.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/haselmaus.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/waldeidechse-oder-zauneidechse/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/waldeidechse.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/zauneidechse.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/waschbaer-oder-marderhund/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/waschbaer.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/marderhund.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/wildkatze-oder-hauskatze/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/wildkatze.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/x-hauskatze.webp</image:loc></image:image></url>
+  <url><loc>https://waldtierkompass.de/unterscheiden/wolf-oder-hund/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://waldtierkompass.de/photos/wolf.webp</image:loc></image:image><image:image><image:loc>https://waldtierkompass.de/photos/x-hund.webp</image:loc></image:image></url>
   <url><loc>https://waldtierkompass.de/waldjahr/april/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://waldtierkompass.de/waldjahr/august/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://waldtierkompass.de/waldjahr/dezember/</loc><lastmod>2026-12-27</lastmod></url>

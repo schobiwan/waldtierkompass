@@ -90,10 +90,19 @@ def sitemap_urls():
     return sorted(urls, key=lambda u: (u.count("/"), u))
 
 
+def sitemap_images(u):
+    """Fotos, um die es auf der Seite geht (Artfoto bzw. großer Fotovergleich), für die Google-Bildersuche."""
+    path = u[len(DOMAIN):]
+    block = r'<figure class="sp-photo".*?</figure>' if path.startswith("/arten/") else r'<div class="ph big">.*?</div>'
+    m = re.search(block, read(os.path.join(OUT, path.strip("/"), "index.html")), re.S)
+    return "".join(f"<image:image><image:loc>{DOMAIN}/photos/{n}</image:loc></image:image>"
+                   for n in re.findall(r'<img src="[./]*photos/([^"?]+)', m.group(0) if m else ""))
+
+
 def write_meta_files():
     """Sitemap (alle index.html), robots.txt, IndexNow-Schlüssel und Build-Zeitpunkt (zum Prüfen, ob die Live-Seite aktuell ist)."""
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{u}</loc>{lastmod(u)}</url>\n" for u in sitemap_urls()) + "</urlset>\n")
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+          + "".join(f"  <url><loc>{u}</loc>{lastmod(u)}{sitemap_images(u)}</url>\n" for u in sitemap_urls()) + "</urlset>\n")
     write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
     # Doppelte Adressen vermeiden: /seite/index.html leitet dauerhaft auf /seite/ (Force, weil die Datei existiert)
     rules = ["# Waldtierkompass – statichost.eu: /…/index.html auf die kurze Adresse"]
