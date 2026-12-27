@@ -455,8 +455,8 @@ PAGES = [
     dict(
         slug="wildschweine-im-winter",
         area="waldjahr",
-        title="Wildschweine im Winter: Machen sie Winterschlaf?",
-        desc="Machen Wildschweine Winterschlaf? Nein. So überstehen Rotten Frost, wann die Paarungszeit ist, was sie fressen und wie ihre Spuren im Schnee aussehen.",
+        title="Machen Wildschweine Winterschlaf? Nein, sie kuscheln",
+        desc="Wildschweine halten keinen Winterschlaf: Bei Frost rückt die Rotte im Unterholz zusammen. Was sie dann fressen und wie ihre Spuren im Schnee aussehen.",
         h1="Wildschweine im Winter",
         crumb="Wildschweine im Winter",
         updated="2026-12-19",
