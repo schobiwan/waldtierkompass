@@ -693,11 +693,11 @@ PAIR_TITLES = {
  "wildkatze-oder-hauskatze": "Wildkatze oder Hauskatze? Schwanz und Zeichnung",
  "wolf-oder-hund": "Wolf oder Haushund? Schwanz und Spur verraten es",
  "rotfuchs-oder-hund": "Rotfuchs oder Haushund? Lunte und Schnurspur",
- "luchs-oder-wildkatze": "Luchs oder Wildkatze? Pinselohren, Stummelschwanz",
+ "luchs-oder-wildkatze": "Luchs oder Wildkatze? Der Unterschied: Pinselohren",
  "hermelin-oder-mauswiesel": "Hermelin oder Mauswiesel? Die Schwanzspitze",
  "erdkroete-oder-grasfrosch": "Erdkröte oder Grasfrosch? Warzig oder glatt",
  "blindschleiche-oder-kreuzotter": "Blindschleiche oder Kreuzotter? Blinzeln verrät es",
- "ringelnatter-oder-kreuzotter": "Ringelnatter oder Kreuzotter? Halbmonde zeigen es",
+ "ringelnatter-oder-kreuzotter": "Ringelnatter oder Kreuzotter? Unterschied: Halbmonde",
  "bergmolch-oder-teichmolch": "Bergmolch oder Teichmolch? Der Bauch verrät es",
  "waldeidechse-oder-zauneidechse": "Waldeidechse oder Zauneidechse? Grüne Flanken",
  "roetelmaus-oder-waldmaus": "Rötelmaus oder Waldmaus? Ohren und Schwanz",
@@ -718,7 +718,7 @@ PAIR_DESC = {
 PAIR_DEEP = {
  "ringelnatter-oder-kreuzotter": dict(
    desc="Ringelnatter oder Kreuzotter? Gelbe Halbmonde am Hinterkopf oder Zickzackband: So unterscheidest du die harmlose Natter sicher von der Giftschlange.",
-   updated="2026-11-16",
+   updated="2026-12-30",
    text=[
      ("Auf einen Blick erkennen",
       "Die Ringelnatter trägt hinter dem Kopf zwei gelbliche Halbmondflecken, die schwarz eingefasst sind. Ihre Pupillen sind rund, der Körper ist schlank und oft um einen Meter lang, große Weibchen werden noch länger. Die Kreuzotter bleibt mit 50 bis 70 cm deutlich kürzer und wirkt gedrungen. Über ihren Rücken läuft ein dunkles Zickzackband, die Pupillen stehen senkrecht wie Schlitze."),
@@ -750,7 +750,7 @@ PAIR_DEEP = {
    ]),
  "luchs-oder-wildkatze": dict(
    desc="Luchs oder Wildkatze? Pinselohren, Stummelschwanz und Größe verraten den Luchs. Alle Unterschiede bei Aussehen, Spur und Vorkommen in Deutschland.",
-   updated="2026-11-16",
+   updated="2026-12-30",
    text=[
      ("Größe und Gestalt",
       "Der Luchs ist die größte Katze Europas: hochbeinig, mit einer Schulterhöhe von 50 bis 70 cm, etwa so hoch wie ein Schäferhund. Die Wildkatze ist kaum größer als eine Hauskatze, wirkt aber kräftiger. Weibchen wiegen um 4 kg, Kater etwa 5 kg."),

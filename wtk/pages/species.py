@@ -20,9 +20,10 @@ def build_index():
         ss = in_group(g)
         sec.append(f'<h2 class="h3 grp-h" id="g-{slug(g)}">{g}</h2><ul class="grid">{"".join(card(R, s, i, eager=n + i < 4) for i, s in enumerate(ss))}</ul>')
         n += len(ss)
+    kurz = tldr_box([(g, ", ".join(s["n"] for s in in_group(g))) for g in GROUPS])   # „Welche Waldtiere gibt es?“ als Antwort auf einen Blick
     body = (f'<section class="block page"> <div class="wrap"> <h1>Alle Waldtiere</h1> {actlegend()} <p class="intro">{len(SPECIES)} Arten, nach Gruppen geordnet. '
             f'Zum Suchen und Filtern geht es zur <a href="../index.html#arten">Startseite</a>. '
-            f'Neu: <a href="../waldjahr/fransenfledermaus-tier-des-jahres-2027/index.html">Fransenfledermaus, Tier des Jahres 2027</a>.</p> {"".join(sec)} </div> </section>'
+            f'Neu: <a href="../waldjahr/fransenfledermaus-tier-des-jahres-2027/index.html">Fransenfledermaus, Tier des Jahres 2027</a>.</p> {kurz} {"".join(sec)} </div> </section>'
             f'{gearband(R, "Zum Beobachten und Bestimmen", ("fernglas", "buch-lebensgross", "wildkamera", "waldfuehrer"), "art")}')
     write("arten/index.html", page("arten/index.html", "Waldtiere in Deutschland: alle Arten im Überblick", f"Waldtiere in Deutschland als Liste: {len(SPECIES)} Arten von Huftieren und Raubtieren bis zu Amphibien, Reptilien und Insekten, mit Foto und Steckbrief.",
                                    body, active="index", crumbs=[("Arten", "")]))
@@ -65,6 +66,12 @@ def species_title(s):
     return next(t for t in opts if len(t) + len(f" · {SITE}") <= 65)
 
 
+def tldr_box(rows):
+    """Kasten „Kurz gesagt“ aus (Begriff, Text)."""
+    return ('<section class="tldr" aria-labelledby="h-tldr"><h2 id="h-tldr">Kurz gesagt</h2><dl>'
+            + "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in rows) + '</dl></section>')
+
+
 def tldr(s):
     """„Kurz gesagt“: Kurzantwort oben auf der Artseite (für Eilige und KI-Übersichten)."""
     rows = [("Erkennen", s["short"]), ("Lebensraum", ", ".join(s["hab"])),
@@ -75,8 +82,7 @@ def tldr(s):
         rows.append(("Spur", tr))
     if s["alike"]:
         rows.append(("Verwechslung", name_of(other_of(PAIRBY[s["alike"]], s["k"]))))
-    return ('<section class="tldr" aria-labelledby="h-tldr"><h2 id="h-tldr">Kurz gesagt</h2><dl>'
-            + "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in rows) + '</dl></section>')
+    return tldr_box(rows)
 
 
 def species_ld(s):
