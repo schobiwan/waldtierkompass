@@ -3,17 +3,30 @@ import "./nav.js";
 import "./quicksearch.js";
 import { $$, NOW, NOW_NAME, MSLUG, href } from "./util.js";
 
-// Falt-Abschnitte: Am Desktop immer offen und nicht bedienbar, auf dem Handy aufklappbar.
-// Abschnitte mit data-fold starten auf dem Handy zugeklappt.
+// Falt-Abschnitte: Am Computer gibt es nichts aufzuklappen: Die Überschrift zieht dort aus der summary in ein einfaches div um,
+// sonst melden Screenreader einen Schalter, der nichts tut (WCAG 4.1.2). Auf dem Handy starten Abschnitte mit data-fold zugeklappt.
 const mq = matchMedia("(max-width: 760px)");
-const folds = $$("details.fold");
-const syncFolds = () => folds.forEach((d) => {
+const folds = $$("details.fold").map((d) => {
+  const plain = document.createElement("div");
+  plain.className = "foldtitle";
+  return { d, summary: d.querySelector("summary"), plain };
+});
+const syncFolds = () => folds.forEach(({ d, summary, plain }) => {
   if (!mq.matches || d.hasAttribute("data-fold")) d.open = !mq.matches;
-  d.querySelector("summary")?.setAttribute("tabindex", mq.matches ? "0" : "-1");
+  summary.style.display = mq.matches ? "" : "none";
+  if (mq.matches) { summary.append(...plain.childNodes); plain.remove(); }
+  else { plain.append(...summary.childNodes); summary.after(plain); }
 });
 syncFolds();
 mq.addEventListener("change", syncFolds);
-folds.forEach((d) => d.querySelector("summary")?.addEventListener("click", (e) => { if (!mq.matches) e.preventDefault(); }));
+
+// Seitlich scrollende Bereiche: Chrome holt halb verdeckte Ziele beim Durchtabben nicht ganz ins Bild (WCAG 2.4.11)
+document.addEventListener("focusin", (e) => {
+  const box = e.target.closest(".nowcards, .hchips, .cal-wrap");
+  if (!box || e.target === box || !e.target.matches(":focus-visible")) return;
+  const card = e.target.closest(".nowcards li");
+  (card || e.target).scrollIntoView({ block: "nearest", inline: card ? "start" : "nearest", behavior: "instant" });
+});
 
 // Schatten unter der Navigation beim Scrollen
 const nav = document.querySelector(".appnav");
@@ -25,6 +38,7 @@ onScroll();
 $$("[data-now-name]").forEach((el) => { el.textContent = NOW_NAME; });
 $$("a[data-now-link]").forEach((a) => { a.href = href(`waldjahr/${MSLUG[NOW - 1]}/`); });
 $$("[data-month]").forEach((el) => { if (Number(el.dataset.month) === NOW) el.classList.add("now"); });
+$$("thead th.now a").forEach((a) => a.setAttribute("aria-current", "date"));
 
 // Kalender auf dem Handy zum aktuellen Monat scrollen
 $$(".cal-wrap").forEach((wrap) => {

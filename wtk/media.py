@@ -2,6 +2,7 @@
 """Fotos, Lizenzangaben und Links, die in einem neuen Fenster öffnen."""
 import re
 
+from data import PHOTO_ALT
 from .helpers import CREDITS, esc
 
 SIZES_CARD = "(max-width: 760px) 46vw, 320px"
@@ -10,6 +11,11 @@ SIZES_CARD = "(max-width: 760px) 46vw, 320px"
 def new_tab(url, text, note="öffnet in neuem Fenster", rel="noopener"):
     """Link in neuem Fenster, mit Hinweis für Screenreader (WCAG 3.2.5)."""
     return f'<a href="{url}" target="_blank" rel="{rel}">{text}<span class="sr-only"> ({note})</span></a>'
+
+
+def photo_alt(key, name):
+    """Alternativtext: Name der Art und was auf dem Foto zu sehen ist (PHOTO_ALT in data.py)."""
+    return f"{name}: {PHOTO_ALT[key]}"
 
 
 def img(R, key, alt="", eager=False, cls="", sizes=SIZES_CARD, high=False):
@@ -37,22 +43,21 @@ def lic_link(lic):
     return new_tab(u, esc(lic), "Lizenztext, öffnet in neuem Fenster", "noopener license") if u else esc(lic)
 
 
-def credit(key, short=False):
-    """Vollständige Bildangabe mit verlinkter Quelle und Lizenz."""
+def credit(key):
+    """Vollständige Bildangabe mit verlinkter Quelle und Lizenz (Einzelseiten)."""
     a, lic, url = CREDITS[key]
-    return (f'Foto: {new_tab(esc(url), esc(a), "Quelle, öffnet in neuem Fenster")}, {lic_link(lic)}'
-            + ("" if short else ", Wikimedia Commons, zugeschnitten"))
+    return (f'Foto: {new_tab(esc(url), esc(a), "Quelle, öffnet in neuem Fenster")}, {lic_link(lic)}, Wikimedia Commons, zugeschnitten')
 
 
-def cred(key, R="", cls="", id_=""):
-    """Bildangabe unter dem Foto: ein gut tippbarer Link zur Bildnachweis-Seite mit allen verlinkten Lizenzangaben."""
+def cred(key, R="", cls="cred", id_=""):
+    """Bildangabe auf Karten: ein gut tippbarer Link zur passenden Zeile im Bildnachweis mit allen verlinkten Lizenzangaben."""
     a, lic, _ = CREDITS[key]
-    c = f" {cls}" if cls else ""
+    c = f' class="{cls}"' if cls else ""
     i = f' id="{id_}"' if id_ else ""
-    return f'<a class="cred{c}"{i} href="{R}bildnachweis/index.html#f-{key}">Foto: {esc(a)}, {esc(lic)}<span class="sr-only"> – Lizenzangaben im Bildnachweis</span></a>'
+    return f'<a{c}{i} href="{R}bildnachweis/index.html#f-{key}">Foto: {esc(a)}, {esc(lic)}<span class="sr-only"> – Lizenzangaben im Bildnachweis</span></a>'
 
 
 def credit_row(anchor, label, a, lic, url):
     """Tabellenzeile im Bildnachweis."""
     return (f'<tr id="{anchor}"><th scope="row">{esc(label)}</th><td data-label="Urheber">{esc(a)}</td><td data-label="Lizenz">{lic_link(lic)}</td>'
-            f'<td data-label="Quelle">{new_tab(esc(url), "Quelle")}</td></tr>')
+            f'<td data-label="Quelle">{new_tab(esc(url), "Quelle", f"{esc(label)}, öffnet in neuem Fenster")}</td></tr>')

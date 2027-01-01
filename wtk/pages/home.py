@@ -57,7 +57,7 @@ def hero(now_name, spot):
     return (f'<header class="hero5"> <div class="wrap hero5-in"> <div class="h5-text"> <h1><span class="h1-kick">Waldtiere bestimmen</span> Wer war hier?</h1> '
             f'<p class="lede">{len(SPECIES)} Tiere aus deutschen Wäldern, erkannt am Foto, an der Spur und an dem, was sie hinterlassen.</p> '
             f'<form class="hsearch" id="hsearch" role="search" aria-label="Tier suchen"> <label for="hq"><span class="sr-only">Tier suchen</span>{ICON["find"]}'
-            '<input type="search" id="hq" placeholder="Tier suchen, zum Beispiel Dachs" autocomplete="off" enterkeyhint="search"></label> '
+            '<input type="search" id="hq" placeholder="Tier suchen, z. B. Reh" autocomplete="off" enterkeyhint="search"></label> '
             '<button class="hsearch-btn" type="submit">Suchen</button> </form> '
             f'<div class="hchips" role="group" aria-label="Nach Tiergruppe zeigen">{gchips}</div> '
             f'<div class="h5-month"><h2 class="h5-mh">Im Wald im {now_name}</h2>{events}</div> </div>\n'
@@ -65,7 +65,7 @@ def hero(now_name, spot):
             f'<img id="spot-img" src="photos/{k}.webp" '
             f'srcset="photos/{k}-400.webp 400w, photos/{k}.webp 720w" sizes="(max-width: 900px) 92vw, 600px" alt="" width="720" height="540" fetchpriority="high"></picture> '
             f'<figcaption><span class="spot-tag">Hauptzeit im {now_name}</span><b id="spot-name">{esc(spot["n"])}</b><span id="spot-hl">{esc(first_sentence(spot["hl"]))}</span></figcaption></a> '
-            f'{cred(k, cls="spot-cred", id_="spot-cred")} </figure> </div> </header>')
+            f'{cred(k, cls="cred spot-cred", id_="spot-cred")} </figure> </div> </header>')
 
 
 def now_band(now_name, ranked, spot):
@@ -73,14 +73,14 @@ def now_band(now_name, ranked, spot):
     cards = "".join(now_card(x, i, spot) for i, x in enumerate(ranked))
     return (f'<section class="nowband" aria-labelledby="now-h"> <div class="wrap"> <div class="now-head"><h2 id="now-h">Jetzt im {now_name} unterwegs</h2>'
             f'<div class="now-nav"><a href="waldjahr/index.html" data-now-link>Alle im {now_name}</a>'
-            f'<button class="cbtn" type="button" id="now-prev" aria-controls="nowcards" aria-label="Vorherige Tiere" disabled>{arrow("m14.5 6-6 6 6 6")}</button>'
+            f'<button class="cbtn" type="button" id="now-prev" aria-controls="nowcards" aria-label="Vorherige Tiere" aria-disabled="true">{arrow("m14.5 6-6 6 6 6")}</button>'
             f'<button class="cbtn" type="button" id="now-next" aria-controls="nowcards" aria-label="Weitere Tiere">{arrow("m9.5 6 6 6-6 6")}</button></div></div> '
             f'<ul class="nowcards" id="nowcards">{cards}</ul> </div> </section>')
 
 
 def search_bar(now_name):
     return (f'<div class="bar" id="arten"> <div class="wrap barrow" role="search" aria-label="Arten suchen und filtern"> <label class="search" for="q">{ICON["find"]}'
-            '<span class="sr-only">Art suchen</span> <input type="search" id="q" placeholder="Tier suchen, z. B. Marder" autocomplete="off" enterkeyhint="search"></label> '
+            '<span class="sr-only">Art suchen</span> <input type="search" id="q" placeholder="Tier suchen" autocomplete="off" enterkeyhint="search"></label> '
             '<button class="chip ftoggle" id="f-toggle" type="button" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>'
             'Filter<b class="fcount" id="fcount" hidden></b></button> <label class="sortsel" for="sort"><span>Sortieren</span> <select id="sort">'
             '<option value="now">Jetzt aktiv zuerst</option><option value="az">Name A–Z</option><option value="size">Größe, klein zuerst</option></select></label> '
@@ -93,8 +93,8 @@ def species_grid():
     cards = "".join(card("", s, i) for i, s in enumerate(by_name(SPECIES)))
     groups = "".join(f'<button type="button" class="chip" data-sgrp="{g}">{g}</button>' for g in GROUPS)
     return ('<section class="sub" aria-labelledby="arten-h"> <div class="wrap"> <h2 class="sr-only" id="arten-h">Arten</h2> '
-            f'{actlegend()} <ul class="grid" id="grid"> {cards} </ul> <p class="gridmore" id="gridmore" hidden><button class="btn ghost" id="more-btn" type="button">Alle {len(SPECIES)} Arten anzeigen</button></p> <div class="empty" id="empty" hidden><p id="empty-msg">Kein Tier passt zu deiner Suche oder Auswahl.</p>'
-            f'<p id="empty-suggest" hidden></p><div class="empty-groups" aria-label="Stattdessen eine Tiergruppe ansehen">{groups}</div>'
+            f'{actlegend()} <p class="sr-only" id="suggest-say" role="status"></p> <ul class="grid" id="grid"> {cards} </ul> <p class="gridmore" id="gridmore" hidden><button class="btn ghost" id="more-btn" type="button">Alle {len(SPECIES)} Arten anzeigen</button></p> <div class="empty" id="empty" hidden><p id="empty-msg">Kein Tier passt zu deiner Suche oder Auswahl.</p>'
+            f'<p id="empty-suggest" hidden></p><div class="empty-groups" role="group" aria-label="Stattdessen eine Tiergruppe ansehen">{groups}</div>'
             '<button class="btn ghost" type="button" id="empty-reset">Suche und Filter zurücksetzen</button></div> </div> </section>')
 
 

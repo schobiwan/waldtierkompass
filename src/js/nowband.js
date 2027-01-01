@@ -33,8 +33,9 @@ const prev = $("now-prev"), next = $("now-next");
 const step = () => { const li = list.querySelector("li:not([hidden])"); return li ? li.offsetWidth + 12 : list.clientWidth; };
 const sync = () => {
   const max = list.scrollWidth - list.clientWidth - 2;
-  prev.disabled = list.scrollLeft <= 2;
-  next.disabled = list.scrollLeft >= max;
+  // aria-disabled statt disabled: ein gesperrter Knopf würde am Listenende den Tastaturfokus verlieren
+  prev.setAttribute("aria-disabled", String(list.scrollLeft <= 2));
+  next.setAttribute("aria-disabled", String(list.scrollLeft >= max));
 };
 const go = (dir) => {
   const per = Math.max(1, Math.round(list.clientWidth / step()));

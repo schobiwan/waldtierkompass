@@ -48,7 +48,7 @@ async function results() {
   const animalHits = hits.filter((x) => !x.kind).length;
   more.hidden = animalHits <= 8 || fuzzyHit;
   // Kurze Ansage für Screenreader statt der ganzen Liste
-  status.textContent = hits.length ? `${hits.length} Treffer${fuzzyHit ? " bei ähnlicher Schreibweise" : ""}${hits.length > 8 ? ", die ersten 8 werden gezeigt" : ""}` : "Nichts gefunden";
+  status.textContent = hits.length ? `${hits.length} Treffer${fuzzyHit ? " bei ähnlicher Schreibweise" : ""}${hits.length > 8 ? ", die ersten 8 werden gezeigt" : ""}` : list.textContent;
   moreLink.href = `${ROOT}${IDX}?q=${encodeURIComponent(q)}#arten`;
 }
 

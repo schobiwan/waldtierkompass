@@ -5,7 +5,7 @@ from data import ACTS
 from .config import MONTHS, MSHORT
 from .helpers import esc, month_state, month_list, name_of, lat_of, photo_key, fact, ucfirst, pair_title
 from .icons import act_svg
-from .media import img, cred, credit
+from .media import img, cred, credit, photo_alt
 
 # Zusätzliche Suchwörter je Gruppe und Art (Startseiten-Filter und Schnellsuche)
 GRP_SYN = {"Huftiere": "Huftier Paarhufer Hirsch Wild", "Raubtiere": "Raubtier Räuber Beutegreifer", "Kleinsäuger": "Säugetier Nager Maus",
@@ -54,13 +54,13 @@ def months_bar(s):
 
 def photo_pair(R, keys):
     """Zwei große Fotos nebeneinander mit Name und Bildnachweis (Vergleichs- und Merkmalseiten)."""
-    figs = "".join(f'<figure>{img(R, photo_key(k), name_of(k), eager=(i == 0), high=(i == 0), sizes="(max-width: 760px) 92vw, 560px")}'
+    figs = "".join(f'<figure>{img(R, photo_key(k), photo_alt(photo_key(k), name_of(k)), eager=(i == 0), high=(i == 0), sizes="(max-width: 760px) 92vw, 560px")}'
                    f'<figcaption>{esc(name_of(k))} <i lang="la">{esc(lat_of(k))}</i><small>{credit(photo_key(k))}</small></figcaption></figure>' for i, k in enumerate(keys))
     return f'<div class="ph big"> {figs} </div> '
 
 
 def pair_card(R, p, h="h2"):
-    figs = "".join(f'<figure>{img(R, photo_key(k), sizes="(max-width: 600px) 46vw, 240px")}<figcaption>{esc(name_of(k))}<small>{credit(photo_key(k), True)}</small></figcaption></figure>'
+    figs = "".join(f'<figure>{img(R, photo_key(k), sizes="(max-width: 600px) 46vw, 240px")}<figcaption>{esc(name_of(k))}<small>{cred(photo_key(k), R, cls="")}</small></figcaption></figure>'
                    for k in (p["a"], p["b"]))
     return (f'<li class="pair"> <div class="ph"> {figs} </div> <div class="pb"> <{h}><a class="pair-link" href="{R}unterscheiden/{p["k"]}/index.html">'
             f'{esc(pair_title(p))}?</a></{h}> <p>{esc(p["short"])}</p> <span class="to" aria-hidden="true">Alle Unterschiede</span> </div> </li>')

@@ -7,7 +7,7 @@ from ..helpers import (BY, CREDITS, PAIRBY, esc, write, slug, in_group, name_of,
 from ..components import card, actlegend, months_bar, trackbox, track_text
 from ..icons import act_svg
 from ..layout import page
-from ..media import img, credit, lic_url, new_tab
+from ..media import img, credit, lic_url, new_tab, photo_alt
 from ..products import product, gear_for, gearband, ADNOTE
 from .track_pages import PAGE_OF_SPECIES, BY_SLUG
 from .tracks import GROUPS as TRACK_GROUPS
@@ -188,7 +188,7 @@ def build(s):
     life = "".join(f'<details class="fold" open data-fold><summary><h3>{esc(a)}</h3></summary><p>{esc(b)}</p></details>' for a, b in s["life"])
     wiki = "https://de.wikipedia.org/w/index.php?search=" + s["lat"].replace(" ", "+")
     gear = "".join(product(R, g, True, place="art") for g in gear_for(s))
-    top = (f'<div class="sp-top"> <figure class="sp-photo"> {img(R, k, s["n"], eager=True, high=True, sizes="(max-width: 760px) 92vw, 560px")} <figcaption>{credit(k)}</figcaption> </figure> '
+    top = (f'<div class="sp-top"> <figure class="sp-photo"> {img(R, k, photo_alt(k, s["n"]), eager=True, high=True, sizes="(max-width: 760px) 92vw, 560px")} <figcaption>{credit(k)}</figcaption> </figure> '
            f'<div class="sp-intro"> <h1>{esc(s["n"])}</h1> <p class="latin" lang="la">{esc(s["lat"])}</p> '
            f'<p class="row"><span class="tag status">{esc(s["grp"])}</span><span class="tag">{esc(s["sz"])}</span>{act_tags}</p> '
            f'<p class="habs">{habs}</p> <p class="text">{esc(s["short"])} {esc(s["hl"])}</p> {trackbox(s)}{track_more(s, R)} </div> </div>')

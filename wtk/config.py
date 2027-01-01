@@ -35,7 +35,7 @@ TAGS = {
 AWIN_META = '<meta name="verification" content="a0ca5410287e16bad10570b80f3630af">'
 
 # Klassen, die nur per JavaScript gesetzt werden und purgecss deshalb nicht im HTML findet
-CSS_SAFELIST = ["now", "open", "calm", "scrolled", "clear", "fcount", "pk", "sico"]
+CSS_SAFELIST = ["now", "open", "calm", "scrolled", "clear", "fcount", "pk", "sico", "flow", "foldtitle"]
 
 MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 MSHORT = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]

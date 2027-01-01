@@ -84,12 +84,19 @@ function setQuery(v, { sync = true } = {}) {
   if (sync) { q.value = v; if (hq) hq.value = v; }
 }
 
+// Vorschlag bei leerem Ergebnis ansagen: Die Statuszeile steht immer im Dokument; gleicher Text würde sonst doppelt vorgelesen (WCAG 4.1.3)
+const announce = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+const say = (text) => announce($("suggest-say"), text);
+
 function render() {
   $$(".hchip").forEach((b) => b.setAttribute("aria-pressed", String(state.grp.size === 1 && state.grp.has(b.dataset.hgrp))));
   const list = animals.filter((a) => state.matches(a));
   if (state.sort === "az") list.sort(byName);
   else if (state.sort === "size") list.sort((a, b) => a.mid - b.mid || byName(a, b));
   else list.sort((a, b) => nowRank(a) - nowRank(b) || byName(a, b));
+  // Wörtliche Treffer vor ähnlich geschriebenen („Luchs“ vor „Fuchs“), in jedem Monat
+  const words = fold(state.q.trim()), loose = (a) => Number(!a.search.includes(words));
+  if (words) list.sort((a, b) => loose(a) - loose(b));
   const full = list.length;
   const collapsed = phone.matches && !expanded && !state.q.trim() && !state.count() && full > FIRST;
   if (collapsed) list.length = FIRST;
@@ -127,14 +134,15 @@ function render() {
   if (!list.length && term && !sister && !hit) pageHint(state.q.trim()).then((p) => {
     if (!p || fold(state.q.trim()) !== term) return;
     sg.innerHTML = `Passende Seite: <a class="linkbtn" href="${p.href}${IDX}">${escapeHtml(p.name)}</a>`;
-    sg.hidden = false;
+    sg.hidden = false; say(sg.textContent);
   });
+  say(sg.hidden ? "" : sg.textContent);
 
   const n = state.count();
   const fc = $("fcount");
   fc.hidden = !n;
   fc.innerHTML = `${n}<span class="sr-only"> aktiv</span>`;
-  $("rcount").textContent = full === TOTAL ? `${TOTAL} Arten` : `${full} von ${TOTAL} Arten`;
+  announce($("rcount"), full === TOTAL ? `${TOTAL} Arten` : `${full} von ${TOTAL} Arten`);
 
   $$(".fchips .chip").forEach((c) => {
     const g = c.dataset.g, v = c.dataset.v;
@@ -172,6 +180,20 @@ const panel = $("fpanel"), toggle = $("f-toggle");
 const showPanel = (on = panel.hidden) => { panel.hidden = !on; toggle.setAttribute("aria-expanded", String(on)); };
 // 2.4.3: Nach dem Öffnen steht der Fokus auf der ersten Filteroption
 toggle.addEventListener("click", () => { showPanel(); if (!panel.hidden) panel.querySelector(".chip")?.focus(); });
+[panel, toggle].forEach((el) => el.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { showPanel(false); toggle.focus(); } }));
+// Mit vielen gewählten Filtern wird die feste Leiste am Handy hoch: Abstand beim Springen mitführen, damit sie den Fokus
+// nicht verdeckt (WCAG 2.4.11). Nimmt sie fast das halbe Fenster ein, rollt sie mit.
+const bar = $("arten");
+new ResizeObserver(() => {
+  const many = panel.hidden && !$("active").hidden, h = many ? bar.offsetHeight : 0;
+  bar.classList.toggle("flow", h > innerHeight * 0.45);
+  document.documentElement.style.scrollPaddingTop = many && !bar.classList.contains("flow") ? `${h + 76}px` : "";
+}).observe(bar);
+// Wandert der Tastaturfokus aus der Filterleiste hinaus, schließt das Feld, sonst verdeckt es die Karten (WCAG 2.4.11)
+document.addEventListener("focusin", (e) => {
+  if (panel.hidden || bar.contains(e.target) || !e.target.matches(":focus-visible")) return;
+  showPanel(false); e.target.scrollIntoView({ block: "nearest", behavior: "instant" });
+});
 $("f-done").addEventListener("click", () => { showPanel(false); toggle.focus(); });
 $("f-reset").addEventListener("click", () => { state.reset(true); render(); });
 $("empty-reset").addEventListener("click", () => { state.reset(); setQuery(""); render(); focusEl(q); });
@@ -214,7 +236,7 @@ grid.classList.add("calm");
 
 // Zum Raster springen: die Suchleiste klebt oben, deshalb Ziel selbst berechnen
 function toResults() {
-  const bar = $("arten"), top = grid.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) - 12;
+  const top = grid.getBoundingClientRect().top + scrollY - (bar.classList.contains("flow") ? 0 : bar.offsetHeight) - 12;
   scrollTo({ top: Math.max(0, top), behavior: reduced() ? "auto" : "smooth" });
 }
 // Tiergruppen im Kopfbereich setzen den Gruppenfilter, ein zweiter Klick hebt ihn auf

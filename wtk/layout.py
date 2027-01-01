@@ -74,7 +74,7 @@ def mobile_menu(R, path, active):
 
 
 def appnav(R, path, active):
-    return (f'<nav class="appnav" aria-label="Hauptnavigation"> <div class="wrap"> <a class="brand" href="{R}index.html">{LOGO_USE}<span>{SITE}</span><span class="sr-only">, zur Startseite</span></a> '
+    return (f'<nav class="appnav" aria-label="Hauptnavigation"> <div class="wrap"> <a class="brand" href="{R}index.html">{LOGO_USE}<span>{SITE.replace("kompass", "&shy;kompass")}</span><span class="sr-only">, zur Startseite</span></a> '
             f'<ul class="tabs" id="tabs"> {nav_tabs(R, path, active)} </ul> '
             f'<button class="navsearch" type="button" id="navsearch" aria-haspopup="dialog" aria-controls="sdlg">{ICON["find"]}<span class="sr-only">Tier suchen</span><span class="nsl" aria-hidden="true">Suchen</span></button> '
             f'<button class="navmenu" type="button" id="navmenu" aria-expanded="false" aria-controls="mnav" hidden>{ICON["menu"]}<span class="sr-only">Menü</span></button> </div> '
@@ -86,7 +86,7 @@ def search_dialog(R):
     """Fenster der Schnellsuche (quicksearch.js)."""
     return (f'<dialog class="sdlg" id="sdlg" aria-labelledby="sdlg-title"> <form method="get" action="{R}index.html" class="sform" id="sform">'
             f'<h2 class="sr-only" id="sdlg-title">Tier suchen</h2><label class="search" for="sq">{ICON["find"]}<span class="sr-only">Name oder Merkmal</span>'
-            '<input type="search" id="sq" name="q" placeholder="Name oder Merkmal, z. B. Pinselohren" autocomplete="off" enterkeyhint="search"></label>'
+            '<input type="search" id="sq" name="q" placeholder="Name oder Merkmal" autocomplete="off" enterkeyhint="search"></label>'
             '<button type="button" class="sclose" id="sclose">Schließen</button></form> <p class="sr-only" id="sstatus" role="status" aria-live="polite"></p><ul class="sresults" id="sresults" aria-label="Treffer"></ul>'
             f'<p class="smore" id="smore" hidden><a id="smore-link" href="{R}index.html#arten">Alle Treffer mit Filtern anzeigen</a></p> </dialog>')
 

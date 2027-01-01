@@ -273,10 +273,27 @@ console.log("\nHandy");
   });
   await home.close();
 }
+await test("Filterfeld schließt bei Escape und wenn der Tastaturfokus es verlässt", async () => {
+  const { page, close } = await open("/", { mobile: true });
+  const hidden = () => page.$eval("#fpanel", (p) => p.hidden);
+  await page.click("#f-toggle");
+  await page.keyboard.press("Escape");
+  expect(await hidden(), "Escape schließt nicht");
+  expect(await page.evaluate(() => document.activeElement.id === "f-toggle"), "Fokus nicht zurück am Knopf");
+  await page.click("#f-toggle");
+  await page.focus("#f-done");
+  for (let i = 0; i < 4 && !(await hidden()); i++) await page.keyboard.press("Tab");
+  expect(await hidden(), "bleibt offen und verdeckt die Karten");
+  await close();
+});
 await test("Computer: Abschnitte offen, nicht zuklappbar", async () => {
   const { page, close } = await open("/arten/igel/");
-  await page.click("details[data-fold] summary");
-  expect(await page.$eval("details[data-fold]", (d) => d.open), "am Computer zugeklappt");
+  expect(await page.$$eval("details.fold", (all) => all.every((d) => d.open)), "am Computer zugeklappt");
+  expect(await page.$$eval("details.fold > summary", (all) => all.every((s) => !s.getClientRects().length)), "Schalter ohne Wirkung sichtbar");
+  expect(await page.$$eval("details.fold > .foldtitle", (all) => all.length && all.every((t) => t.textContent.trim())), "Überschrift fehlt");
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.waitForFunction(() => !document.querySelector(".foldtitle"));
+  expect(await page.$eval("details[data-fold] > summary", (s) => s.textContent.trim() && s.getClientRects().length), "Schalter fehlt nach dem Verkleinern");
   await close();
 });
 

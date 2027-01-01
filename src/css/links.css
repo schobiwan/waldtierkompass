@@ -41,7 +41,7 @@ a[rel~="sponsored"]:not(.btn):not(.plink)::after { content: "↗" / ""; display:
 
 /* 3. Kapsel */
 :is(.pills a, .morelinks a) {
-  display: inline-flex; align-items: center; gap: .375rem; min-height: 40px; padding: 0 .875rem; border-radius: 999px; border: 1px solid var(--control);
+  display: inline-flex; align-items: center; gap: .375rem; min-height: 40px; padding: .375rem .875rem; border-radius: 999px; border: 1px solid var(--control);
   background: var(--surface); color: var(--fg); font: 600 .9rem var(--body); text-decoration: none; transition: border-color .15s, color .15s;
 }
 .morelinks a[target]::after { content: "↗" / ""; font-size: .8em; color: var(--muted); }
